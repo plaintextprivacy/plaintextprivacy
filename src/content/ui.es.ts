@@ -42,6 +42,12 @@ export const uiEs: UiStrings = {
     relatedGuides: 'Guías relacionadas',
     goToSection: (label) => `Ir a la sección: ${label}`
   },
+  checklistItem: {
+    expandHint: 'Toca para ver los pasos',
+    markComplete: (name) => `Marcar “${name}” como completado`,
+    whyImportant: 'Por qué es importante',
+    steps: 'Pasos'
+  },
   guide: {
     allGuides: '← Todas las guías',
     downloadPdf: 'Descargar como PDF',

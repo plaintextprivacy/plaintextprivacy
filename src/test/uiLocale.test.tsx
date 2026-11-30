@@ -46,7 +46,7 @@ describe('Topbar', () => {
     cleanup()
   })
   it('EN on a page without a Spanish twin hides the toggle', () => {
-    at('/resources', <Topbar />)
+    at('/privacy', <Topbar />)
     expect(screen.queryByText('Español')).toBeNull()
     cleanup()
   })
@@ -61,7 +61,7 @@ describe('Topbar', () => {
     expect(h).toContain('/guides') // index not ready -> english
     expect(h).toContain('/es/about') // ready -> localized
     expect(h).toContain('/es/help') // ready -> localized
-    expect(h).toContain('/resources') // not ready -> english
+    expect(h).toContain('/es/resources') // ready -> localized
     cleanup()
   })
   it('marks the active nav link in Spanish', () => {

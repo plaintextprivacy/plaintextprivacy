@@ -1,0 +1,193 @@
+{
+  "categories": [
+    {
+      "id": "advocacy",
+      "label": "Defensa y asuntos legales",
+      "description": "Organizaciones que luchan por tus derechos digitales mediante litigios, legislación, educación y presión pública",
+      "accentColor": "var(--color-accent)",
+      "resources": [
+        {
+          "id": "eff",
+          "name": "Electronic Frontier Foundation",
+          "url": "https://eff.org",
+          "displayUrl": "eff.org",
+          "blurb": "La EFF es la principal organización sin fines de lucro dedicada a defender las libertades civiles digitales. Litiga contra los programas de vigilancia masiva, presiona a favor de leyes de cifrado sólidas y ofrece recursos para que las personas mejoren su privacidad digital",
+          "tags": ["Defensa de derechos", "Legal", "Guías gratuitas", "Noticias"]
+        },
+        {
+          "id": "privacy-rights",
+          "name": "Privacy Rights Clearinghouse",
+          "url": "https://privacyrights.org",
+          "displayUrl": "privacyrights.org",
+          "blurb": "Una organización sin fines de lucro dedicada a la educación y defensa de la privacidad de los consumidores. Publica guías sobre derechos sobre tus datos, notificaciones de filtraciones y qué hacer cuando tu información se ve comprometida",
+          "tags": [
+            "Defensa de derechos",
+            "Derechos del consumidor",
+            "Educación",
+            "Respuesta a filtraciones"
+          ]
+        },
+        {
+          "id": "epic",
+          "name": "Electronic Privacy Information Center",
+          "url": "https://epic.org",
+          "displayUrl": "epic.org",
+          "blurb": "EPIC es un centro de investigación de interés público enfocado en temas emergentes de privacidad y libertades civiles. Presenta escritos de amicus curiae, envía comentarios regulatorios y publica informes detallados sobre tecnología de vigilancia, IA y leyes de protección de datos. Destaca en análisis político y jurídico",
+          "tags": ["Defensa de derechos", "Políticas públicas", "Investigación"]
+        },
+        {
+          "id": "stop",
+          "name": "Surveillance Technology Oversight Project",
+          "url": "https://www.stopspying.org",
+          "displayUrl": "stopspying.org",
+          "blurb": "STOP litiga y aboga contra la vigilancia gubernamental a nivel estatal y local, en particular contra el uso de reconocimiento facial, rastreo de ubicación y herramientas de vigilancia policial predictiva por parte de las fuerzas del orden. Se centra en las comunidades más afectadas por los abusos de la vigilancia",
+          "tags": ["Defensa de derechos", "Vigilancia", "Gobierno local"]
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "label": "Noticias y blogs",
+      "description": "Fuentes de noticias y guías sobre privacidad y seguridad, y más",
+      "accentColor": "var(--color-purple)",
+      "resources": [
+        {
+          "id": "404media",
+          "name": "404 Media",
+          "url": "https://www.404media.co/",
+          "displayUrl": "404media.co",
+          "blurb": "404 Media es una empresa de medios independiente, propiedad de sus periodistas, que se centra principalmente en noticias de tecnología y privacidad. Cuenta con periodistas galardonados y lanzó recientemente un podcast semanal",
+          "tags": ["Noticias de tecnología", "Periodismo independiente", "Podcast"]
+        },
+        {
+          "id": "indicator",
+          "name": "Indicator Media",
+          "url": "https://indicator.media/",
+          "displayUrl": "indicator.media",
+          "blurb": "Indicator ofrece reportajes de investigación a fondo sobre ciberseguridad, tecnología y privacidad. También ofrece consejos y herramientas que ayudan a sus lectores a interactuar con el mundo digital con espíritu crítico",
+          "tags": ["Referencia", "Herramientas", "Boletín"]
+        },
+        {
+          "id": "wired",
+          "name": "Wired - Seguridad",
+          "url": "https://www.wired.com/category/security/",
+          "displayUrl": "wired.com",
+          "blurb": "Wired cubre historias a fondo sobre seguridad y privacidad, incluido contenido en video de formato largo",
+          "tags": ["Noticias de seguridad", "Noticias", "Video de formato largo"]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "label": "Referencia y herramientas",
+      "description": "Recursos confiables sobre herramientas de privacidad, guías y cómo encontrar alternativas de software",
+      "accentColor": "var(--color-teal)",
+      "resources": [
+        {
+          "id": "privacy-guides",
+          "name": "Privacy Guides",
+          "url": "https://www.privacyguides.org",
+          "displayUrl": "privacyguides.org",
+          "blurb": "Una referencia de código abierto mantenida por la comunidad que abarca alternativas de software que respetan la privacidad, marcos de modelado de amenazas y reseñas detalladas de herramientas",
+          "tags": ["Referencia", "Herramientas", "Código abierto", "Colaborativo"]
+        },
+        {
+          "id": "alternative-to",
+          "name": "AlternativeTo",
+          "url": "https://alternativeto.net/",
+          "displayUrl": "alternativeto.net",
+          "blurb": "Una base de datos colaborativa de software y herramientas recomendadas para reemplazar productos convencionales. Los miembros de la comunidad califican las herramientas y se ordenan según los comentarios de los usuarios",
+          "tags": ["Referencia", "Herramientas", "Código abierto", "Colaborativo"]
+        },
+        {
+          "id": "hibp",
+          "name": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com",
+          "displayUrl": "haveibeenpwned.com",
+          "blurb": "Ingresa tu correo electrónico o número de teléfono para ver todas las filtraciones de datos conocidas en las que ha aparecido. Úsalo para ayudarte a limpiar tus datos de internet",
+          "tags": ["Herramienta", "Verificación de filtraciones", "Gratis"]
+        },
+        {
+          "id": "inteltechniques",
+          "name": "IntelTechniques",
+          "url": "https://inteltechniques.com",
+          "displayUrl": "inteltechniques.com",
+          "blurb": "Dirigido por Michael Bazzell, ex agente del FBI, IntelTechniques publica uno de los manuales de eliminación de intermediarios de datos más completos que existen. Es un PDF gratuito que explica los procedimientos para darse de baja de cientos de intermediarios de datos. IntelTechniques también produce el podcast “Privacy, Security, & OSINT Show”",
+          "tags": ["Eliminación de datos", "Podcast", "Manual"]
+        },
+        {
+          "id": "eff-cover",
+          "name": "Cover Your Tracks (EFF)",
+          "url": "https://coveryourtracks.eff.org",
+          "displayUrl": "coveryourtracks.eff.org",
+          "blurb": "Una herramienta gratuita de la EFF que analiza tu navegador y muestra qué tan única y rastreable es tu huella digital para los anunciantes. Úsala antes y después de hacer cambios de privacidad en tu navegador para ver cuánto mejoró tu huella. Revela mucho si nunca la has revisado",
+          "tags": ["Herramienta", "Huella digital del navegador", "Gratis"]
+        },
+        {
+          "id": "digital-standard",
+          "name": "The Digital Standard",
+          "url": "https://thedigitalstandard.org",
+          "displayUrl": "thedigitalstandard.org",
+          "blurb": "Un marco de código abierto para evaluar las prácticas de privacidad, seguridad y ética de productos y servicios de consumo. Investigadores y periodistas lo usan para calificar apps y dispositivos. Es útil si quieres entender cómo maneja tus datos un producto antes de comprometerte a usarlo",
+          "tags": ["Referencia", "Investigación", "Código abierto"]
+        },
+        {
+          "id": "eff-sls",
+          "name": "Street Level Surveillance",
+          "url": "https://sls.eff.org/",
+          "displayUrl": "sls.eff.org",
+          "blurb": "Otra herramienta de la EFF que identifica una gran variedad de herramientas de vigilancia y sus capacidades usadas por las fuerzas del orden. El primer paso para resistir la vigilancia es entender las herramientas que se usan para vigilarte",
+          "tags": ["Referencia", "Investigación", "Código abierto"]
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "label": "Guías y análisis a fondo",
+      "description": "Para quienes quieren profundizar: guías completas, investigaciones y herramientas de investigación",
+      "accentColor": "var(--color-warn)",
+      "resources": [
+        {
+          "id": "ssd",
+          "name": "Surveillance Self-Defense (EFF)",
+          "url": "https://ssd.eff.org",
+          "displayUrl": "ssd.eff.org",
+          "blurb": "La guía de seguridad gratuita de la EFF, diseñada para ayudar a personas con distintos niveles de riesgo",
+          "tags": ["Guía", "Modelado de amenazas", "Varios niveles", "Gratis"]
+        },
+        {
+          "id": "hitchhikers",
+          "name": "Hitchhiker's Guide to Online Anonymity",
+          "url": "https://anonymousplanet.net/",
+          "displayUrl": "anonymousplanet.net",
+          "blurb": "Una guía exhaustiva, mantenida por la comunidad, sobre el anonimato en línea. Es más técnica que la mayoría de los recursos y es más adecuada para quienes tienen algunos conocimientos técnicos y buscan el anonimato digital",
+          "tags": ["Avanzado", "Anonimato", "OpSec", "Gratis"]
+        },
+        {
+          "id": "mozilla-pni",
+          "name": "Privacy Not Included",
+          "url": "https://foundation.mozilla.org/en/privacynotincluded/",
+          "displayUrl": "foundation.mozilla.org",
+          "blurb": "La guía para consumidores de Mozilla que investiga y califica las prácticas de privacidad y seguridad de apps, dispositivos inteligentes y productos conectados populares",
+          "tags": ["Reseñas de herramientas", "Consumo", "Investigación"]
+        },
+        {
+          "id": "data-broker-list",
+          "name": "Big Ass Data Broker Opt-Out List",
+          "url": "https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List",
+          "displayUrl": "github.com/yaelwrites",
+          "blurb": "Un repositorio de GitHub mantenido por la comunidad con enlaces directos a las páginas para darse de baja de más de 200 intermediarios de datos, sitios de búsqueda de personas y servicios de verificación de antecedentes",
+          "tags": ["Eliminación de datos", "Gratis", "Comunidad"]
+        },
+        {
+          "id": "reject-convenience",
+          "name": "Canal de YouTube Reject Convenience",
+          "url": "https://www.youtube.com/@rejectconvenience",
+          "displayUrl": "youtube.com/@rejectconvenience",
+          "blurb": "Un youtuber popular que crea contenido reflexivo y bien investigado sobre tecnología y privacidad. Publicó hace poco videos sobre la vigilancia en los autos (sí, leíste bien) y sobre cómo la privacidad está a la venta",
+          "tags": ["YouTube", "Tecnología", "Reseñas"]
+        }
+      ]
+    }
+  ]
+}

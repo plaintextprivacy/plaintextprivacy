@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import { Smartphone, LaptopMinimal, Cog, Globe, KeyRound, type LucideProps } from 'lucide-react'
+import type { Locale } from '@/lib/useLocale'
 
 import {
   faMobileScreen,
@@ -92,7 +93,6 @@ interface GetIconOptions {
 
 /**
  * returns a FontAwesome icon React element for the given registry key
- * falls back to null if the key is unrecognised
  */
 export const getIcon = (key: string, { className, size }: GetIconOptions = {}): ReactNode => {
   const icon = registry[key]
@@ -114,12 +114,13 @@ export const hasIcon = (key: string): boolean => key in registry
  * Formats a minute value as a human-readable duration string.
  * Returns hours (e.g. "~1h", "~1.5h") for 60+ minutes,
  * and minutes (e.g. "~25 min") for under 60 minutes.
+ * Spanish uses a decimal comma and a spaced unit (e.g. "~1,5 h").
  */
-export const formatDuration = (minutes: number): string => {
+export const formatDuration = (minutes: number, locale: Locale = 'en'): string => {
   if (minutes < 60) return `~${minutes} min`
   const hours = minutes / 60
   const rounded = Number.isInteger(hours) ? hours : parseFloat(hours.toFixed(1))
-  return `~${rounded}h`
+  return locale === 'es' ? `~${rounded.toLocaleString('es')} h` : `~${rounded}h`
 }
 
 type LucideIcon = React.ComponentType<LucideProps>
@@ -139,7 +140,6 @@ interface GetCategoryIconOptions {
 
 /**
  * returns a Lucide icon element for the given guide category key
- * falls back to null for unrecognised categories
  */
 export const getCategoryIcon = (
   category: string,

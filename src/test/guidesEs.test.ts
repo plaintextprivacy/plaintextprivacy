@@ -173,3 +173,30 @@ describe('index.es.json', () => {
     expect(shape(es)).toEqual(shape(en))
   })
 })
+
+// resources.es.json must mirror resources.json
+// organizations and urls are not translated
+describe('resources.es.json', () => {
+  const esPath = join(dataDir, 'resources.es.json')
+
+  it.skipIf(!existsSync(esPath))('mirrors resources.json ids, urls, colors, and tag counts', () => {
+    type ResFile = {
+      categories: Array<{
+        id: string
+        accentColor: string
+        resources: Array<{ id: string; url: string; displayUrl: string; tags: string[] }>
+      }>
+    }
+    const en = JSON.parse(readFileSync(join(dataDir, 'resources.json'), 'utf-8')) as ResFile
+    const es = JSON.parse(readFileSync(esPath, 'utf-8')) as ResFile
+
+    const shape = (f: ResFile) =>
+      f.categories.map((c) => [
+        c.id,
+        c.accentColor,
+        c.resources.map((r) => [r.id, r.url, r.displayUrl, r.tags.length])
+      ])
+
+    expect(shape(es)).toEqual(shape(en))
+  })
+})

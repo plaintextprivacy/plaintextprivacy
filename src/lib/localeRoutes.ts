@@ -13,10 +13,16 @@ import { localizePath } from '@/lib/useLocale'
  * you add its /es/ twin to App.tsx.
  *
  * Add these as each page gets translated:
- *   '/', '/guides', '/resources'
+ *   '/', '/guides'
  * TODO Leave '/privacy' off until the Spanish policy has been reviewed.
  */
-export const SPANISH_ROUTES = ['/risk-profile', '/guides/', '/about', '/help'] as const
+export const SPANISH_ROUTES = [
+  '/risk-profile',
+  '/guides/',
+  '/about',
+  '/help',
+  '/resources'
+] as const
 
 export const hasSpanishRoute = (path: string): boolean => {
   const base = localizePath(path, 'en')

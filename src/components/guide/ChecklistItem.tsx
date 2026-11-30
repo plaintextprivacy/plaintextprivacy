@@ -4,14 +4,23 @@ import type { ChecklistItem as ChecklistItemType } from '@/types/guide'
 import { RiskBadge } from './RiskBadge'
 import { RiskDots } from './RiskDots'
 import { StepList } from './StepList'
+import { uiEn } from '@/content/ui'
+import type { UiStrings } from '@/content/ui'
 
 interface ChecklistItemProps {
   item: ChecklistItemType
   initialChecked?: boolean
   onChange?: (checked: boolean) => void
+  // translated labels; defaults to english so the component works without a provider
+  labels?: UiStrings['checklistItem']
 }
 
-export const ChecklistItem = ({ item, initialChecked = false, onChange }: ChecklistItemProps) => {
+export const ChecklistItem = ({
+  item,
+  initialChecked = false,
+  onChange,
+  labels = uiEn.checklistItem
+}: ChecklistItemProps) => {
   const [open, setOpen] = useState(false)
   const [checked, setChecked] = useState(initialChecked)
 
@@ -50,7 +59,7 @@ export const ChecklistItem = ({ item, initialChecked = false, onChange }: Checkl
             checked={checked}
             onChange={handleCheck}
             onKeyDown={handleLabelKeyDown}
-            aria-label={`Mark '${name}' as complete`}
+            aria-label={labels.markComplete(name)}
             className='absolute inset-0 h-full w-full cursor-pointer opacity-0 z-10'
           />
           <span
@@ -78,7 +87,7 @@ export const ChecklistItem = ({ item, initialChecked = false, onChange }: Checkl
               {name}
             </p>
             <p className='mt-0.5 font-mono text-caption text-text-tertiary break-words'>{path}</p>
-            {!open && <p className='mt-0.5 text-caption text-text-tertiary'>Tap to expand steps</p>}
+            {!open && <p className='mt-0.5 text-caption text-text-tertiary'>{labels.expandHint}</p>}
           </div>
 
           <div className='flex shrink-0 flex-col items-center gap-1.5'>
@@ -95,14 +104,14 @@ export const ChecklistItem = ({ item, initialChecked = false, onChange }: Checkl
         >
           <div className='mt-3'>
             <h5 className='mb-1.5 text-caption font-medium uppercase tracking-widest text-text-primary'>
-              Why it's important
+              {labels.whyImportant}
             </h5>
             <p className='text-label leading-relaxed text-text-secondary'>{why}</p>
           </div>
 
           <div className='mt-2.5'>
             <h5 className='mb-1.5 text-caption font-medium uppercase tracking-widest text-text-primary'>
-              Steps
+              {labels.steps}
             </h5>
             <StepList steps={steps} />
           </div>

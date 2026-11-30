@@ -138,7 +138,7 @@ export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
                     {t.guide.downloadPdf}
                   </a>
                 )}
-                {meta.timeMinutes && <span>{formatDuration(meta.timeMinutes)}</span>}
+                {meta.timeMinutes && <span>{formatDuration(meta.timeMinutes, locale)}</span>}
                 {total > 0 && (
                   <>
                     <span aria-hidden='true'>·</span>
@@ -191,6 +191,7 @@ export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
                     item={item}
                     initialChecked={isChecked(item.id)}
                     onChange={(checked) => handleCheck(item.id, checked)}
+                    labels={t.checklistItem}
                   />
                 ))}
               </section>

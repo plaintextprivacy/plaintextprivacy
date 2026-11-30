@@ -2,13 +2,13 @@
   "categories": [
     {
       "id": "phones",
-      "label": "Phones",
+      "label": "Teléfonos",
       "icon": "mobile-screen",
       "guides": [
         {
           "slug": "iphone",
           "title": "iPhone",
-          "description": "Settings for biometrics, iCloud, location services, AirDrop, and more",
+          "description": "Ajustes de biometría, iCloud, servicios de ubicación, AirDrop y más",
           "icon": "apple",
           "risk": "critical",
           "status": "published",
@@ -17,7 +17,7 @@
         {
           "slug": "android",
           "title": "Android",
-          "description": "Settings for biometrics, app permissions, location services, 2FA, and more",
+          "description": "Ajustes de biometría, permisos de apps, servicios de ubicación, 2FA y más",
           "icon": "robot",
           "risk": "critical",
           "status": "published",
@@ -25,17 +25,17 @@
         },
         {
           "slug": "signal",
-          "title": "Signal set up",
-          "description": "Settings for the Signal messaging app to enhance secure communication",
+          "title": "Configuración de Signal",
+          "description": "Ajustes de la app de mensajería Signal para reforzar la comunicación segura",
           "icon": "signal",
           "risk": "critical",
           "status": "published",
-          "tags": ["signal", "messaging", "e2ee", "notifications", "disappearing messages"]
+          "tags": ["signal", "mensajería", "e2ee", "notificaciones", "mensajes temporales"]
         },
         {
           "slug": "app-alternatives",
           "title": "Apps",
-          "description": "Best app alternatives for messaging, email, file transfer, and more",
+          "description": "Las mejores alternativas de apps para mensajería, correo, transferencia de archivos y más",
           "icon": "mobile-screen-button",
           "risk": "high",
           "status": "published",
@@ -46,21 +46,21 @@
             "session",
             "protonmail",
             "wormhole",
-            "file transfer",
-            "period tracker"
+            "transferencia de archivos",
+            "registro del período"
           ]
         },
         {
           "slug": "phone-relay",
-          "title": "Phone relay",
-          "description": "Use relay numbers and VoIP to keep your real number private when signing up for services",
+          "title": "Teléfono de relevo",
+          "description": "Usa números de relevo y VoIP para mantener privado tu número real al registrarte en servicios",
           "icon": "phone",
           "risk": "medium",
           "status": "coming-soon",
           "tags": [
-            "phone number",
+            "número de teléfono",
             "voip",
-            "relay",
+            "relevo",
             "firefox relay",
             "google voice",
             "mysudo",
@@ -71,77 +71,77 @@
     },
     {
       "id": "computers",
-      "label": "Computers",
+      "label": "Computadoras",
       "icon": "laptop",
       "guides": [
         {
           "slug": "macos",
           "title": "MacOS",
-          "description": "Full-disk encryption, telemetry controls, firewall setup, and secure cloud storage",
+          "description": "Cifrado de disco completo, control de telemetría, configuración del firewall y almacenamiento seguro en la nube",
           "icon": "apple",
           "risk": "critical",
           "status": "published",
-          "tags": ["macos", "apple", "icloud", "filevault", "bitlocker", "encryption", "antivirus"]
+          "tags": ["macos", "apple", "icloud", "filevault", "bitlocker", "cifrado", "antivirus"]
         },
         {
           "slug": "windows",
           "title": "Windows",
-          "description": "Full-disk encryption, telemetry controls, firewall setup, and secure cloud storage",
+          "description": "Cifrado de disco completo, control de telemetría, configuración del firewall y almacenamiento seguro en la nube",
           "icon": "microsoft",
           "risk": "critical",
           "status": "published",
-          "tags": ["windows", "microsoft", "bitlocker", "encryption", "antivirus"]
+          "tags": ["windows", "microsoft", "bitlocker", "cifrado", "antivirus"]
         },
         {
           "slug": "linux",
           "title": "Linux",
-          "description": "Full-disk encryption, telemetry controls, firewall setup, and secure cloud storage",
+          "description": "Cifrado de disco completo, control de telemetría, configuración del firewall y almacenamiento seguro en la nube",
           "icon": "linux",
           "risk": "critical",
           "status": "published",
-          "tags": ["linux", "encryption", "antivirus"]
+          "tags": ["linux", "cifrado", "antivirus"]
         }
       ]
     },
     {
       "id": "browsing",
-      "label": "Web browsing",
+      "label": "Navegación web",
       "icon": "globe",
       "guides": [
         {
           "slug": "browsers",
-          "title": "Browsers",
-          "description": "Privacy-focused browsers and search engines to meet your privacy and security needs",
+          "title": "Navegadores",
+          "description": "Navegadores y motores de búsqueda enfocados en la privacidad para cubrir tus necesidades de privacidad y seguridad",
           "icon": "globe",
           "risk": "critical",
           "status": "published",
           "tags": [
-            "browser",
+            "navegador",
             "chrome",
             "firefox",
             "brave",
-            "search engine",
+            "motor de búsqueda",
             "vpn",
             "cookies",
-            "extensions",
-            "fingerprinting"
+            "extensiones",
+            "huella digital del navegador"
           ]
         },
         {
           "slug": "search-engines",
-          "title": "Search Engines",
-          "description": "Privacy-focused search engines to meet your privacy and security needs",
+          "title": "Motores de búsqueda",
+          "description": "Motores de búsqueda enfocados en la privacidad para cubrir tus necesidades de privacidad y seguridad",
           "icon": "magnifying-glass",
           "risk": "critical",
           "status": "published",
           "tags": [
-            "browser",
+            "navegador",
             "google",
             "firefox",
             "brave",
-            "search engine",
+            "motor de búsqueda",
             "vpn",
-            "search",
+            "búsqueda",
             "kagi",
             "duckduckgo",
             "brave",
@@ -150,17 +150,17 @@
         },
         {
           "slug": "passwords-mfa",
-          "title": "Passwords",
-          "description": "Recommendations for password managers, passkeys, hardware security keys, and MFA setup",
+          "title": "Contraseñas",
+          "description": "Recomendaciones sobre administradores de contraseñas, llaves de acceso (passkeys), llaves de seguridad físicas y configuración de MFA",
           "icon": "lock",
           "risk": "critical",
           "status": "published",
-          "tags": ["passwords", "mfa", "2fa", "authenticator", "yubikey", "passkeys", "bitwarden"]
+          "tags": ["contraseñas", "mfa", "2fa", "autenticador", "yubikey", "passkeys", "bitwarden"]
         },
         {
           "slug": "vpns",
-          "title": "VPNs",
-          "description": "Understand when to use a VPN and how to choose the right provider for you",
+          "title": "VPN",
+          "description": "Entiende cuándo usar una VPN y cómo elegir el proveedor adecuado para ti",
           "icon": "lock",
           "risk": "critical",
           "status": "published",
@@ -168,102 +168,125 @@
         },
         {
           "slug": "email-privacy",
-          "title": "Email privacy",
-          "description": "Privacy-focused email providers and email masking",
+          "title": "Privacidad del correo",
+          "description": "Proveedores de correo enfocados en la privacidad y enmascaramiento de correo",
           "icon": "envelope",
           "risk": "high",
           "status": "published",
-          "tags": ["email", "proton", "masking", "relay", "temporary email"]
+          "tags": ["correo", "proton", "enmascaramiento", "relevo", "correo temporal"]
         }
       ]
     },
     {
       "id": "digital footprint",
-      "label": "Digital footprint",
+      "label": "Huella digital",
       "icon": "key",
       "guides": [
         {
           "slug": "social-media",
-          "title": "Social media",
-          "description": "Lock down Facebook, Instagram, and other platforms or leave them entirely",
+          "title": "Redes sociales",
+          "description": "Protege Facebook, Instagram y otras plataformas, o déjalas por completo",
           "icon": "facebook",
           "risk": "high",
           "status": "published",
-          "tags": ["social media", "facebook", "meta", "instagram", "privacy", "footprint"]
+          "tags": [
+            "redes sociales",
+            "facebook",
+            "meta",
+            "instagram",
+            "privacidad",
+            "huella digital"
+          ]
         },
         {
           "slug": "data-brokers",
-          "title": "Data brokers",
-          "description": "Find and remove your profiles from data broker databases. Manual and paid approaches covered",
+          "title": "Intermediarios de datos",
+          "description": "Encuentra y elimina tus perfiles de las bases de datos de los intermediarios de datos. Se cubren enfoques manuales y de pago",
           "icon": "folder-open",
           "risk": "high",
           "status": "published",
           "tags": [
-            "data broker",
+            "intermediario de datos",
             "spokeo",
             "whitepages",
-            "opt out",
-            "people finder",
-            "deletion",
-            "privacy"
+            "darse de baja",
+            "buscador de personas",
+            "eliminación",
+            "privacidad"
           ]
         }
       ]
     },
     {
       "id": "advanced",
-      "label": "Advanced",
+      "label": "Avanzado",
       "icon": "gear",
       "guides": [
         {
           "slug": "de-google",
-          "title": "De-Googling",
-          "description": "Ditch Google's tools and services for privacy-minded alternatives",
+          "title": "Dejar Google",
+          "description": "Deja las herramientas y servicios de Google por alternativas que respetan tu privacidad",
           "icon": "google",
           "risk": "critical",
           "status": "published",
-          "tags": ["google", "gemini", "chrome", "opt out"]
+          "tags": ["google", "gemini", "chrome", "darse de baja"]
         },
         {
           "slug": "metadata",
-          "title": "File metadata",
-          "description": "Metadata in files and images often capture an astonishing amount of details about you, your devices, and the location the file was generated or created",
+          "title": "Metadatos de archivos",
+          "description": "Los metadatos de archivos e imágenes suelen revelar una cantidad asombrosa de detalles sobre ti, tus dispositivos y el lugar donde se generó o creó el archivo",
           "icon": "files",
           "risk": "high",
           "status": "published",
-          "tags": ["metadata", "documents", "pdf", "geo location", "photos", "exif data"]
+          "tags": ["metadatos", "documentos", "pdf", "geolocalización", "fotos", "datos exif"]
         },
         {
           "slug": "ai-privacy",
-          "title": "AI & your data",
-          "description": "Opt out of AI training, avoid LLMs, protect sensitive conversations, and run local LLMs to keep your data off corporate servers",
+          "title": "IA y tus datos",
+          "description": "Rechaza el entrenamiento de IA, evita los LLM, protege tus conversaciones sensibles y ejecuta LLM locales para mantener tus datos fuera de los servidores de las empresas",
           "icon": "robot",
           "risk": "high",
           "status": "coming-soon",
-          "tags": ["ai", "chatgpt", "llm", "gemini", "training data", "opt out", "local llm"]
+          "tags": [
+            "ia",
+            "chatgpt",
+            "llm",
+            "gemini",
+            "datos de entrenamiento",
+            "darse de baja",
+            "llm local"
+          ]
         },
         {
           "slug": "smart-devices",
-          "title": "Smart devices",
-          "description": "Smart TVs, voice assistants, fitness trackers, and security cameras all collect personal information about you to sell to data brokers",
+          "title": "Dispositivos inteligentes",
+          "description": "Los televisores inteligentes, asistentes de voz, rastreadores de actividad y cámaras de seguridad recopilan información personal sobre ti para venderla a intermediarios de datos",
           "icon": "tv",
           "risk": "medium",
           "status": "coming-soon",
-          "tags": ["smart tv", "iot", "fitbit", "voice assistant", "alexa", "homepod", "privacy"]
+          "tags": [
+            "televisor inteligente",
+            "iot",
+            "fitbit",
+            "asistente de voz",
+            "alexa",
+            "homepod",
+            "privacidad"
+          ]
         },
         {
           "slug": "travel",
-          "title": "Travel",
-          "description": "Prepare your devices for border crossings, know your rights, and protect your sensitive data while on the road",
+          "title": "Viajes",
+          "description": "Prepara tus dispositivos para cruces fronterizos, conoce tus derechos y protege tus datos sensibles durante el viaje",
           "icon": "plane",
           "risk": "high",
           "status": "published",
-          "tags": ["travel", "border", "tsa", "phone", "laptop", "customs", "privacy", "cbp"]
+          "tags": ["viajes", "frontera", "tsa", "teléfono", "laptop", "aduana", "privacidad", "cbp"]
         },
         {
           "slug": "software-alternatives",
           "title": "Software",
-          "description": "Replacements for commonly used software that prioritize privacy and security",
+          "description": "Reemplazos para el software de uso común que priorizan la privacidad y la seguridad",
           "icon": "toolbox",
           "risk": "medium",
           "status": "coming-soon",

@@ -39,6 +39,12 @@ export interface UiStrings {
     relatedGuides: string
     goToSection: (label: string) => string
   }
+  checklistItem: {
+    expandHint: string
+    markComplete: (name: string) => string
+    whyImportant: string
+    steps: string
+  }
   guide: {
     allGuides: string
     downloadPdf: string
@@ -92,6 +98,12 @@ export const uiEn: UiStrings = {
     onThisGuide: 'On this guide',
     relatedGuides: 'Related guides',
     goToSection: (label) => `Go to section: ${label}`
+  },
+  checklistItem: {
+    expandHint: 'Tap to expand steps',
+    markComplete: (name) => `Mark '${name}' as complete`,
+    whyImportant: "Why it's important",
+    steps: 'Steps'
   },
   guide: {
     allGuides: '← All guides',
