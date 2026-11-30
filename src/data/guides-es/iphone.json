@@ -1,0 +1,520 @@
+{
+  "slug": "iphone",
+  "layout": "checklist",
+  "category": "phones",
+  "title": "iPhone",
+  "subtitle": "Tu iPhone recopila muchos datos de forma predeterminada, incluyendo tu ubicación, actividad en aplicaciones, relaciones personales e identificadores publicitarios. Esta guía ofrece ajustes y funciones que te ayudarán a mejorar tu privacidad y seguridad. No es necesario hacerlo todo para obtener algún beneficio. Concéntrate en lo que tenga sentido para tu situación.",
+  "meta": {
+    "reviewed": "Mayo 2026",
+    "timeMinutes": 45,
+    "platforms": [
+      "iOS 26+"
+    ]
+  },
+  "context": {
+    "title": "Antes de empezar",
+    "body": "Para cada sección, pregúntate qué estás tratando de proteger, quién podría querer obtener acceso (no autorizado) a ello, qué tan probable es que alguien intente acceder a esos datos y qué pasaría si lo consiguen. Por ejemplo, podrías considerar activar Advanced Data Protection porque tienes información sensible respaldada en tu cuenta de iCloud.",
+    "body2": "Si no encuentras un ajuste en tu teléfono, consulta la Guía del Usuario de iPhone enlazada en la parte inferior de la mayoría de los acordeones y busca tu versión de iOS."
+  },
+  "warning": {
+    "body": "Algunos tribunales han dictaminado que usar tu huella dactilar o Face ID para desbloquear tu teléfono es un acto no testimonial, lo que significa que las fuerzas del orden podrían obligarte legalmente a desbloquear tu teléfono con esos métodos sin una orden judicial. Tu contraseña es un acto testimonial, protegido por la Quinta Enmienda, por lo que no se te puede obligar *legalmente* a revelarla. Ten esto en cuenta al configurar los ajustes de Face ID y código de acceso."
+  },
+  "sections": [
+    {
+      "id": "general",
+      "label": "General",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "automatic-updates",
+          "name": "Actualizaciones automáticas",
+          "path": "Settings → General → Software Update",
+          "risk": "critical",
+          "why": "Mantener el sistema operativo actualizado es clave para la seguridad de tu teléfono, ya que garantiza que las actualizaciones de seguridad se instalen de inmediato. Las versiones más recientes pueden bloquear herramientas como Cellebrite y GrayKey.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `General` → `Software Update` → `Automatic Updates`"
+            },
+            {
+              "text": "Activa `Automatically Install`"
+            },
+            {
+              "text": "Luego, abre `Settings` → `Privacy & Security` → `Background Security Improvements`"
+            },
+            {
+              "text": "Activa `Automatically Install`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Update iOS on iPhone - Apple",
+              "url": "https://support.apple.com/guide/iphone/update-ios-iph3e504502/ios"
+            }
+          ]
+        },
+        {
+          "id": "public-activity",
+          "name": "Desactiva la actividad pública",
+          "path": "Venmo → Me → Settings → Privacy",
+          "risk": "high",
+          "why": "Desactiva tu actividad pública en aplicaciones como Venmo. Las transacciones son públicas de forma predeterminada. La actividad pública puede usarse para vincularte con otras personas, como amigos y familiares.",
+          "steps": [
+            {
+              "text": "Abre `Venmo` → `Me` → `Settings` → `Privacy`"
+            },
+            {
+              "text": "En `Default Privacy Settings` → cambia a `Private`"
+            },
+            {
+              "text": "En `More` → `Past Transactions` → `Change All to Private`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Who Can See What You Do On Venmo? - Consumer Reports",
+              "url": "https://www.consumerreports.org/money/digital-payments/who-can-see-what-you-do-on-venmo-a6906448606/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biometrics",
+      "label": "Biometría y código de acceso",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "alphanumeric-passcode",
+          "name": "Usa un código de acceso alfanumérico",
+          "path": "Settings → Face ID & Passcode → Change Passcode",
+          "risk": "critical",
+          "why": "Una contraseña alfanumérica (es decir, con números, letras y caracteres especiales) de 8 caracteres o más es más segura que un PIN de 4 o 6 dígitos. Si es posible, procura que tenga 12 caracteres o más.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Face ID & Passcode`"
+            },
+            {
+              "text": "Toca `Change Passcode` e ingresa tu código de acceso actual"
+            },
+            {
+              "text": "Toca `Passcode Options`"
+            },
+            {
+              "text": "Selecciona `Custom Alphanumeric Code`"
+            },
+            {
+              "text": "Elige una frase de contraseña que puedas memorizar. Procura que tenga 8 caracteres o más"
+            }
+          ],
+          "sources": [
+            {
+              "label": "iPhone User Guide - Apple",
+              "url": "https://support.apple.com/guide/iphone/set-a-passcode-iph14a867ae/ios"
+            }
+          ]
+        },
+        {
+          "id": "phone-wipe",
+          "name": "Borra el teléfono tras intentos fallidos de código",
+          "path": "Settings → Face ID & Passcode → Erase Data",
+          "risk": "critical",
+          "why": "Configura tu teléfono para que borre sus datos y ajustes después de 10 intentos fallidos de código. Esto evita que alguien pueda acceder a tu teléfono por fuerza bruta, incluyendo muchas herramientas forenses.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Face ID & Passcode`"
+            },
+            {
+              "text": "Desplázate hasta `Erase Data` → actívalo"
+            },
+            {
+              "text": "Toca `Enable`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "How to Erase Your iOS Device After Too Many Failed Passcode Attempts - How to Geek",
+              "url": "https://www.howtogeek.com/264369/how-to-erase-your-ios-device-after-too-many-failed-passcode-attempts/"
+            }
+          ]
+        },
+        {
+          "id": "biometrics",
+          "name": "Restringe la biometría",
+          "path": "Settings → Face ID & Passcode",
+          "risk": "critical",
+          "why": "La mejor práctica es desactivar la biometría por completo; sin embargo, ese consejo no es viable para todas las personas. Además, Advanced Data Protection no está disponible si no tienes la biometría activada.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Face ID & Passcode`"
+            },
+            {
+              "text": "Desplázate hasta `Face ID Attention` → activa `Require Attention for Face ID`"
+            },
+            {
+              "text": "Puedes desactivar la biometría temporalmente en una emergencia activando la pantalla de apagado (mantén presionados el botón de encendido y el de volumen, o presiona rápidamente el botón de encendido 5 veces)"
+            }
+          ],
+          "sources": [
+            {
+              "label": "iPhone User Guide - Apple",
+              "url": "https://support.apple.com/guide/iphone/set-up-face-id-iph6d162927a/26/ios/26"
+            }
+          ]
+        },
+        {
+          "id": "control-center",
+          "name": "Desactiva el Centro de Control en la pantalla de bloqueo",
+          "path": "Settings → Face ID & Passcode",
+          "risk": "high",
+          "why": "Este ajuste hace que el Centro de Control sea inaccesible mientras tu teléfono está bloqueado. Esto puede evitar que alguien active el modo avión o desactive los datos móviles sin tu consentimiento. Aún podrán apagar tu teléfono, pero eso no representa un problema.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Face ID & Passcode`"
+            },
+            {
+              "text": "En `Allow access when locked` → desactiva `Control Center`"
+            }
+          ]
+        },
+        {
+          "id": "passcode-changes",
+          "name": "Bloquea los cambios a Face ID y código de acceso",
+          "path": "Settings → Screen Time → Content & Privacy Restrictions",
+          "risk": "high",
+          "why": "Esto desactiva la posibilidad de hacer cambios en tu Face ID o código de acceso y oculta la opción en tus ajustes. Para aumentar la eficacia de este ajuste, debes establecer un código de Tiempo en pantalla y asegurarte de que sea diferente a tu código de acceso del iPhone. Nota: para hacer cambios futuros en Face ID y código de acceso, deberás volver a activar este ajuste.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Screen Time` → `Content & Privacy Restrictions`"
+            },
+            {
+              "text": "En `Allow Changes to` → cambia `Passcode & Face ID` a `Don't Allow`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icloud",
+      "label": "Protección de iCloud",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "2fa",
+          "name": "Activa la autenticación en dos pasos (2FA)",
+          "path": "Settings → [Your Name] → Sign-In & Security → Two-Factor Authentication",
+          "risk": "critical",
+          "why": "La autenticación en dos pasos puede evitar que alguien acceda a tu cuenta de iCloud incluso si tiene tu contraseña.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `[Your Name]` → `Sign-In & Security` → `Two-Factor Authentication`"
+            },
+            {
+              "text": "Sigue las instrucciones en pantalla"
+            }
+          ]
+        },
+        {
+          "id": "recovery-key",
+          "name": "Activa la Clave de Recuperación",
+          "path": "Settings → [Your Name] → Sign-In & Security → Recovery Key",
+          "risk": "critical",
+          "why": "Te permite recuperar el acceso a tu cuenta si pierdes tus credenciales de inicio de sesión o si alguien toma el control de tu cuenta. Asegúrate de guardar tu clave de recuperación en un lugar seguro, como un gestor de contraseñas, y no en tu teléfono o computadora.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `[Your Name]` → `Sign-In & Security` → `Recovery Key`"
+            },
+            {
+              "text": "Sigue las instrucciones en pantalla"
+            }
+          ]
+        },
+        {
+          "id": "advanced-data-protection",
+          "name": "Activa Advanced Data Protection",
+          "path": "Settings → [Your Name] → iCloud → Advanced Data Protection",
+          "risk": "critical",
+          "why": "Advanced Data Protection habilita el cifrado de extremo a extremo para las copias de seguridad de iCloud, fotos, notas, mensajes y más. Solo tus dispositivos pueden descifrar los datos; ni siquiera Apple puede acceder a ellos. Ten en cuenta que debes tener la biometría activada para poder activarlo.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `[your name]` → `iCloud`"
+            },
+            {
+              "text": "Abre `Advanced Data Protection`"
+            },
+            {
+              "text": "Selecciona `Turn On Advanced Data Protection` y sigue las instrucciones en pantalla"
+            },
+            {
+              "text": "Configura un `Account Recovery Contact` o guarda tu `Recovery Key` para no perder el acceso a tu iCloud"
+            }
+          ]
+        },
+        {
+          "id": "find-my",
+          "name": "Activa Find My",
+          "path": "Settings → [Your Name] → Find My",
+          "risk": "high",
+          "why": "Puedes configurar Find My para que tu teléfono pueda localizarse incluso si se quedó sin batería o fue apagado; enviará la última ubicación conocida. Configurar Find My también te permite borrar tu iPhone de forma remota desde otro dispositivo de tu cuenta. Ten en cuenta que el borrado remoto solo funciona si tu teléfono está encendido y conectado a datos móviles o wifi.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `[your name]` → `Find My` → `Find My iPhone`"
+            },
+            {
+              "text": "Activa `Find My network`"
+            },
+            {
+              "text": "Activa `Send Last Location`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Add your iPhone to Find My - Apple",
+              "url": "https://support.apple.com/guide/iphone/add-your-iphone-iph9a847efc7/26/ios/26"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "label": "Servicios de ubicación",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "location-services",
+          "name": "Restringe los servicios de ubicación",
+          "path": "Settings → Privacy & Security → Location Services",
+          "risk": "critical",
+          "why": "Los datos de ubicación se venden activamente a corredores de datos y han sido comprados por agencias federales, incluyendo al ICE, para localizar personas. La mayoría de las aplicaciones no tienen una necesidad legítima de conocer tu ubicación, especialmente en segundo plano.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `Location Services`"
+            },
+            {
+              "text": "En aplicaciones que no necesitan tu ubicación (redes sociales, compras, juegos), selecciona `Never`"
+            },
+            {
+              "text": "En aplicaciones que ocasionalmente necesitan la ubicación (mapas, transporte compartido, entrega de comida), selecciona `While Using the App`"
+            },
+            {
+              "text": "Desplázate hasta `System Services` y desactiva `Location-Based Ads`, `Location-Based Apple Suggestions` y `Significant Locations`"
+            },
+            {
+              "text": "También desactiva `iPhone Analytics` y `Routing & Traffic` si no usas Apple Maps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tracking",
+      "label": "Seguimiento de aplicaciones",
+      "risk": "high",
+      "items": [
+        {
+          "id": "cross-app-tracking",
+          "name": "Desactiva las solicitudes de seguimiento entre aplicaciones",
+          "path": "Settings → Privacy & Security → Tracking",
+          "risk": "high",
+          "why": "Cuando Allow Apps to Request to Track está activado, las aplicaciones pueden pedirte permiso para rastrear tu actividad en otras aplicaciones, alimentando tus datos a redes publicitarias. Al desactivarlo, las aplicaciones ni siquiera podrán mostrarte esa solicitud, y cualquier permiso existente se revocará automáticamente.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `Tracking`"
+            },
+            {
+              "text": "Desactiva `Allow Apps to Request to Track`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "Notificaciones",
+      "risk": "high",
+      "items": [
+        {
+          "id": "notification-previews",
+          "name": "Oculta las vistas previas de notificaciones",
+          "path": "Settings → Notifications → Show Previews",
+          "risk": "high",
+          "why": "Las notificaciones push pueden vincularse a tu identidad. Se ha documentado que el FBI ha solicitado registros de notificaciones push a Apple, y recientemente se extrajeron datos de notificaciones push de un iPhone.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Notifications`"
+            },
+            {
+              "text": "Toca `Show Previews` en la parte superior y selecciona `When Unlocked` o `Never`"
+            },
+            {
+              "text": "Para aplicaciones de alto riesgo (Signal, banca, correo electrónico), abre cada aplicación en la lista de notificaciones y configura `Show Previews` en `Never` individualmente"
+            }
+          ],
+          "sources": [
+            {
+              "label": "FBI has requested push notification records from Apple and Google - Washington Post",
+              "url": "https://www.washingtonpost.com/technology/2024/02/29/push-notification-surveillance-fbi/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airdrop",
+      "label": "AirDrop",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "airdrop-contacts-only",
+          "name": "Restringe AirDrop solo a contactos",
+          "path": "Settings → General → AirDrop",
+          "risk": "medium",
+          "why": "Tener AirDrop configurado en Everyone permite que cualquier persona cercana intente enviarte archivos. Aunque suele ser solo una molestia, también puede ser usado por personas malintencionadas para enviar contenido dañino a tu dispositivo.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `General` → `AirDrop`"
+            },
+            {
+              "text": "Selecciona `Contacts Only` para el uso diario, o `Receiving Off` cuando estés en espacios públicos concurridos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "label": "ID publicitario",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "personalized-ads",
+          "name": "Restablece y desactiva los anuncios personalizados",
+          "path": "Settings → Privacy & Security → Apple Advertising",
+          "risk": "medium",
+          "why": "Tu Identificador Publicitario (IDFA) es un ID único vinculado a tu dispositivo que las redes publicitarias usan para rastrear tu comportamiento entre aplicaciones y crear un perfil detallado. Desactivar los anuncios personalizados limita ese perfilamiento.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `Apple Advertising`"
+            },
+            {
+              "text": "Desactiva `Personalized Ads`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theft",
+      "label": "Protección de dispositivo robado",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "stolen-device-protection",
+          "name": "Activa la Protección de Dispositivo Robado",
+          "path": "Settings → Face ID & Passcode → Stolen Device Protection",
+          "risk": "medium",
+          "why": "La Protección de Dispositivo Robado añade autenticación biométrica y un retraso de seguridad de una hora para acciones sensibles cuando estás fuera de ubicaciones habituales, evitando que un ladrón que haya visto tu código de acceso pueda bloquearte el acceso a tu cuenta.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Face ID & Passcode`"
+            },
+            {
+              "text": "Desplázate hacia abajo y toca `Stolen Device Protection`"
+            },
+            {
+              "text": "Activa `Stolen Device Protection`"
+            },
+            {
+              "text": "En Require Security Delay, considera seleccionar `Always` para obtener la máxima protección"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Avanzado",
+      "risk": "high",
+      "items": [
+        {
+          "id": "security-key",
+          "name": "Activa las llaves de seguridad para la 2FA",
+          "path": "Settings → [your name] → Sign-In & Security",
+          "risk": "high",
+          "why": "Las llaves de seguridad son dispositivos físicos, como YubiKey, que funcionan como una forma adicional de autenticación. Una vez configuradas, no se puede acceder a tu cuenta de iCloud sin la llave de seguridad física. Ten en cuenta que Apple requiere configurar al menos 2 llaves por si una se pierde.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `[your name]` → `Sign-In & Security` → `Two-Factor Authentication` → `Security Keys`"
+            },
+            {
+              "text": "Toca `Add Security Keys`"
+            },
+            {
+              "text": "Sigue las instrucciones en pantalla"
+            }
+          ],
+          "sources": [
+            {
+              "label": "iPhone User Guide - Apple",
+              "url": "https://support.apple.com/guide/iphone/use-security-keys-iph5acc5b28c/ios"
+            }
+          ]
+        },
+        {
+          "id": "lockdown-mode",
+          "name": "Modo Aislamiento (Lockdown Mode)",
+          "path": "Settings → Privacy & Security → Lockdown Mode",
+          "risk": "high",
+          "why": "El Modo Aislamiento es un ajuste restrictivo que puedes usar en una emergencia o cuando tengas motivos razonables para creer que tu teléfono corre el riesgo de ser confiscado. Bloquea las conexiones USB-C, impide el uso de la biometría (solo después del primer reinicio) y desactiva muchas otras funciones. Es probable que solo necesites activarlo en ciertos momentos, ya que es muy restrictivo para el uso diario.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `Lockdown Mode` → `Turn On Lockdown Mode`"
+            },
+            {
+              "text": "Sigue las instrucciones en pantalla"
+            }
+          ],
+          "sources": [
+            {
+              "label": "About Lockdown Mode - Apple",
+              "url": "https://support.apple.com/en-us/105120"
+            }
+          ]
+        },
+        {
+          "id": "lockdown-shortcut",
+          "name": "Acceso directo al Modo Aislamiento",
+          "path": "Shortcuts → New Shortcut",
+          "risk": "high",
+          "why": "A diferencia de Android, iOS no tiene un acceso directo integrado para activar el Modo Aislamiento. Sin embargo, es posible crear uno usando la función Shortcuts, disponible en la mayoría de los iPhone.",
+          "steps": [
+            {
+              "text": "Abre `Shortcuts` → `+ (plus sign)`"
+            },
+            {
+              "text": "Busca `Open URLs`"
+            },
+            {
+              "text": "Toca `URL` para editar"
+            },
+            {
+              "text": "Pega lo siguiente: `prefs:root=Privacy&path=LOCKDOWN_MODE` y luego renómbralo como 'Lockdown'"
+            },
+            {
+              "text": "Luego, agrégalo a tu Centro de Control → desliza hacia abajo para abrir el Centro de Control → mantén presionada la pantalla hasta que puedas editar los widgets"
+            },
+            {
+              "text": "Toca `Add a Control` → busca `Shortcuts` → `Run Shortcut` → `Choose` → selecciona el acceso directo que creaste → luego sal de las instrucciones"
+            }
+          ],
+          "sources": [
+            {
+              "label": "iPhone User Guide - Apple",
+              "url": "https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

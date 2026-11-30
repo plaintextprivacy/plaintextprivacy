@@ -28,6 +28,11 @@ export const App = () => {
         <Route path='/about' element={<AboutPage />} />
         <Route path='/privacy' element={<PrivacyPolicyPage />} />
         <Route path='*' element={<Navigate to='/' replace />} />
+        { /* Spanish routes*/ }
+        <Route path='/es' element={<HomePage />} />
+        <Route path='/es/guides' element={<GuidesIndexPage />} />
+        <Route path='/es/guides/:slug' element={<GuidePage />} />
+        <Route path='/es/risk-profile' element={<RiskProfilePage />} />
       </Routes>
     </BrowserRouter>
   )

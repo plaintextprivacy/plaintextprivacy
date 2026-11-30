@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { PageLayout } from '@/components/layout/PageLayout'
 import {
-  QUESTIONS,
-  PROFILES,
   scoreAnswers,
   saveProfile,
   loadProfile,
@@ -12,14 +10,24 @@ import {
   type Answers,
   type ProfileLevel
 } from '@/lib/riskProfile'
+import { QUESTIONS as QUESTIONS_EN, PROFILES as PROFILES_EN } from '@/content/riskProfileContent'
+import { QUESTIONS_ES, PROFILES_ES } from '@/content/riskProfileContent.es'
+import { riskProfilePageContentEn } from '@/content/riskProfilePageUI'
+import { riskProfilePageContentEs } from '@/content/riskProfilePageUI.es'
+import { useLocale, localizePath } from '@/lib/useLocale'
 import type { GuidesIndex } from '@/types/guide'
-import indexData from '@/data/index.json'
+import indexDataEn from '@/data/index.json'
+import indexDataEs from '@/data/index.es.json'
 import { getIcon } from '@/lib/iconMap'
 
-const { categories } = indexData as GuidesIndex
-const allGuides = categories.flatMap((c) => c.guides)
+const QUESTIONS_BY_LOCALE = { en: QUESTIONS_EN, es: QUESTIONS_ES }
+const PROFILES_BY_LOCALE = { en: PROFILES_EN, es: PROFILES_ES }
+const PAGE_CONTENT_BY_LOCALE = { en: riskProfilePageContentEn, es: riskProfilePageContentEs }
+const INDEX_BY_LOCALE = { en: indexDataEn, es: indexDataEs }
 
 const ThreatModelingBlurb = () => {
+  const locale = useLocale()
+  const t = PAGE_CONTENT_BY_LOCALE[locale].threatModelingBlurb
   const [open, setOpen] = useState(false)
 
   return (
@@ -30,13 +38,8 @@ const ThreatModelingBlurb = () => {
         className='flex w-full items-center justify-between px-5 py-4 text-left'
       >
         <div>
-          <p className='text-body font-medium text-text-primary'>What is threat modeling?</p>
-          <p className='mt-0.5 text-label text-text-secondary'>
-            Threat modeling is a process to identify, communicate, and understand threats and
-            mitigations related to protecting something of value. For individuals, "something of
-            value" can be your banking information, nationality, sexual orientation, marital status,
-            or anything else you wish to protect.
-          </p>
+          <p className='text-body font-medium text-text-primary'>{t.toggleTitle}</p>
+          <p className='mt-0.5 text-label text-text-secondary'>{t.toggleSubtitle}</p>
         </div>
         <ChevronDown
           size={16}
@@ -47,35 +50,11 @@ const ThreatModelingBlurb = () => {
       {open && (
         <div className='border-t border-default px-5 pb-5 pt-4'>
           <div className='flex flex-col gap-4 text-body leading-relaxed text-text-secondary'>
-            <p>
-              A lot of privacy advice is given without considering a person's individual situation.
-              You hear 'use a VPN,' 'use Signal,' 'delete your social media'. Threat modeling is the
-              practice of answering those questions before reaching for tools.
-            </p>
-
-            <p>
-              A threat model doesn't have to be complicated. At its core it's just four questions:
-            </p>
+            <p>{t.intro}</p>
+            <p>{t.fourQuestionsIntro}</p>
 
             <div className='flex flex-col gap-3 rounded-lg bg-bg-tertiary p-4'>
-              {[
-                {
-                  q: 'What do I want to protect?',
-                  a: 'Your personal communications, location history, financial records, identity, relationships, or professional work. Anything that would cause harm if exposed or accessed by someone without your consent.'
-                },
-                {
-                  q: 'Who might want access to it?',
-                  a: 'This could be a corporation building an advertising profile, a stalker or abusive ex-partner, an employer, a government agency, or a opportunistic criminal.'
-                },
-                {
-                  q: 'How likely is that threat, really?',
-                  a: 'A journalist covering organized crime has a different threat level than someone who just wants to stop Google from tracking their searches.'
-                },
-                {
-                  q: 'What happens if I fail?',
-                  a: "Some exposures are inconvenient. Others are dangerous. Thinking about consequences helps you decide how much friction you're willing to accept in exchange for protection."
-                }
-              ].map(({ q, a }) => (
+              {t.questions.map(({ q, a }) => (
                 <div key={q}>
                   <p className='mb-1 font-medium text-text-primary'>{q}</p>
                   <p>{a}</p>
@@ -84,19 +63,16 @@ const ThreatModelingBlurb = () => {
             </div>
 
             <p>
-              The assessment below uses your answers to suggest which guides to prioritize and which
-              risk levels to focus on. It's not a substitute for a full threat model, but it's a
-              practical first step. If your situation is complex or high-stakes, consider working
-              through a more detailed assessment. The{' '}
+              {t.closing.before}{' '}
               <a
                 href='https://ssd.eff.org/module/your-security-plan'
                 target='_blank'
                 rel='noopener noreferrer'
                 className='text-accent underline decoration-dotted underline-offset-2 hover:opacity-80 transition-opacity'
               >
-                EFF's Security Self-Defense guide
+                {t.closing.linkText}
               </a>{' '}
-              is an excellent free resource.
+              {t.closing.after}
             </p>
           </div>
         </div>
@@ -105,23 +81,28 @@ const ThreatModelingBlurb = () => {
   )
 }
 
-const StepDots = ({ total, current }: { total: number; current: number }) => (
-  <div className='flex items-center gap-1.5' aria-label={`Step ${current + 1} of ${total}`}>
-    {Array.from({ length: total }, (_, i) => (
-      <span
-        key={i}
-        className={[
-          'h-1.5 rounded-full transition-all',
-          i === current
-            ? 'w-5 bg-accent'
-            : i < current
-              ? 'w-1.5 bg-accent opacity-40'
-              : 'w-1.5 bg-border-default'
-        ].join(' ')}
-      />
-    ))}
-  </div>
-)
+const StepDots = ({ total, current }: { total: number; current: number }) => {
+  const locale = useLocale()
+  const t = PAGE_CONTENT_BY_LOCALE[locale].stepDots
+
+  return (
+    <div className='flex items-center gap-1.5' aria-label={t.ariaLabel(current + 1, total)}>
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={[
+            'h-1.5 rounded-full transition-all',
+            i === current
+              ? 'w-5 bg-accent'
+              : i < current
+                ? 'w-1.5 bg-accent opacity-40'
+                : 'w-1.5 bg-border-default'
+          ].join(' ')}
+        />
+      ))}
+    </div>
+  )
+}
 
 interface QuestionStepProps {
   questionIndex: number
@@ -140,18 +121,21 @@ const QuestionStep = ({
   onNext,
   isLast
 }: QuestionStepProps) => {
-  const question = QUESTIONS[questionIndex]
+  const locale = useLocale()
+  const questions = QUESTIONS_BY_LOCALE[locale]
+  const t = PAGE_CONTENT_BY_LOCALE[locale].questionStep
+  const question = questions[questionIndex]
   const selected = answers[question.id]
 
   return (
     <div className='mx-auto max-w-xl'>
       <div className='mb-8'>
-        <StepDots total={QUESTIONS.length} current={questionIndex} />
+        <StepDots total={questions.length} current={questionIndex} />
         <p className='mt-5 text-caption font-medium uppercase tracking-widest text-accent'>
           {question.dimension}
         </p>
         <p className='mt-1 text-caption font-medium uppercase tracking-widest text-text-tertiary'>
-          Question {questionIndex + 1} of {QUESTIONS.length}
+          {t.questionProgress(questionIndex + 1, questions.length)}
         </p>
         <h2 className='mt-2 text-heading-md font-medium leading-snug text-text-primary'>
           {question.text}
@@ -184,21 +168,12 @@ const QuestionStep = ({
       </div>
 
       <div className='mt-8 flex items-center justify-between'>
-        {questionIndex > 0 ? (
-          <button
-            onClick={onBack}
-            className='text-body text-text-secondary hover:text-text-primary transition-colors'
-          >
-            ← Back
-          </button>
-        ) : (
-          <button
-            onClick={onBack}
-            className='text-body text-text-secondary hover:text-text-primary transition-colors'
-          >
-            ← Start over
-          </button>
-        )}
+        <button
+          onClick={onBack}
+          className='text-body text-text-secondary hover:text-text-primary transition-colors'
+        >
+          {questionIndex > 0 ? t.backButton : t.startOverButton}
+        </button>
         <button
           onClick={onNext}
           disabled={!selected}
@@ -209,7 +184,7 @@ const QuestionStep = ({
               : 'cursor-not-allowed bg-bg-tertiary text-text-tertiary'
           ].join(' ')}
         >
-          {isLast ? 'See my profile →' : 'Next →'}
+          {isLast ? t.seeProfileButton : t.nextButton}
         </button>
       </div>
     </div>
@@ -236,15 +211,24 @@ interface ResultsProps {
 }
 
 const Results = ({ level, answers, onReset }: ResultsProps) => {
-  const profile = PROFILES[level]
+  const locale = useLocale()
+  const questions = QUESTIONS_BY_LOCALE[locale]
+  const profiles = PROFILES_BY_LOCALE[locale]
+  const t = PAGE_CONTENT_BY_LOCALE[locale].results
+  const { categories } = INDEX_BY_LOCALE[locale] as GuidesIndex
+  const allGuides = categories.flatMap((c) => c.guides)
+
+  const profile = profiles[level]
   const startGuides = profile.startWith
     .map((slug) => allGuides.find((g) => g.slug === slug))
     .filter((g) => g !== undefined)
 
-  const dimensionSummary = QUESTIONS.map((q) => {
-    const selected = q.options.find((o) => o.id === answers[q.id])
-    return selected ? { dimension: q.dimension, label: selected.label } : null
-  }).filter(Boolean) as { dimension: string; label: string }[]
+  const dimensionSummary = questions
+    .map((q) => {
+      const selected = q.options.find((o) => o.id === answers[q.id])
+      return selected ? { dimension: q.dimension, label: selected.label } : null
+    })
+    .filter(Boolean) as { dimension: string; label: string }[]
 
   return (
     <div className='mx-auto max-w-2xl'>
@@ -253,7 +237,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
         <div className='flex items-center gap-3 mb-4'>
           <span className={`h-3 w-3 rounded-full ${LEVEL_DOT[level]}`} />
           <p className='text-caption font-medium uppercase tracking-widest text-text-tertiary'>
-            Your risk profile
+            {t.yourRiskProfile}
           </p>
         </div>
         <h2 className='text-title-lg font-medium text-text-primary mb-2'>{profile.label}</h2>
@@ -264,7 +248,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
       {dimensionSummary.length > 0 && (
         <div className='mb-6 rounded-xl border border-default bg-bg-secondary p-5'>
           <p className='mb-3 text-caption font-medium uppercase tracking-widest text-text-tertiary'>
-            Your threat model
+            {t.yourThreatModel}
           </p>
           <div className='flex flex-col gap-2'>
             {dimensionSummary.map(({ dimension, label }) => (
@@ -280,14 +264,14 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
       {/* priority levels */}
       <div className='mb-6'>
         <h3 className='mb-3 text-body font-medium uppercase tracking-widest text-text-tertiary'>
-          Apply settings rated
+          {t.applySettingsRated}
         </h3>
         <div className='flex flex-wrap gap-2'>
           {profile.priorityLevels.map((lvl) => (
             <span
               key={lvl}
               className={[
-                'rounded-full border px-3 py-1 text-label font-medium capitalize',
+                'rounded-full border px-3 py-1 text-label font-medium',
                 lvl === 'critical'
                   ? 'border-risk-critical text-risk-critical bg-bg-secondary'
                   : lvl === 'high'
@@ -297,7 +281,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
                       : 'border-risk-low text-risk-low bg-bg-secondary'
               ].join(' ')}
             >
-              {lvl}
+              {t.riskLevelLabels[lvl as keyof typeof t.riskLevelLabels]}
             </span>
           ))}
         </div>
@@ -306,13 +290,13 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
       {/* start here */}
       <div className='mb-8'>
         <h3 className='mb-3 text-body font-medium uppercase tracking-widest text-text-tertiary'>
-          Start with these guides
+          {t.startWithTheseGuides}
         </h3>
         <div className='grid grid-cols-1 gap-2 sm:grid-cols-2'>
           {startGuides.map((guide) => (
             <Link
               key={guide!.slug}
-              to={`/guides/${guide!.slug}`}
+              to={localizePath(`/guides/${guide!.slug}`, locale)}
               className='flex items-center gap-3 rounded-lg border border-default bg-bg-secondary px-4 py-3 transition-all hover:border-accent group'
             >
               <span className='flex h-7 w-7 shrink-0 items-center justify-center text-accent'>
@@ -329,16 +313,16 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
       {/* actions */}
       <div className='flex flex-col gap-3 sm:flex-row'>
         <Link
-          to='/guides'
+          to={localizePath('/guides', locale)}
           className='flex-1 rounded-lg bg-accent px-5 py-2.5 text-center text-body font-medium text-white transition-opacity hover:opacity-90'
         >
-          Browse all guides →
+          {t.browseAllGuides}
         </Link>
         <button
           onClick={onReset}
           className='flex-1 rounded-lg border border-default px-5 py-2.5 text-body text-text-secondary transition-colors hover:border-accent hover:text-text-primary'
         >
-          Retake assessment
+          {t.retakeAssessment}
         </button>
       </div>
 
@@ -347,13 +331,11 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
           onClick={onReset}
           className='text-label text-text-tertiary underline decoration-dotted underline-offset-2 transition-colors hover:text-text-secondary'
         >
-          ← Back to start
+          {t.backToStart}
         </button>
       </div>
 
-      <p className='mt-6 text-caption text-text-tertiary text-center'>
-        Your answers are saved locally in your browser and never sent anywhere.
-      </p>
+      <p className='mt-6 text-caption text-text-tertiary text-center'>{t.localStorageNote}</p>
     </div>
   )
 }
@@ -361,6 +343,10 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
 type Step = 'intro' | number | 'results'
 
 export const RiskProfilePage = () => {
+  const locale = useLocale()
+  const t = PAGE_CONTENT_BY_LOCALE[locale]
+  const questions = QUESTIONS_BY_LOCALE[locale]
+
   const [step, setStep] = useState<Step>('intro')
   const [answers, setAnswers] = useState<Answers>({})
   const [level, setLevel] = useState<ProfileLevel | null>(null)
@@ -385,11 +371,12 @@ export const RiskProfilePage = () => {
       return
     }
     if (typeof step === 'number') {
-      if (step < QUESTIONS.length - 1) {
+      if (step < questions.length - 1) {
         setStep(step + 1)
         return
       }
-      // score and display results
+      // score and display results — scoreAnswers always uses the canonical
+      // English QUESTIONS internally, regardless of which locale is displayed
       const computed = scoreAnswers(answers)
       setLevel(computed)
       saveProfile(answers, computed)
@@ -414,16 +401,11 @@ export const RiskProfilePage = () => {
       <div className='border-b border-default px-6 pb-10 pt-10'>
         <div className='mx-auto max-w-5xl'>
           <p className='mb-2.5 text-caption font-medium uppercase tracking-widest text-accent'>
-            Risk Assessment
+            {t.pageHeader.eyebrow}
           </p>
-          <h1 className='mb-3 text-title-md font-medium text-text-primary'>
-            Personal risk profile
-          </h1>
+          <h1 className='mb-3 text-title-md font-medium text-text-primary'>{t.pageHeader.title}</h1>
           <p className='text-body-md leading-relaxed text-text-secondary'>
-            Use this short five question quiz to help you understand which privacy and security
-            settings to prioritize first based on your specific situation. The quiz is designed with
-            threat modeling principles in mind, which is a process widely used by cybersecurity
-            professionals.
+            {t.pageHeader.description}
           </p>
         </div>
       </div>
@@ -433,14 +415,7 @@ export const RiskProfilePage = () => {
           <div className='mx-auto max-w-5xl'>
             <ThreatModelingBlurb />
             <div className='mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3'>
-              {[
-                { label: '5 questions', detail: 'Takes about 2 minutes' },
-                { label: 'No account', detail: 'Answers stay on your device' },
-                {
-                  label: 'Personalized',
-                  detail: 'Guides tailored to your threat model'
-                }
-              ].map(({ label, detail }) => (
+              {t.intro.statCards.map(({ label, detail }) => (
                 <div
                   key={label}
                   className='rounded-lg border border-default bg-bg-secondary p-4 text-center'
@@ -451,15 +426,13 @@ export const RiskProfilePage = () => {
               ))}
             </div>
             <p className='mb-6 text-body leading-relaxed text-text-secondary'>
-              There are no right or wrong answers. This assessment uses your responses to suggest
-              which guides to prioritize - it does not collect any data or require you to identify
-              yourself.
+              {t.intro.disclaimer}
             </p>
             <button
               onClick={handleNext}
               className='rounded-lg bg-accent px-6 py-2.5 text-body font-medium text-black hover:opacity-90 transition-opacity'
             >
-              Start assessment →
+              {t.intro.startButton}
             </button>
           </div>
         )}
@@ -471,7 +444,7 @@ export const RiskProfilePage = () => {
             onAnswer={handleAnswer}
             onBack={handleBack}
             onNext={handleNext}
-            isLast={step === QUESTIONS.length - 1}
+            isLast={step === questions.length - 1}
           />
         )}
 
