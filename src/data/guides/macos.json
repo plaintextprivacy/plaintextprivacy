@@ -391,7 +391,7 @@
               "text": "Open `Spotlight` (CMD + Space bar) → type in `Disk Utility`"
             },
             {
-              "text": "`Make sure you have `Macintosh HD` selected"
+              "text": "Make sure you have `Macintosh HD` selected"
             },
             {
               "text": "Click `File` → `New Image` → `Image from Folder`"

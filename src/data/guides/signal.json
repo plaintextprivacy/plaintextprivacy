@@ -78,7 +78,7 @@
           "why": "If you've taken the time to use an alias and hide your phone number, using a real photo of yourself undermines that effort - it makes your account immediately identifiable to anyone you message. A random image, abstract art, an illustration, or no photo at all is significantly safer.",
           "steps": [
             {
-              "text": "Open `Signal` → `Profile icon` → `Settings` → `[your name]` → Edit Photo`"
+              "text": "Open `Signal` → `Profile icon` → `Settings` → `[your name]` → `Edit Photo`"
             },
             {
               "text": "Choose an image that doesn't identify you or use one of the icons provided by Signal"
