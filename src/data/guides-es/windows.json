@@ -1,0 +1,197 @@
+{
+  "slug": "windows",
+  "layout": "checklist",
+  "category": "computers",
+  "title": "Windows",
+  "subtitle": "Windows 11 recopila de forma predeterminada una gran cantidad de datos sobre la actividad del usuario. Marca cada ajuste de seguridad y privacidad para proteger tus datos.",
+  "meta": {
+    "timeMinutes": 30,
+    "platforms": ["Windows 11 Pro"]
+  },
+  "context": {
+    "title": "Antes de empezar",
+    "body": "Windows Home y Windows Pro tienen funciones diferentes. La mayoría de las recomendaciones de ajustes se basan en las funciones disponibles en Windows 11 Pro. Si debes usar Windows, nuestra recomendación es comprar Windows Pro, ya que admite BitLocker, que ofrece un cifrado de disco más sólido que Windows Home.",
+    "body2": "Como Microsoft ya dio por terminado oficialmente el soporte de Windows 10, esta guía no cubre ajustes específicos de Windows 10; sin embargo, muchos de los ajustes mencionados a continuación también están disponibles en Windows 10. Recomendamos actualizar a Windows 11 para seguir recibiendo parches de vulnerabilidades."
+  },
+  "sections": [
+    {
+      "id": "windows-critical",
+      "label": "Crítico",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "bitlocker",
+          "name": "Activa el cifrado de unidad BitLocker",
+          "path": "Settings → Privacy & Security → Device Encryption",
+          "risk": "critical",
+          "why": "Sin cifrado, cualquier persona con acceso físico a tu computadora puede extraer el disco duro y leer todos tus archivos, saltándose por completo tu inicio de sesión de Windows. BitLocker cifra el disco duro y hace que el acceso sea más difícil sin la clave de recuperación.",
+          "steps": [
+            {
+              "text": "En Windows Home: abre `Settings` → `Privacy & Security` → `Device Encryption`"
+            },
+            {
+              "text": "Sigue las indicaciones"
+            },
+            {
+              "text": "En Windows Pro/Enterprise: busca `BitLocker` en el menú Inicio y haz clic en `Turn on BitLocker` para tu unidad C:"
+            },
+            {
+              "text": "Sigue las indicaciones"
+            },
+            {
+              "text": "Guarda tu clave de recuperación en un administrador de contraseñas: elige “Save to a file” y luego sube el archivo a tu administrador de contraseñas"
+            },
+            {
+              "text": "Asegúrate de eliminar después el archivo descargado de tu computadora"
+            }
+          ],
+          "sources:": [
+            {
+              "label": "Bitlocker Encryption - Microsoft Support",
+              "url": "https://support.microsoft.com/en-us/windows/bitlocker-drive-encryption-76b92ac9-1040-48d6-9f5f-d14b3c5fa178"
+            }
+          ]
+        },
+        {
+          "id": "diagnostic-data",
+          "name": "Configura los datos de diagnóstico en “solo los necesarios”",
+          "path": "Settings → Privacy & Security → Diagnostics & Feedback",
+          "risk": "critical",
+          "why": "Los datos de diagnóstico “opcionales” envían a Microsoft la actividad de tus apps, tu historial de navegación y tus patrones de uso. La opción de solo los necesarios (Required only) lo limita a los datos básicos de fallos y confiabilidad que hacen falta para que el sistema operativo siga funcionando.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `Diagnostics & Feedback`"
+            },
+            {
+              "text": "Configura `Diagnostic data` en `Required only`"
+            },
+            {
+              "text": "Desactiva `Improve inking and typing`, `Tailored experiences` y `View diagnostic data`"
+            },
+            {
+              "text": "Desplázate hacia abajo y haz clic en `Delete diagnostic data` para borrar los datos recopilados anteriormente"
+            }
+          ]
+        },
+        {
+          "id": "activity-history",
+          "name": "Desactiva el historial de actividad y la línea de tiempo",
+          "path": "Settings → Privacy & Security → Activity History",
+          "risk": "critical",
+          "why": "Windows registra tu actividad (archivos abiertos, apps usadas, sitios web visitados) y, opcionalmente, la envía a Microsoft para sincronizarla entre dispositivos. Esto crea un registro detallado de todo lo que haces en tu computadora.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `Activity History`"
+            },
+            {
+              "text": "Desmarca `Store my activity history on this device`"
+            },
+            {
+              "text": "Haz clic en `Clear History` para borrar la actividad almacenada anteriormente"
+            }
+          ]
+        },
+        {
+          "id": "windows-updates",
+          "name": "Activa las actualizaciones automáticas",
+          "path": "Settings → Windows Update",
+          "risk": "critical",
+          "why": "Los sistemas Windows sin parches son las máquinas que más se explotan. Las actualizaciones de seguridad cierran vulnerabilidades que el malware y el ransomware explotan activamente; muchos ataques importantes apuntan específicamente a usuarios con versiones desactualizadas de Windows.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Windows Update`"
+            },
+            {
+              "text": "Haz clic en `Check for updates` e instala de inmediato las actualizaciones pendientes"
+            },
+            {
+              "text": "En `Advanced Options`, activa `Receive updates for other Microsoft products`"
+            },
+            {
+              "text": "Reinicia tu PC a diario: Windows a menudo instala las actualizaciones solo al reiniciar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-high",
+      "label": "Alto",
+      "risk": "high",
+      "items": [
+        {
+          "id": "windows-ads",
+          "name": "Desactiva el ID de publicidad y las experiencias personalizadas",
+          "path": "Settings → Privacy & Security → General",
+          "risk": "high",
+          "why": "Windows asigna un ID de publicidad para rastrear el uso de tus apps y tu navegación con el fin de mostrarte anuncios segmentados. Las experiencias personalizadas usan tus datos de diagnóstico para mostrarte promociones de Microsoft. Ambas se pueden desactivar sin afectar el funcionamiento.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `General`"
+            },
+            {
+              "text": "Desactiva `Let apps show me personalized ads by using my advertising ID`"
+            },
+            {
+              "text": "Desactiva `Show me suggested content in the Settings app` y `Let Windows improve Start and search results`"
+            }
+          ]
+        },
+        {
+          "id": "windows-permissions",
+          "name": "Revisa los permisos de las apps",
+          "path": "Settings → Privacy & Security → App Permissions",
+          "risk": "high",
+          "why": "Las apps de Windows pueden solicitar acceso a tu ubicación, micrófono, cámara, contactos y calendario. Muchas conservan permisos que ya no necesitan.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` y desplázate hasta `App Permissions`"
+            },
+            {
+              "text": "Revisa cada categoría: `Location`, `Camera`, `Microphone`, `Contacts`"
+            },
+            {
+              "text": "Desactiva el acceso de cualquier app que no tenga un motivo claro para necesitarlo"
+            }
+          ]
+        },
+        {
+          "id": "local-account",
+          "name": "Usa una cuenta local en lugar de una cuenta de Microsoft",
+          "path": "Settings → Accounts → Your Info",
+          "risk": "high",
+          "why": "Iniciar sesión en Windows con una cuenta de Microsoft sincroniza tu actividad, ajustes, historial de navegación e historial de archivos con los servidores de Microsoft. Una cuenta local mantiene todo únicamente en tu dispositivo.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Accounts` → `Your Info`"
+            },
+            {
+              "text": "Haz clic en `Sign in with a local account instead` y sigue las indicaciones"
+            },
+            {
+              "text": "Nota: algunas apps de Microsoft (Office, OneDrive) necesitan una cuenta de Microsoft para funcionar. Aun así, puedes iniciar sesión en apps individuales sin usar una cuenta de Microsoft para el inicio de sesión de tu sistema operativo"
+            }
+          ]
+        },
+        {
+          "id": "windows-defender",
+          "name": "Activa Windows Defender y configura el antivirus",
+          "path": "Settings → Privacy & Security → Windows Security",
+          "risk": "high",
+          "why": "Windows Defender viene integrado y es suficiente para la mayoría de los usuarios: ofrece protección contra malware en tiempo real, protección contra ransomware y administración del firewall. Asegúrate de que esté activo y no desactivado por un antivirus de terceros cuya licencia haya vencido.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security` → `Windows Security` → `Open Windows Security`"
+            },
+            {
+              "text": "Verifica que todas las áreas de protección muestren marcas de verificación verdes: `Virus & threat protection`, `Firewall`, `App & browser control`"
+            },
+            {
+              "text": "En `Virus & threat protection → Ransomware protection`, activa `Controlled folder access`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

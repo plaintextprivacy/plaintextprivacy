@@ -1,0 +1,233 @@
+{
+  "slug": "signal",
+  "layout": "checklist",
+  "category": "phones",
+  "title": "Signal",
+  "subtitle": "Signal es el estándar de oro de la mensajería privada, pero sus ajustes predeterminados dejan algunas brechas de privacidad. Esta guía repasa todos los ajustes que debes configurar para que tu cuenta de Signal sea lo más privada posible.",
+  "meta": {
+    "timeMinutes": 10,
+    "platforms": ["iOS", "Android"]
+  },
+  "context": {
+    "title": "Antes de empezar",
+    "body": "Los mensajes entre usuarios de Signal están cifrados de extremo a extremo y su protocolo es ampliamente considerado el mejor para particulares. Sin embargo, Signal también está diseñado para ser fácil de usar, lo que significa que algunos ajustes predeterminados priorizan la comodidad sobre la privacidad.",
+    "body2": "De forma predeterminada, Signal muestra tu número de teléfono real a tus contactos, muestra vistas previas de los mensajes en las notificaciones y no activa los mensajes temporales."
+  },
+  "warning": {
+    "body": "Ten en cuenta que las personas aún pueden tomar capturas de pantalla de las conversaciones, y que otras personas pueden no seguir las mismas prácticas de seguridad que tú."
+  },
+  "sections": [
+    {
+      "id": "identity",
+      "label": "Identidad y perfil",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "display-name",
+          "name": "Usa un seudónimo como nombre visible",
+          "path": "Signal → Profile icon → Settings",
+          "risk": "critical",
+          "why": "Tu nombre visible lo ve cualquiera a quien le escribas. Usar tu nombre real vincula directamente tu cuenta de Signal con tu identidad.",
+          "steps": [
+            {
+              "text": "Abre `Signal` → `Profile icon` → `Settings` → `[your name]` → toca tu nombre visible"
+            },
+            {
+              "text": "Reemplaza tu nombre y apellido por un seudónimo"
+            },
+            {
+              "text": "Toca la marca de verificación para confirmar"
+            }
+          ],
+          "sources": [
+            {
+              "label": "How to Use Signal - EFF Surveillance Self-Defense",
+              "url": "https://ssd.eff.org/module/how-to-use-signal"
+            }
+          ]
+        },
+        {
+          "id": "username",
+          "name": "Crea un nombre de usuario único",
+          "path": "Signal → Profile icon → Settings",
+          "risk": "critical",
+          "why": "Un nombre de usuario permite que otras personas te encuentren y te escriban sin conocer tu número de teléfono. Esto es especialmente importante si te comunicas con contactos nuevos, periodistas, activistas o cualquier persona a quien no quieras darle tu número.",
+          "steps": [
+            {
+              "text": "Abre `Signal` → `Profile icon` → `Settings` → `[your name]` → `@ username`"
+            },
+            {
+              "text": "Ingresa un nombre de usuario y un número (el número es obligatorio)"
+            },
+            {
+              "text": "Toca la marca de verificación para confirmar"
+            }
+          ],
+          "source": [
+            {
+              "label": "Locking down Signal - Freedom Press",
+              "url": "https://freedom.press/digisec/blog/locking-down-signal/"
+            }
+          ]
+        },
+        {
+          "id": "profile-picture",
+          "name": "Usa una foto de perfil que no te identifique",
+          "path": "Signal → Profile icon → Settings",
+          "risk": "high",
+          "why": "Si te tomaste el tiempo de usar un seudónimo y ocultar tu número de teléfono, usar una foto real tuya echa a perder ese esfuerzo: hace que tu cuenta sea identificable de inmediato para cualquiera a quien le escribas. Una imagen aleatoria, arte abstracto, una ilustración o no poner ninguna foto es mucho más seguro.",
+          "steps": [
+            {
+              "text": "Abre `Signal` → `Profile icon` → `Settings` → `[your name]` → `Edit Photo`"
+            },
+            {
+              "text": "Elige una imagen que no te identifique o usa uno de los íconos que ofrece Signal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phone-number",
+      "label": "Privacidad del número de teléfono",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "hide-number",
+          "name": "Oculta tu número de teléfono",
+          "path": "Signal → Profile icon → Settings → Privacy",
+          "risk": "critical",
+          "why": "Tu número de teléfono es uno de los datos personales más fáciles de vincular a ti. La mayoría de los servicios y sitios web piden tu número de teléfono para identificarte, por lo que es fácil asociar tu identidad con él. Una vez que hayas configurado un nombre de usuario único, puedes ocultar tu número de teléfono y los demás usuarios de Signal podrán buscarte por tu nombre de usuario.",
+          "steps": [
+            {
+              "text": "Abre `Signal` → `Profile icon` → `Settings` → `Privacy` → `Phone Number`"
+            },
+            {
+              "text": "Configura `Who Can See My Number` en `Nobody`"
+            },
+            {
+              "text": "Configura `Who Can Find Me By Number` en `Nobody`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "label": "Conservación de mensajes",
+      "risk": "high",
+      "items": [
+        {
+          "id": "disappearing-messages",
+          "name": "Activa los mensajes temporales en un chat específico",
+          "path": "Signal → Tap on chats",
+          "risk": "high",
+          "why": "Los mensajes almacenados en tu dispositivo pueden ser leídos por cualquiera que tenga acceso físico a él. Los mensajes temporales se eliminan automáticamente después de un tiempo determinado en el dispositivo de todos, sin dejar un registro permanente. En los chats grupales, considera establecer un tiempo más corto, como 3 días.",
+          "steps": [
+            {
+              "text": "Abre `Signal` → toca el chat en el que quieras activar los mensajes temporales"
+            },
+            {
+              "text": "Toca el nombre del chat en la parte superior de la pantalla"
+            },
+            {
+              "text": "Elige `Disappearing Messages` → selecciona la duración"
+            },
+            {
+              "text": "Toca la marca de verificación para confirmar"
+            },
+            {
+              "text": "Los mensajes temporales no se aplican de forma retroactiva a los chats existentes"
+            }
+          ]
+        },
+        {
+          "id": "global-disappearing-messages",
+          "name": "Activa los mensajes temporales de forma predeterminada",
+          "path": "Signal → Profile icon → Settings",
+          "risk": "high",
+          "why": "Los mensajes almacenados en tu dispositivo pueden ser leídos por cualquiera que tenga acceso físico a él. Los mensajes temporales se eliminan automáticamente después de un tiempo determinado en el dispositivo de todos, sin dejar un registro permanente. Signal te permite establecer esto como valor predeterminado para todos los chats nuevos. Una semana es un buen valor predeterminado para la mayoría de los usuarios. Ten en cuenta que este ajuste no se aplica de forma retroactiva a los chats existentes.",
+          "steps": [
+            {
+              "text": "Abre `Signal` → `Profile icon` → `Settings` → `Privacy` → `Disappearing Messages`"
+            },
+            {
+              "text": "Selecciona una duración que te funcione"
+            },
+            {
+              "text": "Toca la marca de verificación para confirmar"
+            },
+            {
+              "text": "Los mensajes temporales no se aplican de forma retroactiva a los chats existentes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "app-security",
+      "label": "Seguridad",
+      "risk": "high",
+      "items": [
+        {
+          "id": "screen-lock",
+          "name": "Activa el bloqueo de pantalla de Signal",
+          "path": "Signal → Profile icon → Settings",
+          "risk": "high",
+          "why": "El bloqueo de pantalla de Signal exige autenticación biométrica o con código antes de abrir la app. Esto ayuda a mantener tus mensajes privados incluso si tu teléfono está desbloqueado.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy` → `Screen Lock`"
+            },
+            {
+              "text": "Activa `Screen Lock`"
+            },
+            {
+              "text": "Configura `Screen Lock Timeout` en `Immediately` o `After 1 minute`"
+            },
+            {
+              "text": "En Android, también puedes activar `Screen Security` en el mismo menú. Esto evita que Signal aparezca en el selector de apps"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Screen Lock - Signal Support",
+              "url": "https://support.signal.org/hc/en-us/articles/360007059572-Screen-Lock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "Notificaciones",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "notification-content",
+          "name": "Oculta el contenido de las notificaciones",
+          "path": "Signal → Profile icon → Settings",
+          "risk": "medium",
+          "why": "Configurar el contenido de las notificaciones en No Name or Content significa que lo único que se transmite es que existe una notificación de Signal, lo que puede evitar miradas indiscretas.",
+          "steps": [
+            {
+              "text": "Abre `Signal` → `Profile icon` → `Settings` → `Notifications` → `Notification Content`"
+            },
+            {
+              "text": "Selecciona `No Name or Content` para el máximo nivel de discreción"
+            },
+            {
+              "text": "Selecciona `Name Only` para una experiencia algo más cómoda"
+            }
+          ],
+          "sources": [
+            {
+              "label": "In-App Notification Options",
+              "url": "https://support.signal.org/hc/en-us/articles/360043273491-In-App-Notification-Options"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "slug": "macos",
+  "layout": "checklist",
+  "category": "computers",
+  "title": "MacOS",
+  "subtitle": "MacOS es razonablemente privado desde el principio, pero tiene varios ajustes de gran impacto que vienen desactivados o mal configurados de forma predeterminada. Marca cada ajuste a medida que lo completes.",
+  "meta": {
+    "timeMinutes": 25,
+    "platforms": ["macOS Tahoe"]
+  },
+  "context": {
+    "title": "Antes de empezar",
+    "body": "La mayoría de estos ajustes requieren tu contraseña de administrador. Hazlos en orden: FileVault en particular necesita un reinicio para surtir efecto y conviene que guardes tu clave de recuperación en un lugar seguro antes de empezar."
+  },
+  "sections": [
+    {
+      "id": "macos-critical",
+      "label": "Crítico",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "icloud-2fa",
+          "name": "Activa la 2FA en iCloud",
+          "path": "System Settings → [Your Name] → Sign-In & Security → Two-Factor Authentication",
+          "risk": "critical",
+          "why": "La autenticación de dos factores puede impedir que alguien acceda a tu cuenta de iCloud incluso si tiene tu contraseña.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `[Your Name]` → `Sign-In & Security` → `Two-Factor Authentication`"
+            },
+            {
+              "text": "Sigue las indicaciones"
+            }
+          ]
+        },
+        {
+          "id": "recovery-key",
+          "name": "Activa la clave de recuperación",
+          "path": "System Settings → [Your Name] → Sign-In & Security → Recovery Key",
+          "risk": "critical",
+          "why": "Te permite recuperar el acceso a tu cuenta si pierdes tus credenciales de inicio de sesión o si alguien toma el control de tu cuenta. Guarda tu clave de recuperación en un lugar seguro, como un administrador de contraseñas, y no en tu teléfono ni en tu computadora.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `[Your Name]` → `Sign-In & Security` → `Recovery Key`"
+            },
+            {
+              "text": "Sigue las indicaciones"
+            }
+          ]
+        },
+        {
+          "id": "advanced-data-protection",
+          "name": "Activa la Protección Avanzada de Datos",
+          "path": "System Settings → [Your Name] → iCloud → Advanced Data Protection",
+          "risk": "critical",
+          "why": "La Protección Avanzada de Datos (Advanced Data Protection) activa el cifrado de extremo a extremo para las copias de seguridad de iCloud, fotos, notas, mensajes y más. Solo tus dispositivos pueden descifrar los datos; ni siquiera Apple puede acceder a ellos. Para activar esta función debes tener configurado un método de recuperación.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `[your name]` → `iCloud`"
+            },
+            {
+              "text": "Abre `Advanced Data Protection`"
+            },
+            {
+              "text": "Elige `Turn On Advanced Data Protection` y sigue las indicaciones"
+            },
+            {
+              "text": "Configura un `Account Recovery Contact` o guarda tu `Recovery Key` en un lugar seguro que no sea tu computadora, para no perder el acceso a tu iCloud"
+            }
+          ]
+        },
+        {
+          "id": "filevault",
+          "name": "Activa el cifrado de disco completo con FileVault",
+          "path": "System Settings → Privacy & Security → FileVault",
+          "risk": "critical",
+          "why": "FileVault cifra toda tu unidad. Sin él, cualquier persona con acceso físico a tu Mac, incluidas las fuerzas del orden con una orden judicial, puede extraer tus archivos arrancando desde una unidad externa y saltándose por completo tu contraseña de inicio de sesión.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Privacy & Security` → desplázate hasta `FileVault` → haz clic en `Turn On`"
+            },
+            {
+              "text": "Elige crear una clave de recuperación local: NO uses tu cuenta de iCloud como única opción de recuperación"
+            },
+            {
+              "text": "Guarda la clave de recuperación en tu administrador de contraseñas y en un lugar físicamente seguro (no en la computadora)"
+            },
+            {
+              "text": "Reinicia tu Mac para aplicar los cambios"
+            }
+          ]
+        },
+        {
+          "id": "macos-updates",
+          "name": "Activa las actualizaciones automáticas de software",
+          "path": "System Settings → General → Software Update → Automatic Updates",
+          "risk": "critical",
+          "why": "Las actualizaciones de software corrigen vulnerabilidades de seguridad conocidas. Los atacantes explotan activamente los sistemas sin actualizar: usar un sistema operativo desactualizado es una de las puertas de entrada más comunes para el malware y las intrusiones.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `General` → `Software Update`"
+            },
+            {
+              "text": "Haz clic en el ícono de información junto a `Automatic Updates` y activa todas las opciones: Check for updates, Download, Install macOS updates, Install app updates e Install security responses"
+            },
+            {
+              "text": "Reinicia tu Mac a diario para asegurarte de que las actualizaciones se apliquen sin demora"
+            }
+          ]
+        },
+        {
+          "id": "macos-firewall",
+          "name": "Activa el firewall",
+          "path": "System Settings → Network → Firewall",
+          "risk": "critical",
+          "why": "El firewall integrado de macOS bloquea las conexiones de red entrantes no solicitadas. Viene desactivado de forma predeterminada (una decisión extraña), pero se activa con un solo clic. Es especialmente importante en redes Wi-Fi públicas.",
+          "steps": [
+            {
+              "text": "Ve a `System Settings` → `Network` → `Firewall`"
+            },
+            {
+              "text": "Activa `Firewall`"
+            },
+            {
+              "text": "Haz clic en `Options` y activa `Enable stealth mode`: esto evita que tu Mac responda a las solicitudes de sondeo de la red"
+            }
+          ]
+        },
+        {
+          "id": "macos-permissions",
+          "name": "Revisa los permisos de las apps (cámara, micrófono, ubicación)",
+          "path": "System Settings → Privacy & Security",
+          "risk": "critical",
+          "why": "Las apps de macOS solicitan acceso a tu cámara, micrófono, ubicación, contactos y calendario. Muchas acumulan con el tiempo permisos que ya no necesitan. Revisarlos periódicamente elimina el acceso innecesario.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Privacy & Security`"
+            },
+            {
+              "text": "Revisa cada categoría: `Location Services`, `Microphone`, `Camera`, `Contacts`, `Calendars`"
+            },
+            {
+              "text": "Quita el acceso a cualquier app que no tenga un motivo claro para necesitarlo. Si tienes dudas, revócalo y comprueba si algo deja de funcionar"
+            },
+            {
+              "text": "En `Location Services` → `System Services`, desactiva `Location-Based Suggestions` y `Significant Locations`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-high",
+      "label": "Alto",
+      "risk": "high",
+      "items": [
+        {
+          "id": "apple-intelligence-siri",
+          "name": "Desactiva el uso compartido de datos de Apple Intelligence y Siri",
+          "path": "System Settings → Apple Intelligence & Siri",
+          "risk": "high",
+          "why": "POR COMPLETAR",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Apple Intelligence & Siri`"
+            },
+            {
+              "text": "En `Apple Intelligence` "
+            },
+            {
+              "text": "En `Siri` "
+            }
+          ]
+        },
+        {
+          "id": "macos-spotlight",
+          "name": "Desactiva el uso compartido de datos de Spotlight",
+          "path": "System Settings → Spotlight",
+          "risk": "high",
+          "why": "Spotlight es una función útil para encontrar rápidamente apps o archivos, pero de forma predeterminada se comparten algunos datos de uso con terceros con fines publicitarios.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Spotlight`"
+            },
+            {
+              "text": "Desactiva `Related Content`"
+            },
+            {
+              "text": "Desactiva `Help Apple Improve Search`"
+            }
+          ]
+        },
+        {
+          "id": "macos-ads",
+          "name": "Desactiva el identificador publicitario y los anuncios personalizados",
+          "path": "System Settings → Privacy & Security → Apple Advertising",
+          "risk": "high",
+          "why": "Apple asigna a tu Mac un identificador publicitario que se usa para segmentar anuncios en las plataformas de Apple. Desactivar los anuncios personalizados limita cómo Apple y los desarrolladores externos pueden usar tus datos de actividad para la segmentación publicitaria.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Privacy & Security` → `Apple Advertising`"
+            },
+            {
+              "text": "Desactiva `Personalized Ads`"
+            }
+          ]
+        },
+        {
+          "id": "macos-lockscreen",
+          "name": "Pantalla de bloqueo: exige la contraseña de inmediato",
+          "path": "System Settings → Lock Screen",
+          "risk": "high",
+          "why": "Una Mac que no pide contraseña después de suspenderse está físicamente desprotegida. Cualquiera que se acerque a tu laptop cuando se reactive la pantalla tiene acceso total a todo lo que contiene.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Lock Screen`"
+            },
+            {
+              "text": "Configura `Require password after screen saver begins or display is turned off` en `Immediately`"
+            },
+            {
+              "text": "Configura `Start screen saver when inactive` en 5 minutos o menos"
+            }
+          ]
+        },
+        {
+          "id": "macos-location-services",
+          "name": "Desactiva los servicios de ubicación",
+          "path": "System Settings → Privacy & Security",
+          "risk": "high",
+          "why": "Desactivar los Servicios de ubicación (Location Services) reduce la cantidad de datos de tu ubicación que se comparten con apps y servicios de terceros. Ten en cuenta que aun así pueden inferir tu ubicación a partir de tu dirección IP y otros datos, por lo que no es una solución infalible.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Location Services` → desactívalo"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Control access to the location of your Mac - Apple",
+              "url": "https://support.apple.com/guide/mac-help/allow-apps-to-see-the-location-of-your-mac-mh35873/mac"
+            }
+          ]
+        },
+        {
+          "id": "macos-private-ip",
+          "name": "Configura la dirección IP privada",
+          "path": "System Settings → Network",
+          "risk": "high",
+          "why": "Configurar tu dirección IP como privada ayuda a reducir el rastreo de tu laptop personal. Elige una dirección Rotating si quieres que tu dirección IP cambie con regularidad, y Fixed para una dirección IP privada que se mantenga estática.",
+          "steps": [
+            {
+              "text": "Abre `System Settings` → `Network` → elige `Details...` junto a la red Wi-Fi o LAN a la que estés conectado"
+            },
+            {
+              "text": "Junto a `Private Wi-fi Address` elige `Rotating`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Use Private IP Addresses on Apple Devices - Apple",
+              "url": "https://support.apple.com/en-us/102509"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-medium",
+      "label": "Medio",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "macos-antivirus",
+          "name": "Instala un antivirus o protección contra amenazas",
+          "path": "Third-party app - see recommendations",
+          "risk": "medium",
+          "why": "macOS tiene protección integrada contra malware (XProtect, Gatekeeper) que se encarga de las amenazas más comunes. Para la mayoría de los usuarios esto es suficiente. Si descargas archivos de fuentes no oficiales, un antivirus añade una capa extra.",
+          "steps": [
+            {
+              "text": "`Malwarebytes`: la versión gratuita analiza bajo demanda; la versión de pago añade protección en tiempo real"
+            },
+            {
+              "text": "`Bitdefender`: altas tasas de detección y poco impacto en el rendimiento"
+            },
+            {
+              "text": "`NordVPN Threat Protection Pro`: bloquea URL maliciosas y anuncios, además de analizar en busca de malware"
+            }
+          ]
+        },
+        {
+          "id": "macos-sharing",
+          "name": "Desactiva los servicios para compartir que no uses",
+          "path": "System Settings → General → Sharing",
+          "risk": "medium",
+          "why": "macOS activa varios servicios para compartir en la red que exponen tu Mac al descubrimiento en la red local. A menos que los uses activamente, representan una superficie de ataque innecesaria, sobre todo en redes públicas o compartidas.",
+          "steps": [
+            {
+              "text": "Ve a `System Settings` → `General` → `Sharing`"
+            },
+            {
+              "text": "Desactiva todo lo que no uses activamente: `File Sharing`, `Screen Sharing`, `Remote Login`, `Remote Management`, `Bluetooth Sharing`"
+            },
+            {
+              "text": "Revisa el nombre de tu computadora en la parte superior: evita usar tu nombre real"
+            }
+          ]
+        },
+        {
+          "id": "find-my",
+          "name": "Activa Find My (Buscar)",
+          "path": "Settings → [Your Name] → Find My",
+          "risk": "high",
+          "why": "Find My para Mac funciona igual que en tu iPhone. La desventaja de esta función es que debes tener activados los Servicios de ubicación para usarla. Es una concesión que te permite localizar tu computadora si alguna vez se pierde o te la roban, así que sopesa los pros y los contras de activarla según tu propia tolerancia al riesgo.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `[your name]` → `Find My` → `Find My iPhone`"
+            },
+            {
+              "text": "Activa `Find My network`"
+            },
+            {
+              "text": "Activa `Send Last Location`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Set Up Find My on Mac - Apple",
+              "url": "https://support.apple.com/guide/findmy-mac/set-up-fmm53101237/mac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-low",
+      "label": "Bajo",
+      "risk": "low",
+      "items": [
+        {
+          "id": "admin-account",
+          "name": "Opcional: cuenta de usuario estándar",
+          "path": "System Settings → Users & Groups",
+          "risk": "low",
+          "why": "De forma predeterminada, la cuenta de usuario que se crea al configurar una Mac es una cuenta de Administrador. Las Mac tienen muchos mecanismos para defenderse de acciones abusivas de administrador, pero en el pasado han surgido vulnerabilidades. Si quieres una capa adicional de seguridad, puedes crear y usar una cuenta de usuario Estándar. Cada vez que debas realizar una acción de administrador, se te pedirán tus credenciales de administrador. Esta guía supone que ya tienes tu Mac configurada y necesitas cambiar tu usuario Administrador a uno Estándar. Es fundamental que verifiques que tienes una segunda cuenta de Administrador que funcione y a la que puedas acceder antes de degradar tu cuenta de usuario principal.",
+          "steps": [
+            {
+              "text": "Ve a `System Settings` → `Users & Groups`"
+            },
+            {
+              "text": "Verifica que tienes una cuenta de Administrador aparte a la que puedes acceder"
+            },
+            {
+              "text": "Si no existe una segunda cuenta de Administrador, crea una"
+            },
+            {
+              "text": "Cierra la sesión del perfil de usuario que planeas degradar"
+            },
+            {
+              "text": "Inicia sesión como el Administrador de respaldo"
+            },
+            {
+              "text": "Ve a `System Settings` → `Users & Groups`"
+            },
+            {
+              "text": "Haz clic en el ícono `i` junto a la cuenta de usuario que quieres degradar"
+            },
+            {
+              "text": "Desactiva `Allow this user to administer this computer`"
+            },
+            {
+              "text": "Si se te solicita, ingresa el nombre de usuario y la contraseña de la cuenta de Administrador con la que iniciaste sesión"
+            },
+            {
+              "text": "Si tienes FileVault activado, verifica que tu cuenta degradada aún pueda iniciar sesión después de reiniciar: `System Settings` → `Privacy & Security` → `FileVault` → busca un botón `Enable Users`. Si no existe, ignora este paso"
+            },
+            {
+              "text": "Reinicia tu computadora para aplicar los cambios"
+            },
+            {
+              "text": "Vuelve a iniciar sesión con tu cuenta de usuario recién degradada"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Demote a macOS administrator to a standard user - Six Colors",
+              "url": "https://sixcolors.com/post/2025/08/demote-a-macos-administrator-to-a-standard-user/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-advanced",
+      "label": "Avanzado",
+      "risk": "high",
+      "items": [
+        {
+          "id": "file-encryption",
+          "name": "Cifra carpetas individuales",
+          "path": "Spotlight → Disk Utility",
+          "risk": "high",
+          "why": "FileVault cifra todo tu disco duro, pero si quieres añadir una capa extra de seguridad a carpetas específicas, puedes hacerlo con la Utilidad de Discos (Disk Utility) integrada de Mac. También hay apps de terceros que permiten cifrar archivos y carpetas.",
+          "steps": [
+            {
+              "text": "Abre `Spotlight` (CMD + barra espaciadora) → escribe `Disk Utility`"
+            },
+            {
+              "text": "Asegúrate de tener seleccionado `Macintosh HD`"
+            },
+            {
+              "text": "Haz clic en `File` → `New Image` → `Image from Folder`"
+            },
+            {
+              "text": "Selecciona la carpeta que quieres cifrar y haz clic en `Choose`"
+            },
+            {
+              "text": "Selecciona la carpeta que quieres cifrar"
+            },
+            {
+              "text": "Cambia el nombre y elige dónde guardar el archivo si quieres modificar algo"
+            },
+            {
+              "text": "En `Encryption` elige `256 bit AES`"
+            },
+            {
+              "text": "En `Image Format` elige `Hybrid Image (HFS+/ISO/UDF)` y luego haz clic en `Save`"
+            },
+            {
+              "text": "Cuando se te solicite, crea una contraseña segura para esta carpeta. Guárdala en un lugar seguro, ya que perderás el acceso de forma permanente si la pierdes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

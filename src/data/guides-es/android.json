@@ -1,0 +1,364 @@
+{
+  "slug": "android",
+  "layout": "checklist",
+  "category": "phones",
+  "title": "Android",
+  "subtitle": "El ecosistema abierto de Android te da más control que iOS, pero también crea más oportunidades de recopilación de datos, sobre todo por parte de Google. Esta guía repasa los ajustes para proteger tu dispositivo.",
+  "meta": {
+    "timeMinutes": 20,
+    "platforms": ["Android 13+"]
+  },
+  "context": {
+    "title": "Antes de empezar",
+    "body": "Los ajustes predeterminados suelen estar configurados para recopilar la mayor cantidad posible de datos sobre ti. Para cada sección, pregúntate qué estás tratando de proteger, quién podría querer obtener acceso (no autorizado) a ello, qué tan probable es que alguien intente acceder a esos datos y qué pasaría si lo consiguen."
+  },
+  "warning": {
+    "body": "Algunos tribunales han dictaminado que usar tu huella dactilar o Face ID para desbloquear tu teléfono es un acto no testimonial, lo que significa que las fuerzas del orden podrían obligarte legalmente a desbloquear tu teléfono con esos métodos sin una orden judicial. Tu contraseña es un acto testimonial, protegido por la Quinta Enmienda, por lo que no se te puede obligar *legalmente* a revelarla. Ten esto en cuenta al configurar los ajustes de huella dactilar y PIN."
+  },
+  "sections": [
+    {
+      "id": "general",
+      "label": "General",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "automatic-updates",
+          "name": "Actualizaciones automáticas",
+          "path": "Settings → General → Software Update",
+          "risk": "critical",
+          "why": "Mantener el sistema operativo actualizado es clave para la seguridad de tu teléfono, ya que garantiza que las actualizaciones de seguridad se instalen de inmediato. Las versiones más recientes pueden bloquear herramientas como Cellebrite y GrayKey.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `General` → `Software Update` → `Automatic Updates`"
+            },
+            {
+              "text": "Activa `Automatically Install`"
+            },
+            {
+              "text": "Luego, abre `Settings` → `Privacy & Security` → `Background Security Improvements`"
+            },
+            {
+              "text": "Activa `Automatically Install`"
+            }
+          ]
+        },
+        {
+          "id": "public-activity",
+          "name": "Desactiva la actividad pública",
+          "path": "Venmo → Me → Settings → Privacy",
+          "risk": "high",
+          "why": "Desactiva tu actividad pública en aplicaciones como Venmo. Las transacciones son públicas de forma predeterminada. La actividad pública puede usarse para vincularte con otras personas, como amigos y familiares.",
+          "steps": [
+            {
+              "text": "Abre `Venmo` → `Me` → `Settings` → `Privacy`"
+            },
+            {
+              "text": "En `Default Privacy Settings` → cambia a `Private`"
+            },
+            {
+              "text": "En `More` → `Past Transactions` → `Change All to Private`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Who Can See What You Do On Venmo? - Consumer Reports",
+              "url": "https://www.consumerreports.org/money/digital-payments/who-can-see-what-you-do-on-venmo-a6906448606/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screen-lock",
+      "label": "Bloqueo de pantalla",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "alphanumeric-passcode",
+          "name": "Usa un código de acceso alfanumérico",
+          "path": "Settings → Security & privacy → Device lock",
+          "risk": "critical",
+          "why": "Una contraseña alfanumérica (es decir, con números, letras y caracteres especiales) de 8 caracteres o más es más segura que un PIN de 4 o 6 dígitos. Si es posible, procura que tenga 12 caracteres o más.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Security & privacy` → `Device lock` → `Screen lock`"
+            },
+            {
+              "text": "Elige `PIN` (usa 8 dígitos o más) o `Password` para una opción alfanumérica"
+            },
+            {
+              "text": "Evita `Pattern`: es la opción más débil y deja marcas visibles en la pantalla"
+            },
+            {
+              "text": "Después de configurar el bloqueo, ve a `Lock screen preferences` y desactiva `Show sensitive content` mientras el dispositivo esté bloqueado"
+            }
+          ],
+          "sources": [
+            {
+              "label": "How to set Pattern, Pin or Password for your Lock screen - Samsung",
+              "url": "https://www.samsung.com/sg/support/mobile-devices/how-to-set-a-pattern-pin-or-password-for-your-lock-screen/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "label": "Actividad de la cuenta de Google",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "web-app-activity",
+          "name": "Desactiva el seguimiento de Actividad en la Web y en Apps",
+          "path": "myaccount.google.com → Data & privacy → Web & App Activity",
+          "risk": "critical",
+          "why": "La Actividad en la Web y en Apps permite que Google registre casi todo lo que haces en tu teléfono: cada búsqueda, cada app que abres y cada sitio web que visitas en Chrome. Estos datos alimentan la segmentación publicitaria de Google y se almacenan indefinidamente a menos que los desactives. También pueden ser solicitados mediante una orden judicial.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Google` → `Manage your Google Account`"
+            },
+            {
+              "text": "Toca `Data & privacy` → `Web & App Activity` → desactívala"
+            },
+            {
+              "text": "Mientras estás ahí, desactiva también `Location History`, `YouTube History` y `YouTube search history`"
+            },
+            {
+              "text": "Desplázate hasta `Delete activity` y borra cualquier dato de actividad almacenado anteriormente"
+            },
+            {
+              "text": "Desactiva también `Search personalization` en `google.com/search-personalization`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Find & control your Web & App Activity - Google",
+              "url": "https://support.google.com/websearch/answer/54068?hl=en&co=GENIE.Platform%3DAndroid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "label": "Servicios de ubicación",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "location-permissions",
+          "name": "Revisa y restringe los permisos de ubicación de las apps",
+          "path": "Settings → Privacy → Permission manager → Location",
+          "risk": "critical",
+          "why": "Los datos de ubicación se venden a intermediarios de datos y son comprados por agencias federales, incluido ICE, para localizar a personas. Android permite que las apps soliciten ubicación precisa o aproximada; la mayoría solo necesita la aproximada, como mucho. El acceso a la ubicación en segundo plano permite un seguimiento continuo incluso cuando no estás usando la app.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy` → `Permission manager` → `Location`"
+            },
+            {
+              "text": "Revisa cada app en `Allowed all the time`: cambia todas, salvo las esenciales, a `Only while using` o `Denied`"
+            },
+            {
+              "text": "Para las apps configuradas en `Only while using`, toca la app y desactiva `Use precise location` a menos que la app la necesite"
+            },
+            {
+              "text": "Regresa a `Settings` → `Location` → desactiva `Google Location Accuracy`"
+            },
+            {
+              "text": "En `Location` → `Location services`, revisa qué servicios tienen acceso a la ubicación"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "label": "Administrador de permisos",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "app-permissions",
+          "name": "Revisa todos los permisos sensibles de las apps",
+          "path": "Settings → Privacy → Permission manager",
+          "risk": "critical",
+          "why": "Las apps con acceso al micrófono o a la cámara pueden grabarte si la app está comprometida o es maliciosa. El acceso a los contactos permite que las apps extraigan toda tu red social. El acceso al calendario revela dónde estás y con quién te reúnes. Revisar los permisos con regularidad es uno de los hábitos de privacidad más eficaces que puedes crear.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy` → `Permission manager`"
+            },
+            {
+              "text": "Toca cada categoría sensible: `Microphone`, `Camera`, `Contacts`, `Body sensors`, `Call logs`"
+            },
+            {
+              "text": "Para cada app, pregúntate: ¿realmente necesita este permiso? Si no, toca la app y selecciona `Don't allow`"
+            },
+            {
+              "text": "Repite esta revisión cada pocos meses: las actualizaciones de las apps pueden solicitar permisos nuevos sin avisar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "Notificaciones",
+      "risk": "high",
+      "items": [
+        {
+          "id": "notification-content",
+          "name": "Oculta el contenido sensible de las notificaciones en la pantalla de bloqueo",
+          "path": "Settings → Notifications → Notifications on lock screen",
+          "risk": "high",
+          "why": "El contenido de las notificaciones en tu pantalla de bloqueo puede exponer mensajes privados, códigos MFA (lo que anula el propósito de la 2FA) y alertas bancarias a cualquiera que tome tu teléfono. Los metadatos de las notificaciones push también pasan por los servidores de Google y pueden vincularse a tu identidad.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Notifications`"
+            },
+            {
+              "text": "Toca `Notifications on lock screen` y selecciona `Hide silent conversations and notifications` o `Don't show any notifications`"
+            },
+            {
+              "text": "Para las apps individuales de alto riesgo (Signal, banca, autenticador), toca la app → desactiva `Show on lock screen`"
+            },
+            {
+              "text": "Desactiva también la opción `Sensitive notifications` si aparece"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "label": "Anuncios personalizados",
+      "risk": "high",
+      "items": [
+        {
+          "id": "advertising-id",
+          "name": "Elimina tu ID de publicidad",
+          "path": "Settings → Privacy → Ads",
+          "risk": "high",
+          "why": "Tu ID de publicidad (GAID) es un identificador persistente que las redes publicitarias usan para vincular tu actividad en apps, tus compras y tus patrones de ubicación en un único perfil. Eliminar el ID por completo quita el identificador que usan los anunciantes para rastrearte y lo reemplaza por una cadena de ceros.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy` → `Ads`"
+            },
+            {
+              "text": "Toca `Delete advertising ID`: es más eficaz que solo optar por no recibir anuncios personalizados"
+            },
+            {
+              "text": "Confirma la eliminación en la siguiente pantalla"
+            },
+            {
+              "text": "Ve a `myaccount.google.com` → `Data & privacy` → `Ad settings` y desactiva la personalización"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mfa",
+      "label": "2FA en Google",
+      "risk": "high",
+      "items": [
+        {
+          "id": "google-2fa",
+          "name": "Activa la verificación en dos pasos en Google",
+          "path": "myaccount.google.com → Security → 2-Step Verification",
+          "risk": "high",
+          "why": "Tu cuenta de Google es la llave maestra de tu dispositivo Android: controla tus compras de apps, copias de seguridad, contactos, correo y la posibilidad de borrar tu teléfono de forma remota. Si alguien accede a ella, puede dejarte fuera. La MFA lo hace mucho más difícil incluso si tu contraseña está comprometida.",
+          "steps": [
+            {
+              "text": "Ve a `myaccount.google.com` → `Security` → `2-Step Verification` → haz clic en `Get started`"
+            },
+            {
+              "text": "Agrega una app de autenticación (Proton Authenticator, Aegis) como tu segundo factor principal"
+            },
+            {
+              "text": "Si tienes una llave de seguridad física, agrégala en `Security keys` para obtener la protección más sólida"
+            },
+            {
+              "text": "Si es posible, elimina tu número de teléfono como método de recuperación: los SMS son vulnerables al intercambio de SIM (SIM swapping). Usa en su lugar códigos de respaldo guardados en tu administrador de contraseñas"
+            },
+            {
+              "text": "Considera inscribirte en el `Advanced Protection Program` de Google si enfrentas riesgos elevados"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "label": "Privilegios de administrador de apps",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "device-admin",
+          "name": "Revoca el acceso de administrador de dispositivo innecesario",
+          "path": "Settings → Security → Device admin apps",
+          "risk": "medium",
+          "why": "Las apps de administrador de dispositivo tienen privilegios elevados: pueden bloquear o borrar tu teléfono de forma remota y, en algunos casos, supervisar tu actividad. Solo las apps que realmente necesiten este nivel de acceso deberían tenerlo. Las apps maliciosas a veces piden acceso de administrador para que sea más difícil desinstalarlas.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Security & privacy` → `More security settings` → `Device admin apps`"
+            },
+            {
+              "text": "Revisa cada app de la lista: solo deberías ver apps que reconozcas (normalmente Find My Device y las apps de trabajo o MDM)"
+            },
+            {
+              "text": "Toca cualquier app desconocida, desactiva sus privilegios de administrador y luego desinstálala"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developer",
+      "label": "Opciones de desarrollador",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "usb-debugging",
+          "name": "Desactiva la depuración por USB si no la usas",
+          "path": "Settings → System → Developer options",
+          "risk": "medium",
+          "why": "La depuración por USB (ADB) permite que una computadora conectada ejecute comandos en tu teléfono, incluso para extraer datos, instalar apps y eludir ciertas medidas de seguridad. Las herramientas forenses que usan las fuerzas del orden también aprovechan el acceso por ADB. Si no eres desarrollador, no hay razón para tenerla activada.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `System` → `Developer options`"
+            },
+            {
+              "text": "Si las Developer options están activadas y no las estás usando, desactiva toda la sección con el interruptor de la parte superior"
+            },
+            {
+              "text": "Si necesitas las Developer options por otros motivos, como mínimo desactiva `USB debugging` y `Wireless debugging`"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Avanzado",
+      "risk": "low",
+      "items": [
+        {
+          "id": "grapheneos",
+          "name": "GrapheneOS: Android sin Google",
+          "path": "grapheneos.org (Google Pixel devices only)",
+          "risk": "low",
+          "why": "GrapheneOS es una versión de Android enfocada en la privacidad que elimina del sistema operativo todos los servicios de Google y la recopilación de datos. Funciona en dispositivos Google Pixel y ofrece una experiencia de Android reforzada y libre de Google. Aun así, permite ejecutar apps de Google Play en un entorno aislado si las necesitas, pero sin darle a Google acceso a nivel de sistema.",
+          "steps": [
+            {
+              "text": "GrapheneOS solo es compatible con dispositivos Google Pixel (5a y posteriores): verifica la compatibilidad en `grapheneos.org/faq`"
+            },
+            {
+              "text": "La instalación requiere desbloquear el bootloader y seguir un proceso de instalación de varios pasos: la guía oficial en `grapheneos.org/install` es muy completa"
+            },
+            {
+              "text": "Para la mayoría de las personas, completar los ajustes de esta guía les dará la mayor parte del beneficio con mucho menos esfuerzo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
