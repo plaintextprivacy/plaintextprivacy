@@ -22,10 +22,10 @@ const isPrefixRoute = (route: string): boolean => route.length > 1 && route.ends
 
 /** true when `path` (english form, no /es prefix) has a Spanish twin */
 export const matchesSpanishRoute = (path: string): boolean =>
-    SPANISH_ROUTES.some((route) => (isPrefixRoute(route) ? path.startsWith(route) : path === route))
+  SPANISH_ROUTES.some((route) => (isPrefixRoute(route) ? path.startsWith(route) : path === route))
 
 /** the fixed pages (not prefix entries) as their /es/... urls, e.g. '/es', '/es/about' */
 export const spanishStaticPaths = (): string[] =>
-    SPANISH_ROUTES.filter((route) => !isPrefixRoute(route)).map((route) =>
-        route === '/' ? '/es' : `/es${route}`
-    )
+  SPANISH_ROUTES.filter((route) => !isPrefixRoute(route)).map((route) =>
+    route === '/' ? '/es' : `/es${route}`
+  )

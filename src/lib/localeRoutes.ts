@@ -12,4 +12,4 @@ import { matchesSpanishRoute } from '@/lib/spanishRoutes'
 export { SPANISH_ROUTES } from '@/lib/spanishRoutes'
 
 export const hasSpanishRoute = (path: string): boolean =>
-    matchesSpanishRoute(localizePath(path, 'en'))
+  matchesSpanishRoute(localizePath(path, 'en'))

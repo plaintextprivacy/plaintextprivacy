@@ -35,13 +35,13 @@ export const applyPageMeta = (meta: PageMeta, doc: Document = document): void =>
 
   // per-route tags are rebuilt every time
   doc.head
-      .querySelectorAll(
-          `link[rel="alternate"][hreflang][${MANAGED}], meta[name="robots"][${MANAGED}]`
-      )
-      .forEach((el) => el.remove())
+    .querySelectorAll(
+      `link[rel="alternate"][hreflang][${MANAGED}], meta[name="robots"][${MANAGED}]`
+    )
+    .forEach((el) => el.remove())
   doc.head
-      .querySelectorAll(`meta[property="og:locale:alternate"][${MANAGED}]`)
-      .forEach((el) => el.remove())
+    .querySelectorAll(`meta[property="og:locale:alternate"][${MANAGED}]`)
+    .forEach((el) => el.remove())
 
   setMeta(doc, 'name', 'description', meta.description)
 

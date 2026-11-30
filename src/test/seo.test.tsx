@@ -9,7 +9,7 @@ import { usePageMeta } from '@/lib/usePageMeta'
 import { SPANISH_ROUTES, spanishStaticPaths } from '@/lib/spanishRoutes'
 
 const englishSlugs = Object.keys(import.meta.glob('../data/guides/*.json')).map((p) =>
-    p.slice(p.lastIndexOf('/') + 1).replace('.json', '')
+  p.slice(p.lastIndexOf('/') + 1).replace('.json', '')
 )
 
 describe('getPageMeta', () => {
@@ -53,7 +53,7 @@ describe('getPageMeta', () => {
     expect(slug).toBeTruthy()
     const en = getPageMeta(`/guides/${slug}`)!
     expect(en.alternates.find((a) => a.hreflang === 'es')?.href).toBe(
-        `${SITE_ORIGIN}/es/guides/${slug}`
+      `${SITE_ORIGIN}/es/guides/${slug}`
     )
     const es = getPageMeta(`/es/guides/${slug}`)!
     expect(es.noindex).toBe(false)
@@ -119,11 +119,11 @@ describe('usePageMeta', () => {
     return null
   }
   const at = (path: string, then?: string) =>
-      render(
-          <MemoryRouter initialEntries={[path]}>
-            <Probe then={then} />
-          </MemoryRouter>
-      )
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <Probe then={then} />
+      </MemoryRouter>
+    )
   const q = (sel: string) => document.head.querySelector(sel)
 
   it('writes title, description, canonical, hreflang and og tags', () => {
@@ -146,7 +146,7 @@ describe('usePageMeta', () => {
 
   it('updates tags that already exist in index.html instead of duplicating them', () => {
     document.head.innerHTML =
-        '<meta name="description" content="old"><link rel="canonical" href="x">'
+      '<meta name="description" content="old"><link rel="canonical" href="x">'
     at('/guides')
     expect(document.head.querySelectorAll('meta[name="description"]')).toHaveLength(1)
     expect(document.head.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)

@@ -22,12 +22,12 @@ const guidesEs = import.meta.glob<GuideText>('../data/guides-es/*.json', {
 })
 
 const slugMap = (modules: Record<string, GuideText>): Record<string, GuideText> =>
-    Object.fromEntries(
-        Object.entries(modules).map(([path, guide]) => [
-          path.slice(path.lastIndexOf('/') + 1).replace('.json', ''),
-          guide
-        ])
-    )
+  Object.fromEntries(
+    Object.entries(modules).map(([path, guide]) => [
+      path.slice(path.lastIndexOf('/') + 1).replace('.json', ''),
+      guide
+    ])
+  )
 
 const guideTextEn = slugMap(guidesEn)
 const guideTextEs = slugMap(guidesEs)
@@ -57,7 +57,7 @@ export const truncateDescription = (text: string, max = 160): string => {
 }
 
 const normalize = (pathname: string): string =>
-    pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
 
 const url = (path: string): string => `${SITE_ORIGIN}${path === '/' ? '/' : path}`
 
@@ -111,13 +111,13 @@ export const getPageMeta = (rawPathname: string): PageMeta | null => {
 
   const selfPath = fallbackOnSpanishUrl ? basePath : pathname
   const alternates =
-      translated && !fallbackOnSpanishUrl
-          ? [
-            { hreflang: 'en', href: url(basePath) },
-            { hreflang: 'es', href: url(esPath) },
-            { hreflang: 'x-default', href: url(basePath) }
-          ]
-          : []
+    translated && !fallbackOnSpanishUrl
+      ? [
+          { hreflang: 'en', href: url(basePath) },
+          { hreflang: 'es', href: url(esPath) },
+          { hreflang: 'x-default', href: url(basePath) }
+        ]
+      : []
 
   return {
     title,
@@ -128,6 +128,6 @@ export const getPageMeta = (rawPathname: string): PageMeta | null => {
     locale: textLocale,
     ogLocale: OG_LOCALE[textLocale],
     ogAlternateLocale:
-        alternates.length > 0 ? OG_LOCALE[textLocale === 'en' ? 'es' : 'en'] : undefined
+      alternates.length > 0 ? OG_LOCALE[textLocale === 'en' ? 'es' : 'en'] : undefined
   }
 }
