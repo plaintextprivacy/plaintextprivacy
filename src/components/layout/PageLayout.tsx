@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Topbar } from '@/components/layout/Topbar'
 import { Footer } from '@/components/layout/Footer'
 import { useUi } from '@/lib/useUi'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 interface PageLayoutProps {
   children: ReactNode
@@ -10,6 +11,9 @@ interface PageLayoutProps {
 
 export const PageLayout = ({ children }: PageLayoutProps) => {
   const { t, locale } = useUi()
+
+  // title, description, canonical, hreflang and robots for the current route
+  usePageMeta()
 
   // keep <html lang> in sync with the url so screen readers pick the right voice and browsers/search engines know which language the page is in
   useEffect(() => {

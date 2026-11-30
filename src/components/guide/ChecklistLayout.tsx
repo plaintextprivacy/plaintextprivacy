@@ -42,6 +42,8 @@ const formatUpdated = (isoDate: string, locale: Locale): string => {
 
 interface ChecklistLayoutProps {
   guide: ChecklistGuide
+  /** set when the guide text is in a different language than the page chrome */
+  contentLang?: Locale
 }
 
 const sectionRiskColor: Record<string, string> = {
@@ -51,7 +53,7 @@ const sectionRiskColor: Record<string, string> = {
   low: 'text-risk-low'
 }
 
-export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
+export const ChecklistLayout = ({ guide, contentLang }: ChecklistLayoutProps) => {
   const { title, subtitle, meta, context, warning, sections } = guide
   const dates = getGuideDates(guide.slug)
   const { t, lp, locale } = useUi()
@@ -84,7 +86,7 @@ export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
           onLinkClick={scrollToSection}
         />
 
-        <main className='flex-1 min-w-0 px-4 sm:px-8 pb-16 pt-8'>
+        <main className='flex-1 min-w-0 px-4 sm:px-8 pb-16 pt-8' lang={contentLang}>
           <div className='w-full max-w-[700px] mx-auto'>
             <Link
               to={lp('/guides')}

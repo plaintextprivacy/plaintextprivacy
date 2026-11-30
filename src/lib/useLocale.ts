@@ -6,9 +6,12 @@ export type Locale = 'en' | 'es'
  * Derives the active locale from the url. This keeps language state
  * in the url, so a Spanish page is an indexable route (/es/guides/iphone)
  */
+export const localeFromPath = (pathname: string): Locale =>
+  /^\/es(\/|$)/.test(pathname) ? 'es' : 'en'
+
 export const useLocale = (): Locale => {
   const { pathname } = useLocation()
-  return /^\/es(\/|$)/.test(pathname) ? 'es' : 'en'
+  return localeFromPath(pathname)
 }
 
 /**
