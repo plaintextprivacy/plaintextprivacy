@@ -18,6 +18,8 @@ describe('staged routing', () => {
     expect(hasSpanishRoute('/es/risk-profile')).toBe(true)
     expect(hasSpanishRoute('/guides/iphone')).toBe(true)
     expect(hasSpanishRoute('/guides')).toBe(false)
+    expect(hasSpanishRoute('/about')).toBe(true)
+    expect(hasSpanishRoute('/help')).toBe(true)
     expect(hasSpanishRoute('/privacy')).toBe(false)
     expect(hasSpanishRoute('/')).toBe(false)
   })
@@ -44,7 +46,7 @@ describe('Topbar', () => {
     cleanup()
   })
   it('EN on a page without a Spanish twin hides the toggle', () => {
-    at('/about', <Topbar />)
+    at('/resources', <Topbar />)
     expect(screen.queryByText('Español')).toBeNull()
     cleanup()
   })
@@ -57,7 +59,9 @@ describe('Topbar', () => {
     const h = hrefs()
     expect(h).toContain('/es/risk-profile') // ready
     expect(h).toContain('/guides') // index not ready -> english
-    expect(h).toContain('/about') // not ready -> english
+    expect(h).toContain('/es/about') // ready -> localized
+    expect(h).toContain('/es/help') // ready -> localized
+    expect(h).toContain('/resources') // not ready -> english
     cleanup()
   })
   it('marks the active nav link in Spanish', () => {

@@ -34,11 +34,11 @@ export const App = () => {
         {/* Spanish */}
         <Route path='/es/risk-profile' element={<RiskProfilePage />} />
         <Route path='/es/guides/:slug' element={<GuidePage />} />
+        <Route path='/es/about' element={<AboutPage />} />
+        <Route path='/es/help' element={<GetHelpPage />} />
         {/* <Route path='/es' element={<HomePage />} /> */}
         {/* <Route path='/es/guides' element={<GuidesIndexPage />} /> */}
         {/* <Route path='/es/resources' element={<ResourcesPage />} /> */}
-        {/* <Route path='/es/help' element={<GetHelpPage />} /> */}
-        {/* <Route path='/es/about' element={<AboutPage />} /> */}
         {/* <Route path='/es/privacy' element={<PrivacyPolicyPage />} /> */}
 
         {/* other */}
