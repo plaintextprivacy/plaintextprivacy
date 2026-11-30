@@ -10,8 +10,6 @@ export interface SeoContent {
   guideTitle: (title: string) => string
 }
 
-// DRAFT copy: edit these freely, they only change <title>, the search-result
-// description and link-preview text.
 export const seoContentEn: SeoContent = {
   siteName: 'Plaintext Privacy',
   pages: {
