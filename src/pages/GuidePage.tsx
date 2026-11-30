@@ -16,8 +16,8 @@ const guideModulesEs = import.meta.glob<{ default: AnyGuide }>('../data/guides-e
 })
 
 const buildGuideMap = (
-  modules: Record<string, { default: AnyGuide }>,
-  dir: string
+    modules: Record<string, { default: AnyGuide }>,
+    dir: string
 ): Record<string, AnyGuide> => {
   const map: Record<string, AnyGuide> = {}
   for (const [path, mod] of Object.entries(modules)) {
@@ -35,13 +35,16 @@ export const GuidePage = () => {
   const locale = useLocale()
 
   // prefer the Spanish guide when it exists, otherwise fall back to English
-  const guide = (locale === 'es' ? guideMapEs[slug] : undefined) ?? guideMapEn[slug]
+  const spanishGuide = locale === 'es' ? guideMapEs[slug] : undefined
+  const guide = spanishGuide ?? guideMapEn[slug]
+  // an /es/ url showing the English guide: mark the guide body as English
+  const contentLang = locale === 'es' && !spanishGuide ? 'en' : undefined
 
   if (!guide) return <Navigate to={localizePath('/guides', locale)} replace />
 
   return (
-    <PageLayout>
-      <ChecklistLayout guide={guide} />
-    </PageLayout>
+      <PageLayout>
+        <ChecklistLayout guide={guide} contentLang={contentLang} />
+      </PageLayout>
   )
 }
