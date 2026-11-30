@@ -4,15 +4,18 @@ import { Search, X, Menu } from 'lucide-react'
 import { useTopbarSearch } from './useTopbarSearch'
 import type { TopbarSearchResult } from './useTopbarSearch'
 import { getIcon } from '@/lib/iconMap'
+import { localizePath } from '@/lib/useLocale'
+import { useUi } from '@/lib/useUi'
+import { LanguageToggle } from './LanguageToggle'
 
 // nav links
 
 const navLinks = [
-  { label: 'Guides', href: '/guides' },
-  { label: 'Risk Profile', href: '/risk-profile' },
-  { label: 'Get Help', href: '/help' },
-  { label: 'Resources', href: '/resources' },
-  { label: 'About', href: '/about' }
+  { key: 'guides', href: '/guides' },
+  { key: 'riskProfile', href: '/risk-profile' },
+  { key: 'getHelp', href: '/help' },
+  { key: 'resources', href: '/resources' },
+  { key: 'about', href: '/about' }
 ] as const
 
 // single search result row
@@ -24,26 +27,33 @@ interface ResultRowProps {
   onClick: () => void
 }
 
-const ResultRow = ({ result, isActive, id, onClick }: ResultRowProps) => (
-  <Link
-    id={id}
-    to={`/guides/${result.slug}`}
-    onClick={onClick}
-    role='option'
-    aria-selected={isActive}
-    className={`flex items-start gap-3 px-3 py-2.5 transition-colors ${
-      isActive ? 'bg-bg-tertiary' : 'hover:bg-bg-tertiary'
-    }`}
-  >
-    <span className='mt-px flex h-5 w-5 items-center justify-center text-accent' aria-hidden='true'>
-      {getIcon(result.icon, { size: 14 })}
-    </span>
-    <div className='min-w-0 flex-1'>
-      <p className='truncate text-body font-medium text-text-primary'>{result.title}</p>
-      <p className='truncate text-caption text-text-tertiary'>{result.categoryLabel}</p>
-    </div>
-  </Link>
-)
+const ResultRow = ({ result, isActive, id, onClick }: ResultRowProps) => {
+  const { lp } = useUi()
+
+  return (
+    <Link
+      id={id}
+      to={lp(`/guides/${result.slug}`)}
+      onClick={onClick}
+      role='option'
+      aria-selected={isActive}
+      className={`flex items-start gap-3 px-3 py-2.5 transition-colors ${
+        isActive ? 'bg-bg-tertiary' : 'hover:bg-bg-tertiary'
+      }`}
+    >
+      <span
+        className='mt-px flex h-5 w-5 items-center justify-center text-accent'
+        aria-hidden='true'
+      >
+        {getIcon(result.icon, { size: 14 })}
+      </span>
+      <div className='min-w-0 flex-1'>
+        <p className='truncate text-body font-medium text-text-primary'>{result.title}</p>
+        <p className='truncate text-caption text-text-tertiary'>{result.categoryLabel}</p>
+      </div>
+    </Link>
+  )
+}
 
 // search bar + dropdown
 
@@ -53,6 +63,7 @@ interface TopbarSearchProps {
 
 const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
   const navigate = useNavigate()
+  const { t, lp } = useUi()
   const [activeIdx, setActiveIdx] = useState(-1)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -85,15 +96,15 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
     }
     if (e.key === 'Enter') {
       if (activeIdx >= 0 && results[activeIdx]) {
-        navigate(`/guides/${results[activeIdx].slug}`)
+        navigate(lp(`/guides/${results[activeIdx].slug}`))
         handleResultClick()
         setActiveIdx(-1)
       } else if (results.length > 0) {
-        navigate(`/guides/${results[0].slug}`)
+        navigate(lp(`/guides/${results[0].slug}`))
         handleResultClick()
         setActiveIdx(-1)
       } else if (query.trim().length >= 2) {
-        navigate('/guides')
+        navigate(lp('/guides'))
         handleClear()
       }
     }
@@ -111,7 +122,7 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
           ref={inputRef}
           type='text'
           role='combobox'
-          aria-label='Search guides'
+          aria-label={t.search.ariaLabel}
           aria-expanded={open}
           aria-autocomplete='list'
           aria-controls={open ? listboxId : undefined}
@@ -119,7 +130,7 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
           value={query}
           onChange={handleQueryChange}
           onKeyDown={handleKeyDown}
-          placeholder='Search guides...'
+          placeholder={t.search.placeholder}
           className={[
             'h-9 rounded-md border border-default bg-bg-tertiary pl-7 pr-7',
             'text-ui sm:text-label text-text-primary placeholder:text-text-tertiary',
@@ -133,7 +144,7 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
               handleClear()
               setActiveIdx(-1)
             }}
-            aria-label='Clear search'
+            aria-label={t.search.clear}
             className='absolute right-2 text-text-tertiary transition-colors hover:text-text-primary'
           >
             <X size={11} />
@@ -154,7 +165,7 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
               <div
                 id={listboxId}
                 role='listbox'
-                aria-label='Search results'
+                aria-label={t.search.results}
                 className='divide-y divide-border-default'
               >
                 {results.map((result, i) => (
@@ -172,23 +183,21 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
               </div>
               <div className='border-t border-default px-3 py-2'>
                 <Link
-                  to='/guides'
+                  to={lp('/guides')}
                   onClick={() => {
                     handleResultClick()
                     setActiveIdx(-1)
                   }}
                   className='text-caption text-text-tertiary transition-colors hover:text-accent'
                 >
-                  Browse all guides →
+                  {t.search.browseAll}
                 </Link>
               </div>
             </>
           ) : (
             <div className='px-4 py-5 text-center' role='status'>
-              <p className='text-body text-text-secondary'>
-                No guides found for &ldquo;{query}&rdquo;
-              </p>
-              <p className='mt-1 text-caption text-text-tertiary'>Try a different keyword</p>
+              <p className='text-body text-text-secondary'>{t.search.noResults(query)}</p>
+              <p className='mt-1 text-caption text-text-tertiary'>{t.search.tryDifferent}</p>
             </div>
           )}
         </div>
@@ -201,33 +210,37 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
 
 export const Topbar = () => {
   const { pathname } = useLocation()
+  const { t, lp } = useUi()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  // compare against the path without its /es prefix so the active link is highlighted in both languages
+  const basePath = localizePath(pathname, 'en')
+  const isActive = (href: string) => basePath.startsWith(href)
 
   return (
     <header className='sticky top-0 z-50 border-b border-default bg-[#09090b]'>
       <div className='mx-auto flex h-12 max-w-7xl items-center gap-3 px-6'>
-        <Link to='/' aria-label='Plaintext Privacy — home' className='flex items-center gap-2'>
+        <Link to={lp('/')} aria-label={t.nav.homeAria} className='flex items-center gap-2'>
           <span className='text-label text-title-sm font-medium text-text-primary'>Plaintext</span>
           <span className='text-label text-title-sm font-medium text-text-elevated'>Privacy</span>
         </Link>
 
         {/* desktop nav + search */}
-        <nav className='ml-auto hidden sm:flex items-center gap-5' aria-label='Main navigation'>
-          {navLinks.map(({ label, href }) => (
+        <nav className='ml-auto hidden sm:flex items-center gap-5' aria-label={t.nav.main}>
+          {navLinks.map(({ key, href }) => (
             <Link
               key={href}
-              to={href}
-              aria-current={pathname.startsWith(href) ? 'page' : undefined}
+              to={lp(href)}
+              aria-current={isActive(href) ? 'page' : undefined}
               className={[
                 'text-body-md transition-colors',
-                pathname.startsWith(href)
-                  ? 'text-accent'
-                  : 'text-text-secondary hover:text-text-primary'
+                isActive(href) ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
               ].join(' ')}
             >
-              {label}
+              {t.nav[key]}
             </Link>
           ))}
+          <LanguageToggle />
           <TopbarSearch />
         </nav>
 
@@ -235,7 +248,7 @@ export const Topbar = () => {
         <div className='ml-auto flex items-center sm:hidden'>
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileMenuOpen}
             className='text-text-secondary hover:text-text-primary transition-colors'
           >
@@ -247,30 +260,31 @@ export const Topbar = () => {
       {/* mobile nav drawer */}
       {mobileMenuOpen && (
         <nav
-          aria-label='Main navigation'
+          aria-label={t.nav.main}
           className='sm:hidden border-t border-default bg-[#09090b] px-6 py-4'
         >
           <div className='mb-4'>
             <TopbarSearch fullWidth />
           </div>
           <ul className='flex flex-col gap-4'>
-            {navLinks.map(({ label, href }) => (
+            {navLinks.map(({ key, href }) => (
               <li key={href}>
                 <Link
-                  to={href}
-                  aria-current={pathname.startsWith(href) ? 'page' : undefined}
+                  to={lp(href)}
+                  aria-current={isActive(href) ? 'page' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={[
                     'text-label transition-colors',
-                    pathname.startsWith(href)
-                      ? 'text-accent'
-                      : 'text-text-secondary hover:text-text-primary'
+                    isActive(href) ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
                   ].join(' ')}
                 >
-                  {label}
+                  {t.nav[key]}
                 </Link>
               </li>
             ))}
+            <li>
+              <LanguageToggle onNavigate={() => setMobileMenuOpen(false)} />
+            </li>
           </ul>
         </nav>
       )}

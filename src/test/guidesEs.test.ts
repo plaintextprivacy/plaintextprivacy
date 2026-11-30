@@ -38,15 +38,15 @@ const enDir = join(dataDir, 'guides')
 const esDir = join(dataDir, 'guides-es')
 
 const load = (dir: string): Array<{ file: string; slug: string; data: Guide }> =>
-    existsSync(dir)
-        ? readdirSync(dir)
-            .filter((f) => f.endsWith('.json'))
-            .map((f) => ({
-              file: f,
-              slug: f.replace('.json', ''),
-              data: JSON.parse(readFileSync(join(dir, f), 'utf-8')) as Guide
-            }))
-        : []
+  existsSync(dir)
+    ? readdirSync(dir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => ({
+          file: f,
+          slug: f.replace('.json', ''),
+          data: JSON.parse(readFileSync(join(dir, f), 'utf-8')) as Guide
+        }))
+    : []
 
 const enGuides = new Map(load(enDir).map((g) => [g.slug, g.data]))
 const esGuides = load(esDir)
@@ -82,15 +82,15 @@ describe.skipIf(esGuides.length === 0)('Spanish guides (guides-es)', () => {
 
       // same sections, same order, same risk levels
       expect(
-          data.sections.map((s) => [s.id, s.risk]),
-          `${file}: sections differ from English`
+        data.sections.map((s) => [s.id, s.risk]),
+        `${file}: sections differ from English`
       ).toEqual(base.sections.map((s) => [s.id, s.risk]))
 
       // same items, same order within each section
       data.sections.forEach((section, i) => {
         expect(
-            section.items.map((it) => it.id),
-            `${file}: items in section "${section.id}" differ from English`
+          section.items.map((it) => it.id),
+          `${file}: items in section "${section.id}" differ from English`
         ).toEqual(base.sections[i].items.map((it) => it.id))
       })
     })
@@ -104,8 +104,8 @@ describe.skipIf(esGuides.length === 0)('Spanish guides (guides-es)', () => {
         expect(item.risk, `${file}: ${item.id} risk`).toBe(src.risk)
         expect(item.steps.length, `${file}: ${item.id} step count`).toBe(src.steps.length)
         expect(
-            (item.sources ?? []).map((s) => s.url),
-            `${file}: ${item.id} source urls (add the same sources as English)`
+          (item.sources ?? []).map((s) => s.url),
+          `${file}: ${item.id} source urls (add the same sources as English)`
         ).toEqual((src.sources ?? []).map((s) => s.url))
       }
     })
@@ -118,17 +118,15 @@ describe.skipIf(esGuides.length === 0)('Spanish guides (guides-es)', () => {
         if (!src) continue
         item.steps.forEach((step, i) => {
           expect(
-              codeSpans(step.text),
-              `${file}: ${item.id}.steps[${i}] backtick names differ from English`
+            codeSpans(step.text),
+            `${file}: ${item.id}.steps[${i}] backtick names differ from English`
           ).toEqual(codeSpans(src.steps[i].text))
         })
       }
     })
 
     it.skipIf(!en)('meta has no fields the English guide lacks', () => {
-      const extra = Object.keys(data.meta).filter(
-          (k) => !(k in (en as Guide).meta)
-      )
+      const extra = Object.keys(data.meta).filter((k) => !(k in (en as Guide).meta))
       expect(extra, `${file}: meta has stale/extra keys`).toEqual([])
     })
 
@@ -138,12 +136,12 @@ describe.skipIf(esGuides.length === 0)('Spanish guides (guides-es)', () => {
       if (!base || !data.comparisonTable) return
 
       expect(data.comparisonTable.columns.map((c) => [c.id, c.url, !!c.recommended])).toEqual(
-          base.columns.map((c) => [c.id, c.url, !!c.recommended])
+        base.columns.map((c) => [c.id, c.url, !!c.recommended])
       )
       expect(data.comparisonTable.rows.length, `${file}: row count`).toBe(base.rows.length)
       data.comparisonTable.rows.forEach((row, i) => {
         expect(Object.keys(row.values), `${file}: rows[${i}] value keys`).toEqual(
-            Object.keys(base.rows[i].values)
+          Object.keys(base.rows[i].values)
         )
       })
     })
@@ -166,11 +164,11 @@ describe('index.es.json', () => {
     const es = JSON.parse(readFileSync(esPath, 'utf-8')) as IndexFile
 
     const shape = (idx: IndexFile) =>
-        idx.categories.map((c) => [
-          c.id,
-          c.icon,
-          c.guides.map((g) => [g.slug, g.risk, g.status, g.icon])
-        ])
+      idx.categories.map((c) => [
+        c.id,
+        c.icon,
+        c.guides.map((g) => [g.slug, g.risk, g.status, g.icon])
+      ])
 
     expect(shape(es)).toEqual(shape(en))
   })

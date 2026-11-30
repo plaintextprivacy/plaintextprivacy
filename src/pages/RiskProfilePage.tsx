@@ -14,7 +14,8 @@ import { QUESTIONS as QUESTIONS_EN, PROFILES as PROFILES_EN } from '@/content/ri
 import { QUESTIONS_ES, PROFILES_ES } from '@/content/riskProfileContent.es'
 import { riskProfilePageContentEn } from '@/content/riskProfilePageUI'
 import { riskProfilePageContentEs } from '@/content/riskProfilePageUI.es'
-import { useLocale, localizePath } from '@/lib/useLocale'
+import { useLocale } from '@/lib/useLocale'
+import { useUi } from '@/lib/useUi'
 import type { GuidesIndex } from '@/types/guide'
 import indexDataEn from '@/data/index.json'
 import indexDataEs from '@/data/index.es.json'
@@ -215,6 +216,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
   const questions = QUESTIONS_BY_LOCALE[locale]
   const profiles = PROFILES_BY_LOCALE[locale]
   const t = PAGE_CONTENT_BY_LOCALE[locale].results
+  const { lp } = useUi()
   const { categories } = INDEX_BY_LOCALE[locale] as GuidesIndex
   const allGuides = categories.flatMap((c) => c.guides)
 
@@ -296,7 +298,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
           {startGuides.map((guide) => (
             <Link
               key={guide!.slug}
-              to={localizePath(`/guides/${guide!.slug}`, locale)}
+              to={lp(`/guides/${guide!.slug}`)}
               className='flex items-center gap-3 rounded-lg border border-default bg-bg-secondary px-4 py-3 transition-all hover:border-accent group'
             >
               <span className='flex h-7 w-7 shrink-0 items-center justify-center text-accent'>
@@ -313,7 +315,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
       {/* actions */}
       <div className='flex flex-col gap-3 sm:flex-row'>
         <Link
-          to={localizePath('/guides', locale)}
+          to={lp('/guides')}
           className='flex-1 rounded-lg bg-accent px-5 py-2.5 text-center text-body font-medium text-white transition-opacity hover:opacity-90'
         >
           {t.browseAllGuides}

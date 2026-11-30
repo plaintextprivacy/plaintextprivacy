@@ -7,19 +7,37 @@ import { ChecklistItem } from './ChecklistItem'
 import { useActiveSection } from './useActiveSection'
 import { useProgress } from './useProgress'
 import { getCategoryIcon, formatDuration } from '@/lib/iconMap'
-import indexData from '@/data/index.json'
+import indexDataEn from '@/data/index.json'
+import indexDataEs from '@/data/index.es.json'
+import { useUi } from '@/lib/useUi'
+import type { Locale } from '@/lib/useLocale'
 import { Download } from 'lucide-react'
 import { getGuideDates, formatMonthYear } from '@/lib/guideMeta'
 import { ComparisonTable } from './ComparisonTable'
 
-const { categories } = indexData as GuidesIndex
+const CATEGORIES_BY_LOCALE = {
+  en: (indexDataEn as GuidesIndex).categories,
+  es: (indexDataEs as GuidesIndex).categories
+}
 
-const getRelatedGuides = (slug: string, category: string) => {
-  const cat = categories.find((c) => c.id === category)
+const getRelatedGuides = (
+  locale: Locale,
+  slug: string,
+  category: string,
+  toLink: (path: string) => string
+) => {
+  const cat = CATEGORIES_BY_LOCALE[locale].find((c) => c.id === category)
   if (!cat) return []
   return cat.guides
     .filter((g) => g.slug !== slug && g.status === 'published')
-    .map((g) => ({ label: g.title, href: `/guides/${g.slug}` }))
+    .map((g) => ({ label: g.title, href: toLink(`/guides/${g.slug}`) }))
+}
+
+// english keeps using formatMonthYear as is; other locales format with Intl
+const formatUpdated = (isoDate: string, locale: Locale): string => {
+  if (locale === 'en') return formatMonthYear(isoDate)
+  const [year, month] = isoDate.split('-').map(Number)
+  return new Date(year, month - 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' })
 }
 
 interface ChecklistLayoutProps {
@@ -36,6 +54,7 @@ const sectionRiskColor: Record<string, string> = {
 export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
   const { title, subtitle, meta, context, warning, sections } = guide
   const dates = getGuideDates(guide.slug)
+  const { t, lp, locale } = useUi()
 
   const allItems = sections.flatMap(({ items }) => items)
   const total = allItems.length
@@ -61,17 +80,17 @@ export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
         <Sidebar
           links={sidebarLinks}
           activeId={activeSectionId}
-          relatedLinks={getRelatedGuides(guide.slug, guide.category)}
+          relatedLinks={getRelatedGuides(locale, guide.slug, guide.category, lp)}
           onLinkClick={scrollToSection}
         />
 
         <main className='flex-1 min-w-0 px-4 sm:px-8 pb-16 pt-8'>
           <div className='w-full max-w-[700px] mx-auto'>
             <Link
-              to='/guides'
+              to={lp('/guides')}
               className='mb-4 inline-flex items-center gap-1 text-micro text-text-secondary hover:text-accent transition-colors'
             >
-              ← All guides
+              {t.guide.allGuides}
             </Link>
 
             {/* mobile nav — hidden on lg+ where sidebar is visible */}
@@ -102,30 +121,34 @@ export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
             <div className='mb-8 border-b border-default pb-6'>
               <span className='mb-3 inline-flex items-center gap-1.5 rounded-full bg-accent-muted px-2.5 py-1 text-caption font-medium text-accent'>
                 {getCategoryIcon(guide.category)}{' '}
-                {guide.category.charAt(0).toUpperCase() + guide.category.slice(1)}
+                {t.guide.categoryNames[guide.category] ??
+                  guide.category.charAt(0).toUpperCase() + guide.category.slice(1)}
               </span>
               <h1 className='mb-2.5 text-heading-sm font-medium text-text-primary'>{title}</h1>
               <p className='mb-4 text-label leading-relaxed text-text-secondary'>{subtitle}</p>
               <div className='flex flex-wrap items-center gap-x-2 gap-y-1 text-micro text-text-primary'>
-                <a
-                  href={`/pdfs/${guide.slug}.pdf`}
-                  download
-                  className='inline-flex items-center gap-1.5 rounded-lg border border-border-default px-3 py-1.5 text-caption transition-colors hover:border-accent hover:text-accent'
-                >
-                  <Download size={13} />
-                  Download as PDF
-                </a>
+                {/* TODO PDFs are only generated in English for now */}
+                {locale === 'en' && (
+                  <a
+                    href={`/pdfs/${guide.slug}.pdf`}
+                    download
+                    className='inline-flex items-center gap-1.5 rounded-lg border border-border-default px-3 py-1.5 text-caption transition-colors hover:border-accent hover:text-accent'
+                  >
+                    <Download size={13} />
+                    {t.guide.downloadPdf}
+                  </a>
+                )}
                 {meta.timeMinutes && <span>{formatDuration(meta.timeMinutes)}</span>}
                 {total > 0 && (
                   <>
                     <span aria-hidden='true'>·</span>
-                    <span>{total} items</span>
+                    <span>{t.guide.itemCount(total)}</span>
                   </>
                 )}
                 {dates?.updated && (
                   <>
                     <span aria-hidden='true'>·</span>
-                    <span>Updated: {formatMonthYear(dates.updated)}</span>
+                    <span>{t.guide.updated(formatUpdated(dates.updated, locale))}</span>
                   </>
                 )}
                 {meta.platforms?.map((p) => (
@@ -142,7 +165,9 @@ export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
             {context && (
               <ContextBox title={context.title} body={context.body} body2={context.body2} />
             )}
-            {warning && <ContextBox title='Important' body={warning.body} variant='warning' />}
+            {warning && (
+              <ContextBox title={t.guide.important} body={warning.body} variant='warning' />
+            )}
 
             {guide.comparisonTable && <ComparisonTable table={guide.comparisonTable} />}
 

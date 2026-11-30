@@ -8,7 +8,7 @@ export type Locale = 'en' | 'es'
  */
 export const useLocale = (): Locale => {
   const { pathname } = useLocation()
-  return pathname.startsWith('/es') ? 'es' : 'en'
+  return /^\/es(\/|$)/.test(pathname) ? 'es' : 'en'
 }
 
 /**

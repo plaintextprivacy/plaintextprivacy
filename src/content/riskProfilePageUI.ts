@@ -44,7 +44,7 @@ export const riskProfilePageContentEn: RiskProfilePageContent = {
   threatModelingBlurb: {
     toggleTitle: 'What is threat modeling?',
     toggleSubtitle:
-      'Threat modeling is a process to identify, communicate, and understand threats and mitigations related to protecting something of value. For individuals, "something of value" can be your banking information, nationality, sexual orientation, marital status, or anything else you wish to protect',
+      'Threat modeling is a process to identify, communicate, and understand threats and mitigations related to protecting something of value. For individuals, "something of value" can be your banking information, nationality, sexual orientation, marital status, or anything else you wish to protect.',
     intro:
       'A lot of privacy advice is given without considering a person\'s individual situation. You hear "use a VPN," "use Signal," "delete your social media". Threat modeling is the practice of answering those questions before reaching for tools.',
     fourQuestionsIntro:
