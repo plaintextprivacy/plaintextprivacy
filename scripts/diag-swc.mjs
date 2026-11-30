@@ -16,6 +16,9 @@ console.log('--- swc diagnostics ---')
 console.log('node', process.version, process.platform, process.arch)
 console.log('glibc runtime:', process.report?.getReport?.().header?.glibcVersionRuntime ?? 'none')
 console.log('npm omit:', run('npm config get omit'), '| optional:', run('npm config get optional'))
+console.log('SWC_NATIVE_BINDING_CACHE =', JSON.stringify(process.env.SWC_NATIVE_BINDING_CACHE))
+console.log('HOME =', process.env.HOME, '| XDG_CACHE_HOME =', process.env.XDG_CACHE_HOME)
+console.log('/tmp perms:', run('ls -ld /tmp /opt/buildhome /opt/buildhome/.cache'))
 console.log(
     'env:',
     Object.keys(process.env).filter((k) => /^(npm_config_|NPM_CONFIG_|NODE_ENV|CI$)/.test(k))
