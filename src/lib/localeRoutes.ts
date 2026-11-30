@@ -21,6 +21,6 @@ export const SPANISH_ROUTES = ['/risk-profile', '/guides/'] as const
 export const hasSpanishRoute = (path: string): boolean => {
   const base = localizePath(path, 'en')
   return SPANISH_ROUTES.some((route) =>
-      route.endsWith('/') ? base.startsWith(route) : base === route
+    route.endsWith('/') ? base.startsWith(route) : base === route
   )
 }
