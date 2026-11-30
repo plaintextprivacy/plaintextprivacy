@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/diag-swc.mjs; tsc && vite build",
+    "build": "tsc && vite build",
     "preview": "vite preview",
     "preview:cf": "wrangler dev",
     "deploy": "npm run build && wrangler deploy",
@@ -60,6 +60,7 @@
   },
   "overrides": {
     "happy-dom": "^20.14.5",
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "@swc/core": "1.16.2"
   }
 }
