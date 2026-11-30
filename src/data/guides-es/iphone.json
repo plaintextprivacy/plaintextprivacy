@@ -5,11 +5,8 @@
   "title": "iPhone",
   "subtitle": "Tu iPhone recopila muchos datos de forma predeterminada, incluyendo tu ubicación, actividad en aplicaciones, relaciones personales e identificadores publicitarios. Esta guía ofrece ajustes y funciones que te ayudarán a mejorar tu privacidad y seguridad. No es necesario hacerlo todo para obtener algún beneficio. Concéntrate en lo que tenga sentido para tu situación.",
   "meta": {
-    "reviewed": "Mayo 2026",
     "timeMinutes": 45,
-    "platforms": [
-      "iOS 26+"
-    ]
+    "platforms": ["iOS 26+"]
   },
   "context": {
     "title": "Antes de empezar",
@@ -302,6 +299,12 @@
             {
               "text": "También desactiva `iPhone Analytics` y `Routing & Traffic` si no usas Apple Maps"
             }
+          ],
+          "sources": [
+            {
+              "label": "Turn Location Services and GPS on or off on your iPhone, iPad, or iPod touch - Apple",
+              "url": "https://support.apple.com/en-us/102647"
+            }
           ]
         }
       ]
@@ -323,6 +326,12 @@
             },
             {
               "text": "Desactiva `Allow Apps to Request to Track`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "If an app asks to track your activity - Apple",
+              "url": "https://support.apple.com/en-us/102420"
             }
           ]
         }
@@ -377,6 +386,12 @@
             {
               "text": "Selecciona `Contacts Only` para el uso diario, o `Receiving Off` cuando estés en espacios públicos concurridos"
             }
+          ],
+          "sources": [
+            {
+              "label": "2 Simple Ways to Disable and Turn Off AirDrop - wikiHow",
+              "url": "https://www.wikihow.com/Turn-Off-AirDrop"
+            }
           ]
         }
       ]
@@ -398,6 +413,12 @@
             },
             {
               "text": "Desactiva `Personalized Ads`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "How to Disable Ad ID Tracking on iOS and Android... - EFF",
+              "url": "https://www.eff.org/deeplinks/2022/05/how-disable-ad-id-tracking-ios-and-android-and-why-you-should-do-it-now"
             }
           ]
         }

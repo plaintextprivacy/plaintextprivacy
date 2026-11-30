@@ -5,16 +5,16 @@ export const riskProfilePageContentEs: RiskProfilePageContent = {
     eyebrow: 'Evaluación de riesgo',
     title: 'Perfil de riesgo personal',
     description:
-        'Responde este breve cuestionario de cinco preguntas para entender qué ajustes de privacidad y seguridad debes priorizar según tu situación específica. El cuestionario se basa en principios de modelado de amenazas, un proceso muy utilizado por profesionales de ciberseguridad.'
+      'Responde este breve cuestionario de cinco preguntas para entender qué ajustes de privacidad y seguridad debes priorizar según tu situación específica. El cuestionario se basa en principios de modelado de amenazas, un proceso muy utilizado por profesionales de ciberseguridad.'
   },
   threatModelingBlurb: {
     toggleTitle: '¿Qué es el modelado de amenazas?',
     toggleSubtitle:
-        'El modelado de amenazas es un proceso para identificar, comunicar y entender las amenazas y medidas de mitigación relacionadas con proteger algo de valor. Para una persona, "algo de valor" puede ser tu información bancaria, tu nacionalidad, tu orientación sexual, tu estado civil o cualquier otra cosa que quieras proteger.',
+      'El modelado de amenazas es un proceso para identificar, comunicar y entender las amenazas y medidas de mitigación relacionadas con proteger algo de valor. Para una persona, "algo de valor" puede ser tu información bancaria, tu nacionalidad, tu orientación sexual, tu estado civil o cualquier otra cosa que quieras proteger.',
     intro:
-        'Gran parte de los consejos de privacidad se dan sin tener en cuenta la situación particular de cada persona. Escuchas cosas como "usa una VPN", "usa Signal", "elimina tus redes sociales". El modelado de amenazas consiste en responder esas preguntas antes de recurrir a herramientas específicas.',
+      'Gran parte de los consejos de privacidad se dan sin tener en cuenta la situación particular de cada persona. Escuchas cosas como "usa una VPN", "usa Signal", "elimina tus redes sociales". El modelado de amenazas consiste en responder esas preguntas antes de recurrir a herramientas específicas.',
     fourQuestionsIntro:
-        'Un modelo de amenazas no tiene que ser complicado. En esencia, se reduce a cuatro preguntas:',
+      'Un modelo de amenazas no tiene que ser complicado. En esencia, se reduce a cuatro preguntas:',
     questions: [
       {
         q: '¿Qué quiero proteger?',
@@ -35,7 +35,7 @@ export const riskProfilePageContentEs: RiskProfilePageContent = {
     ],
     closing: {
       before:
-          'La evaluación a continuación usa tus respuestas para sugerir qué guías priorizar y en qué niveles de riesgo enfocarte. No sustituye un modelo de amenazas completo, pero es un primer paso práctico. Si tu situación es compleja o de alto riesgo, considera realizar una evaluación más detallada. La',
+        'La evaluación a continuación usa tus respuestas para sugerir qué guías priorizar y en qué niveles de riesgo enfocarte. No sustituye un modelo de amenazas completo, pero es un primer paso práctico. Si tu situación es compleja o de alto riesgo, considera realizar una evaluación más detallada. La',
       linkText: 'guía de Autodefensa de Seguridad de EFF',
       after: 'es un excelente recurso gratuito.'
     }
@@ -47,7 +47,7 @@ export const riskProfilePageContentEs: RiskProfilePageContent = {
       { label: 'Personalizado', detail: 'Guías adaptadas a tu modelo de amenazas' }
     ],
     disclaimer:
-        'No hay respuestas correctas ni incorrectas. Esta evaluación usa tus respuestas para sugerir qué guías priorizar. No recopila ningún dato ni requiere que te identifiques. Si tu situación es compleja o de alto riesgo, considera realizar una evaluación más detallada.',
+      'No hay respuestas correctas ni incorrectas. Esta evaluación usa tus respuestas para sugerir qué guías priorizar. No recopila ningún dato ni requiere que te identifiques. Si tu situación es compleja o de alto riesgo, considera realizar una evaluación más detallada.',
     startButton: 'Comenzar evaluación →'
   },
   stepDots: {
@@ -69,7 +69,7 @@ export const riskProfilePageContentEs: RiskProfilePageContent = {
     retakeAssessment: 'Repetir evaluación',
     backToStart: '← Volver al inicio',
     localStorageNote:
-        'Tus respuestas se guardan localmente en tu navegador y nunca se envían a ningún lugar.',
+      'Tus respuestas se guardan localmente en tu navegador y nunca se envían a ningún lugar.',
     riskLevelLabels: { critical: 'Crítico', high: 'Alto', medium: 'Medio', low: 'Bajo' }
   }
 }

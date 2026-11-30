@@ -16,8 +16,8 @@ const guideModulesEs = import.meta.glob<{ default: AnyGuide }>('../data/guides-e
 })
 
 const buildGuideMap = (
-    modules: Record<string, { default: AnyGuide }>,
-    dir: string
+  modules: Record<string, { default: AnyGuide }>,
+  dir: string
 ): Record<string, AnyGuide> => {
   const map: Record<string, AnyGuide> = {}
   for (const [path, mod] of Object.entries(modules)) {
@@ -40,8 +40,8 @@ export const GuidePage = () => {
   if (!guide) return <Navigate to={localizePath('/guides', locale)} replace />
 
   return (
-      <PageLayout>
-        <ChecklistLayout guide={guide} />
-      </PageLayout>
+    <PageLayout>
+      <ChecklistLayout guide={guide} />
+    </PageLayout>
   )
 }
