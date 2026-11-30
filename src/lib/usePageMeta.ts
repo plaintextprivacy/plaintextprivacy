@@ -73,6 +73,8 @@ export const applyPageMeta = (meta: PageMeta, doc: Document = document): void =>
   setMeta(doc, 'property', 'og:description', meta.description)
   setMeta(doc, 'property', 'og:url', meta.canonical)
   setMeta(doc, 'property', 'og:locale', meta.ogLocale)
+  setMeta(doc, 'name', 'twitter:title', meta.title)
+  setMeta(doc, 'name', 'twitter:description', meta.description)
   if (meta.ogAlternateLocale) {
     const alt = doc.createElement('meta')
     alt.setAttribute('property', 'og:locale:alternate')

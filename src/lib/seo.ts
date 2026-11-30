@@ -1,5 +1,5 @@
-import { localeFromPath, localizePath } from '@/lib/useLocale'
-import type { Locale } from '@/lib/useLocale'
+import { localeFromPath, localizePath } from '@/lib/localePath'
+import type { Locale } from '@/lib/localePath'
 import { matchesSpanishRoute } from '@/lib/spanishRoutes'
 import { seoContentEn } from '@/content/seoContent'
 import { seoContentEs } from '@/content/seoContent.es'
@@ -12,25 +12,37 @@ interface GuideText {
   subtitle?: string
 }
 
-const guidesEn = import.meta.glob<GuideText>('../data/guides/*.json', {
+// Only the title and subtitle are pulled out of each guide, because this
+// module is also bundled into the edge worker, which shouldn't carry every step of every guide
+const titlesEn = import.meta.glob<string>('../data/guides/*.json', { eager: true, import: 'title' })
+const subtitlesEn = import.meta.glob<string>('../data/guides/*.json', {
   eager: true,
-  import: 'default'
+  import: 'subtitle'
 })
-const guidesEs = import.meta.glob<GuideText>('../data/guides-es/*.json', {
+const titlesEs = import.meta.glob<string>('../data/guides-es/*.json', {
   eager: true,
-  import: 'default'
+  import: 'title'
+})
+const subtitlesEs = import.meta.glob<string>('../data/guides-es/*.json', {
+  eager: true,
+  import: 'subtitle'
 })
 
-const slugMap = (modules: Record<string, GuideText>): Record<string, GuideText> =>
+const slugOf = (path: string): string => path.slice(path.lastIndexOf('/') + 1).replace('.json', '')
+
+const slugMap = (
+  titles: Record<string, string>,
+  subtitles: Record<string, string>
+): Record<string, GuideText> =>
   Object.fromEntries(
-    Object.entries(modules).map(([path, guide]) => [
-      path.slice(path.lastIndexOf('/') + 1).replace('.json', ''),
-      guide
+    Object.entries(titles).map(([path, title]) => [
+      slugOf(path),
+      { title, subtitle: subtitles[path] }
     ])
   )
 
-const guideTextEn = slugMap(guidesEn)
-const guideTextEs = slugMap(guidesEs)
+const guideTextEn = slugMap(titlesEn, subtitlesEn)
+const guideTextEs = slugMap(titlesEs, subtitlesEs)
 
 /** slugs that have a Spanish translation file */
 export const translatedGuideSlugs = (): string[] => Object.keys(guideTextEs)

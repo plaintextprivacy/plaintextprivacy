@@ -3,9 +3,27 @@
   "name": "plaintextprivacy",
   // set this to today's date and update when you make breaking changes
   "compatibility_date": "2026-05-05",
+  // edge Worker that injects per-page meta tags into the HTML
+  "main": "./worker/index.ts",
   "assets": {
     // serve index.html for any path that doesn't match a static asset
     // required for React SPA client-side routing to work correctly
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // lets the Worker fetch assets itself so it can rewrite the HTML
+    "binding": "ASSETS",
+    // only the page routes go through the Worker; everything else is
+    // served directly from assets. Keep this in step with the routes in App.tsx
+    "run_worker_first": [
+      "/",
+      "/es",
+      "/es/*",
+      "/guides",
+      "/guides/*",
+      "/resources",
+      "/risk-profile",
+      "/help",
+      "/about",
+      "/privacy"
+    ]
   }
 }
