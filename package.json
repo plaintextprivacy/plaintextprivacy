@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node scripts/diag-swc.mjs; tsc && vite build",
     "preview": "vite preview",
     "preview:cf": "wrangler dev",
     "deploy": "npm run build && wrangler deploy",
