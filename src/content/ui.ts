@@ -1,3 +1,5 @@
+import type { RiskLevel } from '@/types/guide'
+
 export interface UiStrings {
   layout: {
     skipToContent: string
@@ -38,6 +40,23 @@ export interface UiStrings {
     onThisGuide: string
     relatedGuides: string
     goToSection: (label: string) => string
+  }
+  risk: Record<RiskLevel, string>
+  index: {
+    eyebrow: string
+    title: string
+    description: string
+    allFilter: string
+    stats: {
+      published: string
+      inProgress: string
+      critical: string
+      toComplete: string
+    }
+    publishedOf: (published: number, total: number) => string
+    status: { published: string; comingSoon: string }
+    emptyTitle: (query: string) => string
+    emptyHint: string
   }
   checklistItem: {
     expandHint: string
@@ -98,6 +117,24 @@ export const uiEn: UiStrings = {
     onThisGuide: 'On this guide',
     relatedGuides: 'Related guides',
     goToSection: (label) => `Go to section: ${label}`
+  },
+  risk: { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' },
+  index: {
+    eyebrow: 'All guides',
+    title: 'Digital privacy & security guides',
+    description:
+      "In-depth guides for taking back control of your digital life. Every guide includes step-by-step instructions and a risk rating for each setting. It's not necessary to complete every single guide or action item to get some benefit.",
+    allFilter: 'All guides',
+    stats: {
+      published: 'Guides published',
+      inProgress: 'In progress',
+      critical: 'Critical priority guides',
+      toComplete: 'To complete all published'
+    },
+    publishedOf: (published, total) => `${published} of ${total} published`,
+    status: { published: 'Published', comingSoon: 'Coming soon' },
+    emptyTitle: (query) => `No guides found for “${query}”`,
+    emptyHint: 'Try a different search term or browse by category using the filters above'
   },
   checklistItem: {
     expandHint: 'Tap to expand steps',

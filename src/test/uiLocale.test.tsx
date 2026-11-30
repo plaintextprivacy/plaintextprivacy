@@ -17,11 +17,12 @@ describe('staged routing', () => {
     expect(hasSpanishRoute('/risk-profile')).toBe(true)
     expect(hasSpanishRoute('/es/risk-profile')).toBe(true)
     expect(hasSpanishRoute('/guides/iphone')).toBe(true)
-    expect(hasSpanishRoute('/guides')).toBe(false)
+    expect(hasSpanishRoute('/guides')).toBe(true)
     expect(hasSpanishRoute('/about')).toBe(true)
     expect(hasSpanishRoute('/help')).toBe(true)
     expect(hasSpanishRoute('/privacy')).toBe(false)
-    expect(hasSpanishRoute('/')).toBe(false)
+    expect(hasSpanishRoute('/')).toBe(true)
+    expect(hasSpanishRoute('/es')).toBe(true)
   })
   it('ui string sets have identical keys', () => {
     // categoryNames is intentionally empty in English
@@ -58,7 +59,7 @@ describe('Topbar', () => {
     expect(screen.getAllByText('Guías').length).toBeGreaterThan(0)
     const h = hrefs()
     expect(h).toContain('/es/risk-profile') // ready
-    expect(h).toContain('/guides') // index not ready -> english
+    expect(h).toContain('/es/guides') // ready -> localized
     expect(h).toContain('/es/about') // ready -> localized
     expect(h).toContain('/es/help') // ready -> localized
     expect(h).toContain('/es/resources') // ready -> localized

@@ -192,6 +192,7 @@ export const ChecklistLayout = ({ guide }: ChecklistLayoutProps) => {
                     initialChecked={isChecked(item.id)}
                     onChange={(checked) => handleCheck(item.id, checked)}
                     labels={t.checklistItem}
+                    riskLabels={t.risk}
                   />
                 ))}
               </section>

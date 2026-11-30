@@ -74,3 +74,43 @@ describe('ChecklistItem labels', () => {
     expect(screen.getByLabelText('Marcar “Activar algo” como completado')).toBeTruthy()
   })
 })
+
+describe('guides index (Spanish)', () => {
+  const renderIndex = async (path: string) => {
+    const { GuidesIndexPage } = await import('@/pages/GuidesIndexPage')
+    return render(
+      <MemoryRouter initialEntries={[path]}>
+        <GuidesIndexPage />
+      </MemoryRouter>
+    )
+  }
+
+  it('renders Spanish chrome, categories and links at /es/guides', async () => {
+    await renderIndex('/es/guides')
+    expect(screen.getByText('Guías de privacidad y seguridad digital')).toBeTruthy()
+    expect(screen.getAllByText('Navegación web').length).toBeGreaterThan(0)
+    expect(screen.getAllByPlaceholderText('Buscar guías...').length).toBeGreaterThan(0)
+    const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
+    expect(hrefs).toContain('/es/guides/iphone')
+    expect(screen.getAllByText('Próximamente').length).toBeGreaterThan(0)
+  })
+
+  it('english index is unchanged', async () => {
+    await renderIndex('/guides')
+    expect(screen.getByText('Digital privacy & security guides')).toBeTruthy()
+    expect(screen.getAllByText('Coming soon').length).toBeGreaterThan(0)
+    const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
+    expect(hrefs).toContain('/guides/iphone')
+  })
+
+  it('translated search is accent-insensitive', async () => {
+    const { useGuideSearch } = await import('@/components/index/useGuideSearch')
+    const esData = (await import('@/data/index.es.json')).default
+      .categories as unknown as Parameters<typeof useGuideSearch>[0]
+    const { result } = renderHook(() => useGuideSearch(esData))
+    act(() => result.current.setQuery('contrasenas'))
+    expect(result.current.grouped.flatMap((c) => c.guides.map((g) => g.slug))).toContain(
+      'passwords-mfa'
+    )
+  })
+})

@@ -13,13 +13,15 @@ interface ChecklistItemProps {
   onChange?: (checked: boolean) => void
   // translated labels; defaults to english so the component works without a provider
   labels?: UiStrings['checklistItem']
+  riskLabels?: UiStrings['risk']
 }
 
 export const ChecklistItem = ({
   item,
   initialChecked = false,
   onChange,
-  labels = uiEn.checklistItem
+  labels = uiEn.checklistItem,
+  riskLabels = uiEn.risk
 }: ChecklistItemProps) => {
   const [open, setOpen] = useState(false)
   const [checked, setChecked] = useState(initialChecked)
@@ -91,7 +93,7 @@ export const ChecklistItem = ({
           </div>
 
           <div className='flex shrink-0 flex-col items-center gap-1.5'>
-            <RiskBadge risk={risk} />
+            <RiskBadge risk={risk} label={riskLabels[risk]} />
             <RiskDots risk={risk} />
           </div>
         </button>

@@ -12,8 +12,6 @@ import { localizePath } from '@/lib/useLocale'
  * ('/guides/' covers /guides/:slug). Add a route here at the same time as
  * you add its /es/ twin to App.tsx.
  *
- * Add these as each page gets translated:
- *   '/', '/guides'
  * TODO Leave '/privacy' off until the Spanish policy has been reviewed.
  */
 export const SPANISH_ROUTES = [
@@ -21,12 +19,14 @@ export const SPANISH_ROUTES = [
   '/guides/',
   '/about',
   '/help',
-  '/resources'
+  '/resources',
+  '/guides',
+  '/'
 ] as const
 
 export const hasSpanishRoute = (path: string): boolean => {
   const base = localizePath(path, 'en')
   return SPANISH_ROUTES.some((route) =>
-    route.endsWith('/') ? base.startsWith(route) : base === route
+    route.length > 1 && route.endsWith('/') ? base.startsWith(route) : base === route
   )
 }

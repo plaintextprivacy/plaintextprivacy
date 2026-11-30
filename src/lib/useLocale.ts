@@ -4,7 +4,7 @@ export type Locale = 'en' | 'es'
 
 /**
  * Derives the active locale from the url. This keeps language state
- * entirely in the URL, so a Spanish page is an indexable route (/es/guides/iphone)
+ * in the url, so a Spanish page is an indexable route (/es/guides/iphone)
  */
 export const useLocale = (): Locale => {
   const { pathname } = useLocation()
@@ -16,6 +16,8 @@ export const useLocale = (): Locale => {
  *   localizePath('/guides/iphone', 'es') → '/es/guides/iphone'
  *   localizePath('/es/guides/iphone', 'en') → '/guides/iphone'
  *   localizePath('/', 'es') → '/es'
+ * Used for internal links (so a Spanish page's "browse all guides" link
+ * stays on /es/*) and for the language toggle itself
  */
 export const localizePath = (path: string, locale: Locale): string => {
   const withoutEsPrefix = path.replace(/^\/es(?=\/|$)/, '') || '/'

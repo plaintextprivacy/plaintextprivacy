@@ -2,6 +2,8 @@ import type { RiskLevel } from '@/types/guide'
 
 interface RiskBadgeProps {
   risk: RiskLevel
+  /** translated label; defaults to english */
+  label?: string
 }
 
 const config: Record<RiskLevel, { label: string; classes: string }> = {
@@ -11,13 +13,13 @@ const config: Record<RiskLevel, { label: string; classes: string }> = {
   low: { label: 'Low', classes: 'bg-[#0f2e1a] text-risk-low' }
 }
 
-export const RiskBadge = ({ risk }: RiskBadgeProps) => {
+export const RiskBadge = ({ risk, label: labelOverride }: RiskBadgeProps) => {
   const { label, classes } = config[risk]
   return (
     <span
       className={`min-w-[56px] rounded text-center text-caption font-medium px-2 py-[3px] ${classes}`}
     >
-      {label}
+      {labelOverride ?? label}
     </span>
   )
 }

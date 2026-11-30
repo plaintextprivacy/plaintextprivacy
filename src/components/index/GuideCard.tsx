@@ -3,6 +3,7 @@ import type { IndexGuideCard } from '@/types/guide'
 import { RiskBadge } from '@/components/guide/RiskBadge'
 import { getIcon, formatDuration } from '@/lib/iconMap'
 import { getItemCount, getDuration } from '@/lib/guideItemCounts'
+import { useUi } from '@/lib/useUi'
 
 interface GuideCardProps {
   card: IndexGuideCard
@@ -13,13 +14,13 @@ const statusStyles = {
   'coming-soon': 'bg-bg-elevated text-text-tertiary'
 } as const
 
-const statusLabels = {
-  published: 'Published',
-  'coming-soon': 'Coming soon'
-} as const
-
 export const GuideCard = ({ card }: GuideCardProps) => {
+  const { locale, t, lp } = useUi()
   const { slug, title, description, icon, risk, status } = card
+  const statusLabels = {
+    published: t.index.status.published,
+    'coming-soon': t.index.status.comingSoon
+  }
   const isPublished = status === 'published'
 
   const Inner = () => (
@@ -39,7 +40,7 @@ export const GuideCard = ({ card }: GuideCardProps) => {
           >
             {statusLabels[status]}
           </span>
-          {isPublished && <RiskBadge risk={risk} />}
+          {isPublished && <RiskBadge risk={risk} label={t.risk[risk]} />}
         </div>
       </div>
 
@@ -48,9 +49,9 @@ export const GuideCard = ({ card }: GuideCardProps) => {
       <div className='flex items-center justify-between'>
         <span className='text-caption text-text-tertiary'>
           {getItemCount(slug) !== undefined
-            ? `${getItemCount(slug)} items`
+            ? t.guide.itemCount(getItemCount(slug)!)
             : getDuration(slug) !== undefined
-              ? formatDuration(getDuration(slug)!)
+              ? formatDuration(getDuration(slug)!, locale)
               : ''}
         </span>
         {isPublished && (
@@ -70,7 +71,7 @@ export const GuideCard = ({ card }: GuideCardProps) => {
     )
 
   return (
-    <Link to={`/guides/${slug}`} className='group block h-full'>
+    <Link to={lp(`/guides/${slug}`)} className='group block h-full'>
       <Inner />
     </Link>
   )

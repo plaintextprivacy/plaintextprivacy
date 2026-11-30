@@ -42,6 +42,25 @@ export const uiEs: UiStrings = {
     relatedGuides: 'Guías relacionadas',
     goToSection: (label) => `Ir a la sección: ${label}`
   },
+  risk: { critical: 'Crítico', high: 'Alto', medium: 'Medio', low: 'Bajo' },
+  index: {
+    eyebrow: 'Todas las guías',
+    title: 'Guías de privacidad y seguridad digital',
+    description:
+      'Guías detalladas para recuperar el control de tu vida digital. Cada guía incluye instrucciones paso a paso y una calificación de riesgo para cada ajuste. No es necesario completar todas las guías ni todas las acciones para obtener algún beneficio.',
+    allFilter: 'Todas las guías',
+    stats: {
+      published: 'Guías publicadas',
+      inProgress: 'En progreso',
+      critical: 'Guías de prioridad crítica',
+      toComplete: 'Para completar todas las publicadas'
+    },
+    publishedOf: (published, total) => `${published} de ${total} publicadas`,
+    status: { published: 'Publicada', comingSoon: 'Próximamente' },
+    emptyTitle: (query) => `No se encontraron guías para “${query}”`,
+    emptyHint:
+      'Prueba con otro término de búsqueda o explora por categoría con los filtros de arriba'
+  },
   checklistItem: {
     expandHint: 'Toca para ver los pasos',
     markComplete: (name) => `Marcar “${name}” como completado`,
