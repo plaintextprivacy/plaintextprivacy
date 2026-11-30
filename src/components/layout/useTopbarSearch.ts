@@ -1,10 +1,16 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import Fuse from 'fuse.js'
 import type { IndexGuideCard, IndexCategory } from '@/types/guide'
-import indexData from '@/data/index.json'
+import indexEn from '@/data/index.json'
+import indexEs from '@/data/index.es.json'
+import { useLocale, type Locale } from '@/lib/useLocale'
 
 interface FlatCard extends IndexGuideCard {
   categoryLabel: string
+  // accent-stripped copies used only for matching, so "pagina" finds "página"
+  _title: string
+  _description: string
+  _tags: string[]
 }
 
 export interface TopbarSearchResult {
@@ -16,33 +22,46 @@ export interface TopbarSearchResult {
   status: IndexGuideCard['status']
 }
 
-const { categories } = indexData as { categories: IndexCategory[] }
+const fold = (s: string): string => s.normalize('NFD').replace(/\p{Diacritic}/gu, '')
 
-const allCards: FlatCard[] = categories.flatMap(({ label, guides }) =>
-  guides.map((guide) => ({ ...guide, categoryLabel: label }))
-)
+const buildFuse = (data: unknown): Fuse<FlatCard> => {
+  const { categories } = data as { categories: IndexCategory[] }
+  const cards: FlatCard[] = categories
+    .flatMap(({ label, guides }) => guides.map((guide) => ({ ...guide, categoryLabel: label })))
+    .filter(({ status }) => status === 'published')
+    .map((card) => ({
+      ...card,
+      _title: fold(card.title),
+      _description: fold(card.description),
+      _tags: card.tags.map(fold)
+    }))
 
-const publishedCards = allCards.filter(({ status }) => status === 'published')
+  return new Fuse<FlatCard>(cards, {
+    keys: [
+      { name: '_title', weight: 0.5 },
+      { name: '_description', weight: 0.3 },
+      { name: '_tags', weight: 0.2 }
+    ],
+    threshold: 0.35,
+    ignoreLocation: true,
+    minMatchCharLength: 2
+  })
+}
 
-const fuse = new Fuse<FlatCard>(publishedCards, {
-  keys: [
-    { name: 'title', weight: 0.5 },
-    { name: 'description', weight: 0.3 },
-    { name: 'tags', weight: 0.2 }
-  ],
-  threshold: 0.35,
-  ignoreLocation: true,
-  minMatchCharLength: 2
-})
+const fuses: Record<Locale, Fuse<FlatCard>> = {
+  en: buildFuse(indexEn),
+  es: buildFuse(indexEs)
+}
 
 export const useTopbarSearch = () => {
+  const locale = useLocale()
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
   const results: TopbarSearchResult[] = useMemo(() => {
     if (query.trim().length < 2) return []
-    return fuse.search(query, { limit: 6 }).map(({ item }) => ({
+    return fuses[locale].search(fold(query), { limit: 6 }).map(({ item }) => ({
       slug: item.slug,
       title: item.title,
       description: item.description,
@@ -50,7 +69,7 @@ export const useTopbarSearch = () => {
       categoryLabel: item.categoryLabel,
       status: item.status
     }))
-  }, [query])
+  }, [query, locale])
 
   // open dropdown when there are results, close when query is cleared
   useEffect(() => {

@@ -1,7 +1,16 @@
+import type { Locale } from '@/lib/useLocale'
+
 interface Stat {
   value: string | number
   label: string
   accent?: boolean
+}
+
+export interface StatsLabels {
+  published: string
+  inProgress: string
+  critical: string
+  toComplete: string
 }
 
 interface StatsStripProps {
@@ -9,25 +18,46 @@ interface StatsStripProps {
   total: number
   totalMinutes: number
   criticalCount: number
+  labels?: StatsLabels
+  locale?: Locale
 }
 
-const formatTime = (minutes: number): string => {
+const defaultLabels: StatsLabels = {
+  published: 'Guides published',
+  inProgress: 'In progress',
+  critical: 'Critical priority guides',
+  toComplete: 'To complete all published'
+}
+
+const formatTime = (minutes: number, locale: Locale): string => {
   if (minutes === 0) return '—'
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
+  if (locale === 'es') {
+    if (h === 0) return `~${m} min`
+    if (m === 0) return `~${h} h`
+    return `~${h} h ${m} min`
+  }
   if (h === 0) return `~${m}m`
   if (m === 0) return `~${h}h`
   return `~${h}h ${m}m`
 }
 
-export const StatsStrip = ({ published, total, totalMinutes, criticalCount }: StatsStripProps) => {
+export const StatsStrip = ({
+  published,
+  total,
+  totalMinutes,
+  criticalCount,
+  labels = defaultLabels,
+  locale = 'en'
+}: StatsStripProps) => {
   const inProgress = total - published
 
   const stats: Stat[] = [
-    { value: published, label: 'Guides published', accent: true },
-    { value: inProgress, label: 'In progress' },
-    { value: criticalCount, label: 'Critical priority guides' },
-    { value: formatTime(totalMinutes), label: 'To complete all published' }
+    { value: published, label: labels.published, accent: true },
+    { value: inProgress, label: labels.inProgress },
+    { value: criticalCount, label: labels.critical },
+    { value: formatTime(totalMinutes, locale), label: labels.toComplete }
   ]
 
   return (

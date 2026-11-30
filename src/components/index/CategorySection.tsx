@@ -1,12 +1,14 @@
 import type { IndexCategory } from '@/types/guide'
 import { GuideCard } from './GuideCard'
 import { getCategoryIcon } from '@/lib/iconMap'
+import { useUi } from '@/lib/useUi'
 
 interface CategorySectionProps {
   category: IndexCategory
 }
 
 export const CategorySection = ({ category }: CategorySectionProps) => {
+  const { t } = useUi()
   const { id, label, guides } = category
   const published = guides.filter(({ status }) => status === 'published').length
 
@@ -18,7 +20,7 @@ export const CategorySection = ({ category }: CategorySectionProps) => {
         </div>
         <h2 className='text-ui font-medium text-text-primary'>{label}</h2>
         <span className='ml-auto text-label text-text-tertiary'>
-          {published} of {guides.length} published
+          {t.index.publishedOf(published, guides.length)}
         </span>
       </div>
 

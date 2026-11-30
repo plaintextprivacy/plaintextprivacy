@@ -1,7 +1,11 @@
 import { ExternalLink } from 'lucide-react'
 import { PageLayout } from '@/components/layout/PageLayout'
-import resourcesData from '@/data/resources.json'
+import resourcesEn from '@/data/resources.json'
+import resourcesEs from '@/data/resources.es.json'
 import { PageHeader } from '@/components/layout/PageHeader.tsx'
+import { useLocale } from '@/lib/useLocale'
+import { resourcesPageContentEn } from '@/content/resourcesPageContent'
+import { resourcesPageContentEs } from '@/content/resourcesPageContent.es'
 
 interface Resource {
   id: string
@@ -91,37 +95,39 @@ const CategorySection = ({ category }: CategorySectionProps) => {
   )
 }
 
-const { categories } = resourcesData as { categories: ResourceCategory[] }
+const data = {
+  en: resourcesEn as { categories: ResourceCategory[] },
+  es: resourcesEs as { categories: ResourceCategory[] }
+}
+const content = { en: resourcesPageContentEn, es: resourcesPageContentEs }
 
-const totalResources = categories.reduce((sum, { resources }) => sum + resources.length, 0)
+export const ResourcesPage = () => {
+  const locale = useLocale()
+  const { categories } = data[locale]
+  const c = content[locale]
+  const total = categories.reduce((sum, { resources }) => sum + resources.length, 0)
 
-export const ResourcesPage = () => (
-  <PageLayout>
-    <PageHeader
-      eyebrow='Resources'
-      title='Trusted privacy resources'
-      description={
-        <>
-          <p>
-            {totalResources} organizations, tools, and guides for those who are interested in diving
-            even deeper into the privacy and security world.
-          </p>
-        </>
-      }
-    />
+  return (
+    <PageLayout>
+      <PageHeader
+        eyebrow={c.eyebrow}
+        title={c.title}
+        description={
+          <>
+            <p>{c.description(total)}</p>
+          </>
+        }
+      />
 
-    <main className='mx-auto max-w-5xl py-10'>
-      {categories.map((category) => (
-        <CategorySection key={category.id} category={category} />
-      ))}
+      <main className='mx-auto max-w-5xl py-10'>
+        {categories.map((category) => (
+          <CategorySection key={category.id} category={category} />
+        ))}
 
-      <div className='rounded-lg border border-default bg-bg-secondary px-5 py-4'>
-        <p className='text-label leading-relaxed text-text-tertiary'>
-          We have no financial relationship with any resource listed here. Inclusion is based solely
-          on quality, reliability, and demonstrated commitment to user privacy. Always research any
-          tool before adopting it - including the ones we recommend.
-        </p>
-      </div>
-    </main>
-  </PageLayout>
-)
+        <div className='rounded-lg border border-default bg-bg-secondary px-5 py-4'>
+          <p className='text-label leading-relaxed text-text-tertiary'>{c.disclaimer}</p>
+        </div>
+      </main>
+    </PageLayout>
+  )
+}

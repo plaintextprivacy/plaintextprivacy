@@ -5,15 +5,21 @@ import { StatsStrip } from '@/components/index/StatsStrip'
 import { CategorySection } from '@/components/index/CategorySection'
 import { EmptyState } from '@/components/index/EmptyState'
 import { useGuideSearch } from '@/components/index/useGuideSearch'
-import indexData from '@/data/index.json'
+import indexDataEn from '@/data/index.json'
+import indexDataEs from '@/data/index.es.json'
+import { useUi } from '@/lib/useUi'
 import type { GuidesIndex } from '@/types/guide'
 import { PageHeader } from '@/components/layout/PageHeader'
 
-const { categories } = indexData as GuidesIndex
-
-const categoryIds = categories.map(({ id }) => id)
+const dataByLocale = {
+  en: indexDataEn as GuidesIndex,
+  es: indexDataEs as GuidesIndex
+}
 
 export const GuidesIndexPage = () => {
+  const { locale, t } = useUi()
+  const { categories } = dataByLocale[locale]
+  const categoryIds = categories.map(({ id }) => id)
   const {
     query,
     setQuery,
@@ -29,17 +35,13 @@ export const GuidesIndexPage = () => {
 
   return (
     <PageLayout>
-      <PageHeader
-        eyebrow='All guides'
-        title='Digital privacy & security guides'
-        description="In-depth guides for taking back control of your digital life. Every guide includes step-by-step
-            instructions and a risk rating for each setting. It's not necessary to complete every single guide or action
-            item to get some benefit."
-      >
+      <PageHeader eyebrow={t.index.eyebrow} title={t.index.title} description={t.index.description}>
         <div className='overflow-x-auto -mx-6 px-6'>
           <FilterBar
             categories={categoryIds}
             active={activeCategory}
+            allLabel={t.index.allFilter}
+            categoryNames={t.guide.categoryNames}
             onChange={(cat) => {
               setCategory(cat)
               if (query) setQuery('')
@@ -54,14 +56,27 @@ export const GuidesIndexPage = () => {
           total={totalCount}
           totalMinutes={totalMinutes}
           criticalCount={criticalCount}
+          labels={t.index.stats}
+          locale={locale}
         />
 
-        <SearchInput value={query} onChange={setQuery} />
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder={t.search.placeholder}
+          clearLabel={t.search.clear}
+        />
 
         {hasResults ? (
           grouped.map((category) => <CategorySection key={category.id} category={category} />)
         ) : (
-          <EmptyState query={query} onClear={() => setQuery('')} />
+          <EmptyState
+            query={query}
+            onClear={() => setQuery('')}
+            title={t.index.emptyTitle(query)}
+            hint={t.index.emptyHint}
+            clearLabel={t.search.clear}
+          />
         )}
       </main>
     </PageLayout>

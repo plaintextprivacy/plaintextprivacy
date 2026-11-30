@@ -2,9 +2,18 @@ interface FilterBarProps {
   categories: string[]
   active: string
   onChange: (cat: string) => void
+  /** label for the 'all' pill, and display names keyed by category id */
+  allLabel?: string
+  categoryNames?: Partial<Record<string, string>>
 }
 
-export const FilterBar = ({ categories, active, onChange }: FilterBarProps) => (
+export const FilterBar = ({
+  categories,
+  active,
+  onChange,
+  allLabel = 'All guides',
+  categoryNames = {}
+}: FilterBarProps) => (
   <div className='flex gap-2 pb-1'>
     {['all', ...categories].map((cat) => (
       <button
@@ -17,7 +26,9 @@ export const FilterBar = ({ categories, active, onChange }: FilterBarProps) => (
             : 'border-border-default bg-transparent text-text-secondary hover:border-accent hover:text-accent'
         ].join(' ')}
       >
-        {cat === 'all' ? 'All guides' : cat.charAt(0).toUpperCase() + cat.slice(1)}
+        {cat === 'all'
+          ? allLabel
+          : (categoryNames[cat] ?? cat.charAt(0).toUpperCase() + cat.slice(1))}
       </button>
     ))}
   </div>

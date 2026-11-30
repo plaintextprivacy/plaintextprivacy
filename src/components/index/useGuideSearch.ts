@@ -5,13 +5,19 @@ import { getDuration } from '@/lib/guideItemCounts'
 
 interface FlatCard extends IndexGuideCard {
   categoryId: string
+  // accent-stripped copies used only for matching, so "contrasenas" finds "contraseñas"
+  _title: string
+  _description: string
+  _tags: string[]
 }
+
+const fold = (s: string): string => s.normalize('NFD').replace(/\p{Diacritic}/gu, '')
 
 const fuseOptions: IFuseOptions<FlatCard> = {
   keys: [
-    { name: 'title', weight: 0.5 },
-    { name: 'description', weight: 0.3 },
-    { name: 'tags', weight: 0.2 }
+    { name: '_title', weight: 0.5 },
+    { name: '_description', weight: 0.3 },
+    { name: '_tags', weight: 0.2 }
   ],
   threshold: 0.35,
   includeScore: false,
@@ -25,7 +31,15 @@ export const useGuideSearch = (categories: IndexCategory[]) => {
 
   const allCards: FlatCard[] = useMemo(
     () =>
-      categories.flatMap(({ id, guides }) => guides.map((guide) => ({ ...guide, categoryId: id }))),
+      categories.flatMap(({ id, guides }) =>
+        guides.map((guide) => ({
+          ...guide,
+          categoryId: id,
+          _title: fold(guide.title),
+          _description: fold(guide.description),
+          _tags: (guide.tags ?? []).map(fold)
+        }))
+      ),
     [categories]
   )
 
@@ -33,7 +47,7 @@ export const useGuideSearch = (categories: IndexCategory[]) => {
 
   const results: FlatCard[] = useMemo(() => {
     const searched: FlatCard[] =
-      query.trim().length >= 2 ? fuse.search(query).map(({ item }) => item) : allCards
+      query.trim().length >= 2 ? fuse.search(fold(query)).map(({ item }) => item) : allCards
 
     return activeCategory === 'all'
       ? searched
