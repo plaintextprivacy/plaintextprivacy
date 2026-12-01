@@ -1,0 +1,57 @@
+name: Translation check
+
+# Fails a PR that edits an English guide whose Spanish version exists but
+# wasn't edited too
+# TODO You can override this with the `skip-translation` label
+#
+# No `paths:` filter on purpose: if this is a required status check, a filtered
+# workflow that doesn't run leaves the check "pending" and blocks the PR
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Spanish versions are up to date
+        run: node scripts/check-translations.mjs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+
+      # Keeps one comment on the PR up to date (and removes it once resolved).
+      # PRs from forks get a read-only token, so this can fail there; the check
+      # result and annotations above still show the problem.
+      - name: Update the PR comment
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          ID=$(gh api "repos/$GH_REPO/issues/$PR/comments" --paginate \
+            --jq '.[] | select(.body | contains("<!-- translation-check -->")) | .id' | head -n1)
+          if [ -f translation-comment.md ]; then
+            if [ -n "$ID" ]; then
+              gh api -X PATCH "repos/$GH_REPO/issues/comments/$ID" -F body=@translation-comment.md
+            else
+              gh pr comment "$PR" --body-file translation-comment.md
+            fi
+          elif [ -n "$ID" ]; then
+            gh api -X DELETE "repos/$GH_REPO/issues/comments/$ID"
+          fi
