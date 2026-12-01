@@ -1,0 +1,158 @@
+{
+  "slug": "search-engines",
+  "layout": "checklist",
+  "category": "browsing",
+  "title": "Buscadores",
+  "subtitle": "El buscador que usa tu navegador es casi tan importante como el navegador mismo. Hay varias opciones para elegir, y cada una utiliza métodos distintos para indexar el contenido de la web.",
+  "meta": {
+    "timeMinutes": 20
+  },
+  "context": {
+    "title": "Qué tener en cuenta",
+    "body": "Cada búsqueda que haces en Google se almacena con fecha y hora y se vincula a tu cuenta o a tu dirección IP. Usar herramientas adicionales mejorará aún más tu privacidad digital.",
+    "body2": "Hay muchas más opciones además de las que se listan a continuación. Si ninguna te funciona, consulta las recomendaciones de Privacy Guides (https://www.privacyguides.org/en/search-engines/) o de Alternative To (https://alternativeto.net/software/google-search/)."
+  },
+  "warning": {
+    "body": "Cambiar de navegador es un primer paso importante, pero también debes cambiar tu buscador para obtener todos los beneficios de un navegador enfocado en la privacidad."
+  },
+  "comparisonTable": {
+    "title": "Comparación de buscadores",
+    "note": "Quizás quieras probar distintos buscadores: cada uno tiene sus puntos débiles y sus puntos fuertes.",
+    "columns": [
+      {
+        "id": "duckduckgo",
+        "label": "DuckDuckGo",
+        "recommended": true,
+        "url": "https://duckduckgo.com/"
+      },
+      {
+        "id": "startpage",
+        "label": "StartPage",
+        "url": "https://www.startpage.com/"
+      },
+      {
+        "id": "brave",
+        "label": "Brave Search",
+        "url": "https://search.brave.com/"
+      },
+      {
+        "id": "kagi",
+        "label": "Kagi",
+        "url": "https://kagi.com/"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Uso gratuito",
+        "values": {
+          "duckduckgo": "Sí",
+          "startpage": "Sí",
+          "brave": "Sí",
+          "kagi": "El nivel gratuito es muy limitado"
+        }
+      },
+      {
+        "label": "Método de indexación",
+        "values": {
+          "duckduckgo": "Su propio rastreador, Bing y sitios de colaboración colectiva",
+          "startpage": "Google y Bing",
+          "brave": "Su propio rastreador",
+          "kagi": "Su propio rastreador y sitios de colaboración colectiva"
+        }
+      },
+      {
+        "label": "Disponible en móviles",
+        "values": {
+          "duckduckgo": "Sí",
+          "startpage": "Sí; se instala como app de navegador",
+          "brave": "Sí; se instala como app de navegador",
+          "kagi": "Sí; se instala como app de navegador"
+        }
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "add-to-browser",
+      "label": "Agrega el buscador a tu navegador",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "add-to-ios",
+          "name": "Actualiza el buscador predeterminado en iOS",
+          "path": "Es un ajuste de todo el sistema operativo",
+          "risk": "high",
+          "why": "Por la forma en que funcionan los navegadores en iOS, este ajuste solo se puede cambiar en la configuración de iOS, y las opciones para elegir un navegador predeterminado son limitadas.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Apps` → `Safari` → `Search Engine` → elige tu buscador preferido"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Change your default search engine on iPhone - Apple",
+              "url": "https://support.apple.com/guide/iphone/change-your-default-search-engine-iphb719b43de/ios"
+            }
+          ]
+        },
+        {
+          "id": "add-to-android",
+          "name": "Actualiza el buscador predeterminado en Android",
+          "path": "Cámbialo en el navegador y en el widget de búsqueda",
+          "risk": "high",
+          "why": "Puedes actualizar el buscador del navegador y también el del widget de búsqueda de tu pantalla de inicio.",
+          "steps": [
+            {
+              "text": "Abre tu navegador → toca el ícono del buscador en la barra de búsqueda → `Search settings` → `Default search engine` → elige tu buscador preferido"
+            },
+            {
+              "text": "Instala un buscador compatible (como DuckDuckGo) → mantén presionada la app → toca `Widgets` → guárdalo en tu pantalla de inicio"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Change your default search engine & add or disable apps - Google",
+              "url": "https://support.google.com/android/answer/6389839?hl=en"
+            }
+          ]
+        },
+        {
+          "id": "add-to-firefox",
+          "name": "Agrégalo a Firefox",
+          "path": "Aplica a la versión de escritorio",
+          "risk": "critical",
+          "why": "Firefox ofrece buena privacidad por sí solo, pero instalar un buen buscador la mejorará aún más.",
+          "steps": [
+            {
+              "text": "Abre `Menu` → `Settings` → `Search` → `Default search engine`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Manage Firefox search settings - Mozilla",
+              "url": "https://support.mozilla.org/en-US/kb/change-your-default-search-settings-firefox"
+            }
+          ]
+        },
+        {
+          "id": "add-to-brave",
+          "name": "Agrégalo a Brave",
+          "path": "Aplica a la versión de escritorio",
+          "risk": "critical",
+          "why": "Brave ofrece una excelente privacidad de forma predeterminada, así que asegúrate de agregarle un buscador de calidad.",
+          "steps": [
+            {
+              "text": "Abre `Menu` → `Settings` → `Search Engine` → en Normal Window haz clic en `Change` → en Private Window haz clic en `Change`"
+            }
+          ],
+          "sources": [
+            {
+              "label": "How do I set my default search engine? - Brave",
+              "url": "https://support.brave.app/hc/en-us/articles/360017479752-How-do-I-set-my-default-search-engine"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

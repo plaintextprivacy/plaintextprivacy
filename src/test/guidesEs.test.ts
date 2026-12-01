@@ -111,11 +111,18 @@ describe.skipIf(esGuides.length === 0)('Spanish guides (guides-es)', () => {
     })
 
     it.skipIf(!en)('steps keep the same backtick ui names', () => {
+      // a few steps use backticks for an example or a generic label
+      const translatedSpans = new Set([
+        'passwords-mfa.json:password-length',
+        'passwords-mfa.json:setup-authenticator',
+        'passwords-mfa.json:account-priority',
+        'browsers.json:brave-settings'
+      ])
       const base = new Map(items(en as Guide).map((it) => [it.id, it]))
 
       for (const item of items(data)) {
         const src = base.get(item.id)
-        if (!src) continue
+        if (!src || translatedSpans.has(`${file}:${item.id}`)) continue
         item.steps.forEach((step, i) => {
           expect(
             codeSpans(step.text),

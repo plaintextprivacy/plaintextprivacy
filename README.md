@@ -2,6 +2,8 @@
 
 [plaintextprivacy.org](https://plaintextprivacy.org) is a platform focused on helping everyday people improve their digital privacy and security through easy to follow guides. The primary audience for this content is non-technical organizers, activists, lawyers, and anyone else who gives a shit about their data privacy.
 
+The site is available in English and Spanish (`/es/...`). Spanish is being rolled out one page at a time, and a guide without a Spanish version displays the English one.
+
 Each guide is a checklist of individual settings that are rated by real-world impact (Critical / High / Medium / Low), so readers can prioritize changes that apply to their situation (and will hopefully not get overwhelmed in the process).
 
 ---
@@ -12,17 +14,23 @@ The site is a React + TypeScript app. All guide content lives as plain JSON.
 
 ```
 scripts/             ← build-time scripts
+worker/              ← Cloudflare Worker that adds per-page meta tags to the HTML
 src/
   components/        ← React components
+  content/           ← text for the home, about, help, resources and SEO pages
+                       (English in x.ts, Spanish in x.es.ts)
   data/
-    guides/          ← guide content
-    index.json       ← the guide list shown on /guides
+    guides/          ← guide content (English)
+    guides-es/       ← Spanish guides, same file names as guides/
+    index.json       ← the guide list shown on /guides (index.es.json is the Spanish copy)
+    resources.json   ← the resources page (resources.es.json is the Spanish copy)
+  lib/               ← helpers, including the locale and SEO logic
   pages/             ← top-level routes
   types/
     guide.ts         ← the schema every guide JSON file must follow
 ```
 
-If you're here to fix a typo, correct an inaccurate setting path, add a source citation, or improve the wording of a guide, everything you need is under `src/data/guides/`
+If you're here to fix a typo, correct an inaccurate setting path, add a source citation, or improve the wording of a guide, everything you need is under `src/data/guides/`. For a Spanish correction, edit the matching file under `src/data/guides-es/` (see [Translations](#translations)).
 
 ---
 
@@ -88,7 +96,7 @@ npm run typecheck
 npm run format
 ```
 
-`npm run test` is the one most likely to catch a mistake in a guide edit as it checks that every item has the required fields. If it fails, the error message *should* point you to the exact file and field.
+`npm run test` is the one most likely to catch a mistake in a guide edit as it checks that every item has the required fields, and that Spanish guides match their English originals. If it fails, the error message *should* point you to the exact file and field.
 
 You do **not** need to run `npm run generate-pdfs` or `npm run generate-guide-metadata` locally. Both are build-time scripts that run automatically in CI on every merge to `main`. They require either a headless browser (Playwright) or full git history to work correctly, and aren't necessary to preview or validate a normal content edit.
 
@@ -101,6 +109,44 @@ git push origin fix/android-screen-lock-typo
 ```
 
 Describe what you changed and why. If your change corrects a factual claim, link a source in the PR description even if you've added one to the guide itself. This helps reviewers verify quickly.
+
+---
+
+## Translations
+
+Spanish pages live at `/es/...` and English stays at the unprefixed URL. The language is part of the url, so every Spanish page can be linked, bookmarked and indexed. Help with Spanish is very welcome, whether that's fixing a phrase or translating a whole guide.
+
+***If you update an English guide, make sure to update its corresponding Spanish guide. If you need help with translation, state so in your PR so you can be helped.*** 
+
+### Fixing or improving existing Spanish
+
+- **Guides:** `src/data/guides-es/<slug>.json`
+- **Site text** (menus, home, about, help, resources, search-result titles): the `*.es.ts` and `*.es.json` files next to their English versions in `src/content/` and `src/data/`
+
+### Translating a new guide
+
+1. Copy `src/data/guides/<slug>.json` to `src/data/guides-es/<slug>.json` and translate it. Keep the same structure, `id`s, `risk` values and source URLs; only the text changes.
+2. Run `npm run test`. The Spanish guide tests check that every section and item matches the English file (same ids, same number of steps, same sources, same backtick names) and point to the exact field that doesn't.
+3. That's all the wiring. The guide is picked up automatically for routing, the sitemap and the page's title and description. Until a Spanish file exists, `/es/guides/<slug>` shows the English guide and is marked `noindex` so it can't compete with the English page.
+
+### Style conventions
+
+- Informal "tú", and Latin American Spanish ("computadoras", not "ordenadores").
+- **Leave button and menu names in English.** Anything in backticks (`` `Settings` → `Privacy` ``) and the `path` field show the on-screen wording of the English operating system or app, so they stay as they are. Add a Spanish gloss in the sentence around them if it helps.
+- Keep brand names, product names and source titles as they are.
+- If a technical term needs the English word to be searchable, give the Spanish term first and the English in parentheses, e.g. "llaves de acceso (passkeys)".
+
+### Adding a Spanish page
+
+Pages that have a Spanish twin are listed in `src/lib/spanishRoutes.ts`; add the route there and its `/es/...` twin in `src/App.tsx` together (a test fails if they get out of step). The page's search-result title and description go in `src/content/seoContent.es.ts`.
+
+---
+
+## How meta tags work
+
+The app sets each page's title, description, canonical URL, `hreflang` links and Open Graph tags in the browser, but link-preview bots and some crawlers don't run JavaScript. So a small Cloudflare Worker (`worker/index.ts`) rewrites the `<head>` of the HTML it serves, using the same logic as the app (`getPageMeta` in `src/lib/seo.ts`).
+
+If you add a new top-level page, add its route to `run_worker_first` in `wrangler.jsonc` so the Worker handles it.
 
 ---
 
@@ -122,7 +168,7 @@ Describe what you changed and why. If your change corrects a factual claim, link
 This repository uses two separate licenses:
 
 - **Code** (everything except guide content) is licensed under [MIT](./LICENSE.txt). It's free to use, modify, and redistribute.
-- **Guide content** (`src/data/guides/`, `src/data/index.json`, `src/data/resources.json`, and similar) is licensed under [CC BY-NC-SA 4.0](./CONTENT-LICENSE.md). It's free to share and adapt with attribution, **but not for commercial use without prior written permission**. See [CONTENT-LICENSE.md](./CONTENT-LICENSE.md) for the full terms and how to request commercial use.
+- **Guide content** (`src/data/guides/`, `src/data/guides-es/`, `src/data/index.json`, `src/data/resources.json`, their Spanish `*.es.json` copies, and similar) is licensed under [CC BY-NC-SA 4.0](./CONTENT-LICENSE.md). It's free to share and adapt with attribution, **but not for commercial use without prior written permission**. See [CONTENT-LICENSE.md](./CONTENT-LICENSE.md) for the full terms and how to request commercial use.
 
 If you're contributing a PR that edits guide content, you're contributing it under those same content-license terms.
 

@@ -1,0 +1,382 @@
+{
+  "slug": "browsers",
+  "layout": "checklist",
+  "category": "browsing",
+  "title": "Navegadores",
+  "subtitle": "Tu navegador y tu buscador son las dos principales fuentes de recopilación de datos durante el uso cotidiano de internet. Dejar Chrome es uno de los cambios de mayor impacto que puedes hacer.",
+  "meta": {
+    "timeMinutes": 20
+  },
+  "context": {
+    "title": "Qué se recopila",
+    "body": "Cada búsqueda que haces en Google se almacena con fecha y hora y se vincula a tu cuenta o a tu dirección IP. Chrome envía datos de navegación a Google de forma predeterminada, incluidas las URL que visitas y lo que escribes en la barra de direcciones. Tu proveedor de internet también registra cada solicitud DNS que hace tu navegador, lo que equivale a un registro de todos los sitios que has visitado.",
+    "body2": "Cambiar de navegador y de buscador no requiere conocimientos técnicos. Para la mayoría de las personas, Firefox con DuckDuckGo es un reemplazo directo y sencillo que elimina la mayor parte de esta vigilancia."
+  },
+  "warning": {
+    "body": "Chrome dejó sin la versión completa de uBlock Origin con la llegada de Manifest V3. Si sigues usando Chrome, perdiste un bloqueador eficaz de anuncios y rastreadores. Solo por esto ya vale la pena cambiar de navegador."
+  },
+  "comparisonTable": {
+    "title": "Comparación de navegadores",
+    "note": "Elige el navegador que mejor se adapte a tus necesidades. No necesitas usar algo como Tor para navegar a diario.",
+    "columns": [
+      {
+        "id": "firefox",
+        "label": "Firefox",
+        "recommended": true,
+        "url": "https://www.firefox.com/en-US/"
+      },
+      {
+        "id": "brave",
+        "label": "Brave",
+        "url": "https://brave.com/"
+      },
+      {
+        "id": "duckduckgo",
+        "label": "DuckDuckGo",
+        "url": "https://duckduckgo.com/"
+      },
+      {
+        "id": "tor",
+        "label": "Tor",
+        "url": "https://www.torproject.org/"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Compatibilidad con extensiones",
+        "values": {
+          "firefox": "A la par de Chrome",
+          "brave": "Sí; admite extensiones de Chrome Web Store",
+          "duckduckgo": "No",
+          "tor": "No"
+        }
+      },
+      {
+        "label": "Minimiza el rastreo",
+        "values": {
+          "firefox": "Sí; es algo débil de forma predeterminada, pero se puede mejorar",
+          "brave": "Sí",
+          "duckduckgo": "Sí",
+          "tor": "Sí"
+        }
+      },
+      {
+        "label": "Mitiga la huella digital (fingerprinting)",
+        "values": {
+          "firefox": "Sí",
+          "brave": "Sí",
+          "duckduckgo": "Sí",
+          "tor": "Sí"
+        }
+      },
+      {
+        "label": "App móvil",
+        "values": {
+          "firefox": "Sí",
+          "brave": "Sí",
+          "duckduckgo": "Sí",
+          "tor": "Sí"
+        }
+      },
+      {
+        "label": "Ideal para",
+        "values": {
+          "firefox": "El más fácil para quienes vienen de Chrome",
+          "brave": "Privacidad sólida",
+          "duckduckgo": "Interfaz limpia y amigable",
+          "tor": "La mejor opción para el anonimato"
+        }
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "firefox",
+      "label": "Firefox",
+      "risk": "high",
+      "items": [
+        {
+          "id": "firefox-settings",
+          "name": "Ajustes de Firefox",
+          "path": "Firefox → Settings → Privacy & Security",
+          "risk": "critical",
+          "why": "El modo de privacidad predeterminado de Firefox es bueno, pero no está al máximo. Unos minutos en los ajustes reducen de forma significativa lo que Firefox y terceros pueden recopilar de tus sesiones de navegación, y desactivan la telemetría de la propia Mozilla.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy & Security`. Configura la Protección mejorada contra rastreo (Enhanced Tracking Protection) en `Strict`"
+            },
+            {
+              "text": "En Cookies y datos del sitio (Cookies and Site Data), activa `Delete cookies and site data when Firefox is closed`"
+            },
+            {
+              "text": "En Historial (History), configura Firefox en `Never remember history` o usa los ajustes personalizados para borrar el historial al cerrar"
+            },
+            {
+              "text": "Desplázate a Recopilación y uso de datos de Firefox (Firefox Data Collection and Use) y desmarca todas las casillas para desactivar el envío de telemetría a Mozilla"
+            },
+            {
+              "text": "En Barra de direcciones - Firefox Suggest (Address Bar - Firefox Suggest), desactiva `Contextual suggestions` y `Suggestions from the web` para evitar que lo que escribes se envíe a Mozilla"
+            },
+            {
+              "text": "Si usas Brave: los valores predeterminados ya son estrictos; ve a `Settings → Shields` y configura el bloqueo de rastreadores y anuncios en `Aggressive`"
+            }
+          ]
+        },
+        {
+          "id": "firefox-block-cookies",
+          "name": "Activa el bloqueo de cookies de terceros",
+          "path": "Ajustes del navegador → Privacy & Security → Cookies",
+          "risk": "high",
+          "why": "Cuando visitas un sitio web, este puede cargar elementos invisibles de redes publicitarias de terceros que colocan cookies en tu navegador. Esas cookies te siguen por todos los demás sitios que cargan la misma red publicitaria, y arman un mapa detallado de tu actividad de navegación, incluso en sitios que nunca visitaste directamente.",
+          "steps": [
+            {
+              "text": "Firefox con la Protección mejorada contra rastreo en modo estricto (configurada arriba) bloquea las cookies de terceros automáticamente"
+            },
+            {
+              "text": "Brave bloquea las cookies de terceros de forma predeterminada; verifícalo en `Settings → Privacy and security → Block third-party cookies`"
+            },
+            {
+              "text": "En Safari (iPhone/Mac): `Settings → Safari → Privacy & Security` → asegúrate de que `Prevent Cross-Site Tracking` esté activado"
+            },
+            {
+              "text": "Si debes usar Chrome: `Settings` → `Privacy and security` → `Cookies` → `Block third-party cookies`"
+            }
+          ]
+        },
+        {
+          "id": "firefox-extensions",
+          "name": "Instala las extensiones de privacidad recomendadas",
+          "path": "Firefox → menú de Extensiones",
+          "risk": "high",
+          "why": "Las extensiones pueden proteger tu privacidad, pero también ponerla en riesgo. Una extensión maliciosa o mal mantenida tiene acceso total a cada página que visitas y a todo lo que escribes, incluidas tus contraseñas. Quédate con extensiones conocidas, de código abierto y con muchos usuarios.",
+          "steps": [
+            {
+              "text": "`uBlock Origin`: bloquea anuncios, rastreadores y scripts maliciosos. Es la extensión de mayor impacto para la privacidad. Solo para Firefox y Brave; en Chrome no está disponible en su versión completa"
+            },
+            {
+              "text": "`ClearURLs`: elimina los parámetros de rastreo de las URL antes de que carguen, lo que impide el rastreo por clics"
+            },
+            {
+              "text": "`Privacy Badger` (de la EFF): aprende a bloquear rastreadores de terceros según su comportamiento. Es un buen complemento de uBlock Origin"
+            },
+            {
+              "text": "Después de instalar uBlock Origin, abre su panel y activa las listas de filtros `EasyPrivacy` y `uBlock filters - Privacy`"
+            },
+            {
+              "text": "Resiste la tentación de instalar más extensiones de las necesarias: cada una se suma a la huella digital de tu navegador"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brave",
+      "label": "Brave",
+      "risk": "high",
+      "items": [
+        {
+          "id": "brave-settings",
+          "name": "Ajustes de Brave",
+          "path": "Brave → Settings → Privacy and security → Site and Shields settings",
+          "risk": "critical",
+          "why": "Brave viene con algunos de los ajustes de privacidad y seguridad más sólidos de forma predeterminada, pero siempre hay margen de mejora para quienes quieren llevar su privacidad un paso más allá. En general no se recomienda instalar extensiones en Brave, ya que pueden afectar tu seguridad y tu privacidad, por lo que no incluimos recomendaciones de extensiones para este navegador.",
+          "steps": [
+            {
+              "text": "Abre `Brave Browser`"
+            },
+            {
+              "text": "En la barra de direcciones, haz clic en el ícono del león del lado derecho (si aparece en gris, navega a una página y se llenará de color); se abrirá la configuración de Shields"
+            },
+            {
+              "text": "Elige `Advanced options` → cambia `Block trackers and ads` a `Aggressively block trackers and ads`. A veces esto puede afectar la carga de algunas páginas. Si perjudica demasiado tu experiencia de navegación, basta con el valor predeterminado"
+            },
+            {
+              "text": "`Opcional`: activa `Block scripts`. Este es otro ajuste que puede empeorar tu experiencia de navegación. Déjalo desactivado si afecta demasiado"
+            },
+            {
+              "text": "Verifica que `Block fingerprinting` esté activado"
+            },
+            {
+              "text": "Opcional: cambia `Block third-party cookies` a `Block all cookies`"
+            },
+            {
+              "text": "`Opcional`: activa `Forget me when I close this site`. Borra toda la caché y las cookies al cerrar una pestaña del navegador"
+            }
+          ],
+          "sources": [
+            {
+              "label": "Privacy features - Brave",
+              "url": "https://brave.com/privacy-features/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duckduckgo",
+      "label": "DuckDuckGo",
+      "risk": "high",
+      "items": [
+        {
+          "id": "duckduckgo-settings",
+          "name": "Ajustes del navegador de DuckDuckGo",
+          "path": "DuckDuckGo → Settings → Privacy",
+          "risk": "high",
+          "why": "El navegador de DuckDuckGo bloquea rastreadores y gestiona las cookies de forma predeterminada, por lo que hay menos que configurar que en la mayoría de los navegadores.",
+          "steps": [
+            {
+              "text": "Abre `Settings` → `Privacy` y activa la opción para borrar automáticamente las pestañas y los datos. En el escritorio, esto se ejecuta al reiniciar el navegador; en el móvil puedes elegir cuándo se ejecuta"
+            },
+            {
+              "text": "Confirma que `Global Privacy Control (GPC)` esté activado. Viene activado de forma predeterminada y le indica a los sitios que no deben vender ni compartir tu información personal"
+            },
+            {
+              "text": "Activa la protección contra ventanas emergentes de cookies para que DuckDuckGo configure tus preferencias de consentimiento a fin de minimizar las cookies y cierre la ventana por ti"
+            },
+            {
+              "text": "Después de una sesión sensible, usa el Botón de fuego (el ícono de la llama) para borrar tus pestañas, tu historial de navegación, tus cookies y los datos de sitios en caché"
+            },
+            {
+              "text": "Para navegar de forma sensible, como en temas de salud o banca, usa una Ventana de fuego en el escritorio (o una Pestaña de fuego en el móvil) para mantener esa sesión separada de todo lo demás"
+            },
+            {
+              "text": "Si ves YouTube, deja activado `Duck Player`. Reproduce videos sin cookies de rastreo ni anuncios personalizados"
+            }
+          ],
+          "note": "DuckDuckGo no admite extensiones, así que no hay recomendaciones que compartir.",
+          "sources": [
+            {
+              "label": "Web Tracking Protections - DuckDuckGo",
+              "url": "https://duckduckgo.com/duckduckgo-help-pages/privacy/web-tracking-protections"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tor",
+      "label": "Tor",
+      "risk": "high",
+      "items": [
+        {
+          "id": "tor-browser-settings",
+          "name": "Ajustes de Tor Browser",
+          "path": "Tor Browser → Settings → Privacy & Security",
+          "risk": "critical",
+          "why": "Tor Browser viene configurado para el anonimato desde el primer momento, y la mayoría de los cambios que podrías hacer facilitarían que te identifiquen. Solo necesitas cambiar el nivel de seguridad.",
+          "steps": [
+            {
+              "text": "Elige un nivel de seguridad. En el escritorio, haz clic en el ícono del escudo en la barra de herramientas → `Settings` → `Change` → elige un nivel → `Save and restart`. En Android, abre el menú → `Privacy and security` → `Security Level`"
+            },
+            {
+              "text": "`Standard` mantiene todas las funciones activadas y es adecuado para la mayor parte de la navegación diaria. `Safer` desactiva las funciones riesgosas de los sitios web. `Safest` permite solo las funciones básicas y hará que algunos sitios no funcionen, así que úsalo cuando tu modelo de amenazas incluya a un adversario sofisticado"
+            },
+            {
+              "text": "No maximices ni cambies el tamaño de la ventana del navegador. El tamaño de la ventana forma parte de tu huella digital, y el tamaño predeterminado te ayuda a confundirte con otros usuarios de Tor"
+            },
+            {
+              "text": "No cambies otros ajustes de privacidad ni las fuentes, y no instales complementos. Personalizar Tor Browser te hace destacar entre los demás usuarios"
+            },
+            {
+              "text": "Si Tor está bloqueado o estás en una red donde usarlo es riesgoso, abre `Settings` → `Connection` y configura un puente"
+            }
+          ],
+          "note": "Recuerda: Tor oculta tu ubicación en la red, no lo que haces en un sitio. Iniciar sesión en una cuenta personal o ingresar datos que te identifiquen todavía puede vincular tu actividad contigo.",
+          "sources": [
+            {
+              "label": "Security Levels - Tor",
+              "url": "https://support.torproject.org/tor-browser/features/security-levels/"
+            },
+            {
+              "label": "How to Use Tor - EFF Surveillance Self-Defense",
+              "url": "https://ssd.eff.org/module/how-to-use-tor"
+            }
+          ]
+        },
+        {
+          "id": "tor-browser-cookies",
+          "name": "Cookies y manejo de sesiones en Tor Browser",
+          "path": "Tor Browser → Menu → New Identity",
+          "risk": "high",
+          "why": "Tor Browser aísla y borra las cookies por ti, así que no hay nada que ajustar. Lo que deshace esa protección es tu propio comportamiento: mantener abiertas sesiones de cuentas que te identifican o reutilizar una sola sesión para actividades no relacionadas.",
+          "steps": [
+            {
+              "text": "No toques el comportamiento predeterminado de las cookies. Tor Browser borra las cookies, el historial y los datos de sitios en caché cuando lo cierras"
+            },
+            {
+              "text": "Usa `New Identity` (en el menú) para terminar tu sesión actual y empezar de cero. Cierra tus pestañas y borra tus cookies y datos de navegación, así que úsalo entre actividades no relacionadas"
+            },
+            {
+              "text": "No inicies sesión en cuentas vinculadas a tu identidad real, como el correo personal o las redes sociales, en la misma sesión que una navegación sensible"
+            },
+            {
+              "text": "No actives ningún ajuste que guarde historial, contraseñas o inicios de sesión"
+            }
+          ],
+          "sources": [
+            {
+              "label": "How to Use Tor - EFF Surveillance Self-Defense",
+              "url": "https://ssd.eff.org/module/how-to-use-tor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cookie-banners",
+      "label": "Avisos de cookies de los sitios web",
+      "risk": "high",
+      "items": [
+        {
+          "id": "reject-cookies",
+          "name": "Rechaza las cookies no esenciales",
+          "path": "Aplica en todos los sitios web que visitas",
+          "risk": "high",
+          "why": "Cuando haces clic en \"Aceptar todas las cookies\", estás dando tu consentimiento explícito para que ese sitio te rastree, y a menudo también decenas de redes publicitarias de terceros. \"Solo las cookies necesarias\" limita al sitio a las cookies que requiere para funcionar: sin rastreo y sin perfiles publicitarios.",
+          "steps": [
+            {
+              "text": "Cuando aparezca un aviso de cookies, busca `Reject all`, `Necessary only` o `Manage preferences`; nunca hagas clic en `Accept all`"
+            },
+            {
+              "text": "Si no hay una opción clara para rechazar, haz clic en `Manage preferences` y desactiva manualmente todas las categorías no esenciales (marketing, analítica, personalización)"
+            },
+            {
+              "text": "Para rechazar cookies automáticamente, la lista de filtros Annoyances de uBlock Origin puede descartar muchos avisos de cookies: actívala en el panel de uBlock Origin, en las listas de filtros"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fingerprinting",
+      "label": "Huella digital del navegador (fingerprinting)",
+      "risk": "medium",
+      "items": [
+        {
+          "id": "reduce-fingerprint",
+          "name": "Comprende y reduce la huella digital del navegador (fingerprinting)",
+          "path": "Depende sobre todo del navegador que elijas",
+          "risk": "medium",
+          "why": "Los sitios web pueden identificarte combinando la resolución de tu pantalla, las fuentes instaladas, la GPU, la zona horaria, la configuración de idioma y más. Esa huella suele ser lo bastante única como para rastrearte entre sitios sin necesidad de cookies. Agregar muchas extensiones al navegador hace que tu huella sea más singular y más fácil de identificar.",
+          "steps": [
+            {
+              "text": "Usa Brave: aleatoriza tu huella en cada visita a un sitio, lo que dificulta vincular tus sesiones entre sitios"
+            },
+            {
+              "text": "Firefox con uBlock Origin también reduce de forma significativa la superficie de huella digital"
+            },
+            {
+              "text": "Mantén baja la cantidad de extensiones: cada extensión cambia la huella de tu navegador"
+            },
+            {
+              "text": "Prueba tu huella actual en `coveryourtracks.eff.org`, una herramienta de la EFF que muestra qué tan único se ve tu navegador para los rastreadores"
+            },
+            {
+              "text": "Para la máxima resistencia a la huella digital, usa Tor Browser: hace que todos los usuarios se vean idénticos por diseño"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

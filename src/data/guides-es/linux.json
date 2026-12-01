@@ -1,0 +1,108 @@
+{
+  "slug": "linux",
+  "layout": "checklist",
+  "category": "computers",
+  "title": "Linux",
+  "subtitle": "Linux es el sistema operativo de escritorio que más respeta tu privacidad. Esta guía te ayuda a elegir la distribución adecuada y cubre los pasos posteriores a la instalación más importantes.",
+  "meta": {
+    "platforms": ["Ubuntu", "Linux Mint", "Zorin OS"]
+  },
+  "context": {
+    "title": "¿Por qué Linux?",
+    "body": "A diferencia de Windows o macOS, Linux no tiene detrás una corporación con un modelo de negocio basado en la publicidad. La mayoría de las distribuciones no recopilan telemetría de forma predeterminada, no incluyen software basura y te dan control total sobre lo que se ejecuta en tu sistema. La curva de aprendizaje es real, pero manejable, sobre todo con distribuciones pensadas para principiantes."
+  },
+  "sections": [
+    {
+      "id": "linux-start",
+      "label": "Empieza aquí",
+      "risk": "critical",
+      "items": [
+        {
+          "id": "choose-distro",
+          "name": "Elige la distribución adecuada para tu nivel de experiencia",
+          "path": "Descárgala del sitio web oficial de la distribución",
+          "risk": "critical",
+          "why": "La distribución correcta marca la diferencia entre una transición fluida y una frustrante. Las distribuciones para principiantes, como Linux Mint y Zorin OS, están diseñadas para resultarle familiares a quienes vienen de Windows y ofrecen todos los beneficios de privacidad de Linux.",
+          "steps": [
+            {
+              "text": "`Linux Mint`: se ve y se siente como las versiones anteriores de Windows. Es la mejor opción para quienes cambian de Windows por primera vez. Descárgala en `linuxmint.com`"
+            },
+            {
+              "text": "`Zorin OS`: interfaz pulida con un diseño parecido al de Windows. Admite muchas apps de Windows mediante una capa de compatibilidad. Descárgala en `zorin.com`"
+            },
+            {
+              "text": "`Ubuntu`: la distribución de escritorio más utilizada. Cuenta con una enorme comunidad de apoyo y mucha documentación. Descárgala en `ubuntu.com`"
+            },
+            {
+              "text": "Para probar Linux sin reemplazar tu sistema operativo: usa `Balena Etcher` para grabar la imagen ISO en una unidad USB y luego arranca desde ella (mantén presionada la tecla F12 o Supr al encender la computadora)"
+            },
+            {
+              "text": "Nota: Linux Mint y Zorin no son compatibles oficialmente con las Mac con Apple Silicon; funcionan mejor en equipos con procesador Intel o como reemplazo de Windows"
+            }
+          ]
+        },
+        {
+          "id": "disk-encryption",
+          "name": "Activa el cifrado de disco completo durante la instalación",
+          "path": "Disponible en el instalador de todas las distribuciones recomendadas",
+          "risk": "critical",
+          "why": "Linux es tan seguro como su cifrado. Activa el cifrado de disco completo LUKS durante el asistente de instalación; es una casilla del instalador. Agregarlo después es mucho más difícil.",
+          "steps": [
+            {
+              "text": "Durante el asistente de instalación, busca `Encrypt the new Linux installation for security` o `Use LVM with encryption` y márcala"
+            },
+            {
+              "text": "Establece una frase de contraseña de cifrado segura; se te pedirá al arrancar, antes de que cargue cualquier otra cosa"
+            },
+            {
+              "text": "Guarda esta frase de contraseña en un lugar físicamente seguro: si la olvidas, tus datos serán irrecuperables"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-high",
+      "label": "Alto",
+      "risk": "high",
+      "items": [
+        {
+          "id": "linux-updates",
+          "name": "Mantén los paquetes actualizados",
+          "path": "Terminal: sudo apt update && sudo apt upgrade",
+          "risk": "high",
+          "why": "La seguridad de Linux depende de mantener actualizados el kernel y los paquetes. A diferencia de Windows, las actualizaciones rara vez requieren reiniciar y se aplican rápido.",
+          "steps": [
+            {
+              "text": "Abre Terminal y ejecuta: `sudo apt update && sudo apt upgrade`"
+            },
+            {
+              "text": "O usa el Administrador de actualizaciones gráfico (viene con Mint y Ubuntu): muestra las actualizaciones disponibles y te permite aplicarlas con un clic"
+            },
+            {
+              "text": "Activa las actualizaciones de seguridad automáticas: `sudo apt install unattended-upgrades` y luego `sudo dpkg-reconfigure unattended-upgrades`"
+            }
+          ]
+        },
+        {
+          "id": "ufw-firewall",
+          "name": "Activa el firewall UFW",
+          "path": "Terminal: sudo ufw enable",
+          "risk": "high",
+          "why": "UFW (Uncomplicated Firewall) es el firewall integrado de Linux. Viene instalado en la mayoría de las distribuciones basadas en Ubuntu, pero no está activado de forma predeterminada. Un solo comando lo enciende y bloquea las conexiones entrantes no solicitadas.",
+          "steps": [
+            {
+              "text": "Abre Terminal y ejecuta: `sudo ufw enable`"
+            },
+            {
+              "text": "Verifica que esté activo: `sudo ufw status`; deberías ver `Status: active`"
+            },
+            {
+              "text": "UFW bloquea todas las conexiones entrantes de forma predeterminada y permite las salientes; es la configuración correcta para una computadora personal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
