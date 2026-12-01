@@ -1,10 +1,11 @@
 name: Translation check
 
 # Fails a PR that edits an English guide whose Spanish version exists but
-# wasn't edited too. Maintainers can override with the `skip-translation` label.
+# wasn't edited too
+# TODO You can override this with the `skip-translation` label
 #
 # No `paths:` filter on purpose: if this is a required status check, a filtered
-# workflow that doesn't run leaves the check "pending" and blocks the PR.
+# workflow that doesn't run leaves the check "pending" and blocks the PR
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]

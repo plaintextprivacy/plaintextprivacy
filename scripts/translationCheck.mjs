@@ -1,13 +1,12 @@
 /**
  * Logic for the translation check (scripts/check-translations.mjs, run by
- * .github/workflows/translation-check.yml). Kept free of git/fs calls so it can
- * be unit tested.
+ * .github/workflows/translation-check.yml)
  */
 
 export const SKIP_LABEL = 'skip-translation'
 export const COMMENT_MARKER = '<!-- translation-check -->'
 
-/** english file -> its Spanish twin, or null when the file has no twin by convention */
+/** English file -> its Spanish twin, or null when the file has no twin by convention */
 export const spanishTwin = (path) => {
   const guide = path.match(/^src\/data\/guides\/([^/]+\.json)$/)
   if (guide) return `src/data/guides-es/${guide[1]}`
@@ -17,10 +16,10 @@ export const spanishTwin = (path) => {
 }
 
 /**
- * changed: [{ status: 'A' | 'M' | 'D' | 'R' ..., path }] from the pull request.
- * twinExists: (path) => boolean, whether the Spanish file exists in the PR.
- * Returns the english files that were edited while their existing Spanish twin was not.
- * Newly added english files have no Spanish version yet, and deleted ones need none.
+ * changed: [{ status: 'A' | 'M' | 'D' | 'R' ..., path }] from the pull request
+ * twinExists: (path) => boolean, whether the Spanish file exists in the PR
+ * Returns the English files that were edited while their existing Spanish twin was not
+ * Newly added English files have no Spanish version yet, and deleted ones need none
  */
 export const findOutOfSync = (changed, twinExists) => {
   const touched = new Set(changed.map((c) => c.path))

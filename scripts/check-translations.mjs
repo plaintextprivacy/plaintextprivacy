@@ -1,7 +1,6 @@
 // Fails a pull request when an English guide (or the guide list / resources
 // data) is edited but its existing Spanish version is not. A maintainer can
-// override with the `skip-translation` label. Run by
-// .github/workflows/translation-check.yml.
+// override with the `skip-translation` label
 import { execFileSync } from 'node:child_process'
 import { existsSync, writeFileSync, appendFileSync } from 'node:fs'
 import { SKIP_LABEL, findOutOfSync, buildComment } from './translationCheck.mjs'
