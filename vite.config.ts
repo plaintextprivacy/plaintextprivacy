@@ -54,6 +54,10 @@ const allRoutes: string[] = [
 const isBuild = process.argv.includes('build')
 
 const viteConfig = defineViteConfig({
+  // the Worker adds security headers only in a build (see src/lib/securityHeaders.ts)
+  define: {
+    __PTP_PRODUCTION_BUILD__: JSON.stringify(isBuild)
+  },
   plugins: [
     react(),
     cloudflare(),

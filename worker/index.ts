@@ -1,5 +1,6 @@
 import { getPageMeta } from '@/lib/seo'
 import { REPLACED_SELECTORS, renderHeadTags } from '@/lib/edgeMeta'
+import { addSecurityHeaders, withSecurityHeaders } from '@/lib/securityHeaders'
 
 /**
  * Edge Worker: serves the static app but rewrites <head> in the HTML it returns
@@ -46,11 +47,16 @@ export const rewriteHtml = (response: Response, pathname: string): Response => {
   return rewriter.transform(response)
 }
 
+const handle = async (request: Request, env: Env): Promise<Response> => {
+  const response = await env.ASSETS.fetch(request)
+  if (request.method !== 'GET' && request.method !== 'HEAD') return response
+  if (!response.headers.get('content-type')?.includes('text/html')) return response
+  return rewriteHtml(response, new URL(request.url).pathname)
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const response = await env.ASSETS.fetch(request)
-    if (request.method !== 'GET' && request.method !== 'HEAD') return response
-    if (!response.headers.get('content-type')?.includes('text/html')) return response
-    return rewriteHtml(response, new URL(request.url).pathname)
+    const response = await handle(request, env)
+    return addSecurityHeaders ? withSecurityHeaders(response) : response
   }
 }
