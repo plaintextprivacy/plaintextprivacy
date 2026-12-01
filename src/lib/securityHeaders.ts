@@ -1,8 +1,7 @@
 /**
  * Security headers for every response the site sends
  *
- * Two places apply them, because Cloudflare treats the two kinds of response
- * differently:
+ * Two places apply them, because Cloudflare treats the responses differently:
  * - worker/index.ts adds them to the HTML pages it rewrites. Cloudflare does
  *   not apply public/_headers to responses that come out of Worker code
  * - public/_headers adds them to everything served straight from static assets
@@ -46,10 +45,8 @@ const CSP_DIRECTIVES = [
 
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   'Content-Security-Policy': CSP_DIRECTIVES.join('; '),
-  // only send a referrer to this site's own pages, never to the sources guides link to
   'Referrer-Policy': 'same-origin',
   'X-Content-Type-Options': 'nosniff',
-  // legacy twin of frame-ancestors for older browsers
   'X-Frame-Options': 'DENY',
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Permissions-Policy':
