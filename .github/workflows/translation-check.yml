@@ -18,11 +18,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
@@ -45,7 +45,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           ID=$(gh api "repos/$GH_REPO/issues/$PR/comments" --paginate \
-            --jq '.[] | select(.body | contains("<!-- translation-check -->")) | .id' | head -n1)
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- translation-check -->"))) | .id' | head -n1)
           if [ -f translation-comment.md ]; then
             if [ -n "$ID" ]; then
               gh api -X PATCH "repos/$GH_REPO/issues/comments/$ID" -F body=@translation-comment.md
