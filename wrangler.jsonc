@@ -3,6 +3,9 @@
   "name": "plaintextprivacy",
   // set this to today's date and update when you make breaking changes
   "compatibility_date": "2026-05-05",
+  // only serve on plaintextprivacy.org, not *.workers.dev or preview URLs
+  "workers_dev": false,
+  "preview_urls": false,
   // edge Worker that injects per-page meta tags into the HTML
   "main": "./worker/index.ts",
   "assets": {
