@@ -7,6 +7,7 @@ import { getIcon } from '@/lib/iconMap'
 import { localizePath } from '@/lib/useLocale'
 import { useUi } from '@/lib/useUi'
 import { LanguageToggle } from './LanguageToggle'
+import { APPS_URL } from '@/lib/apps'
 
 // nav links
 
@@ -135,7 +136,7 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
             'h-9 rounded-md border border-default bg-bg-tertiary pl-7 pr-7',
             'text-ui sm:text-label text-text-primary placeholder:text-text-tertiary',
             'focus:border-accent focus:outline-none transition-all duration-200',
-            fullWidth ? 'w-full' : 'w-44 focus:w-56'
+            fullWidth ? 'w-full' : 'w-36 focus:w-40 xl:w-44 xl:focus:w-56'
           ].join(' ')}
         />
         {query && (
@@ -210,7 +211,7 @@ const TopbarSearch = ({ fullWidth = false }: TopbarSearchProps) => {
 
 export const Topbar = () => {
   const { pathname } = useLocation()
-  const { t, lp } = useUi()
+  const { t, lp, locale } = useUi()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   // compare against the path without its /es prefix so the active link is highlighted in both languages
@@ -226,7 +227,10 @@ export const Topbar = () => {
         </Link>
 
         {/* desktop nav + search */}
-        <nav className='ml-auto hidden sm:flex items-center gap-5' aria-label={t.nav.main}>
+        <nav
+          className='ml-auto hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-5'
+          aria-label={t.nav.main}
+        >
           {navLinks.map(({ key, href }) => (
             <Link
               key={href}
@@ -240,12 +244,20 @@ export const Topbar = () => {
               {t.nav[key]}
             </Link>
           ))}
+          {/* the tools site is English only */}
+          <a
+            href={APPS_URL}
+            hrefLang={locale === 'es' ? 'en' : undefined}
+            className='text-body-md text-text-secondary transition-colors hover:text-text-primary'
+          >
+            {t.nav.tools}
+          </a>
           <LanguageToggle />
           <TopbarSearch />
         </nav>
 
         {/* mobile hamburger */}
-        <div className='ml-auto flex items-center sm:hidden'>
+        <div className='ml-auto flex items-center lg:hidden'>
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
@@ -261,7 +273,7 @@ export const Topbar = () => {
       {mobileMenuOpen && (
         <nav
           aria-label={t.nav.main}
-          className='sm:hidden border-t border-default bg-[#09090b] px-6 py-4'
+          className='lg:hidden border-t border-default bg-[#09090b] px-6 py-4'
         >
           <div className='mb-4'>
             <TopbarSearch fullWidth />
@@ -282,6 +294,15 @@ export const Topbar = () => {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={APPS_URL}
+                hrefLang={locale === 'es' ? 'en' : undefined}
+                className='text-label text-text-secondary transition-colors hover:text-text-primary'
+              >
+                {t.nav.tools}
+              </a>
+            </li>
             <li>
               <LanguageToggle onNavigate={() => setMobileMenuOpen(false)} />
             </li>

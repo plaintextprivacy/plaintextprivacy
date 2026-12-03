@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Trash2 } from 'lucide-react'
 import { PageLayout } from '@/components/layout/PageLayout'
 import {
   scoreAnswers,
@@ -205,13 +205,81 @@ const LEVEL_DOT: Record<ProfileLevel, string> = {
   'high-risk': 'bg-risk-critical'
 }
 
+const SavedAnswers = ({ onDelete }: { onDelete: () => void }) => {
+  const locale = useLocale()
+  const t = PAGE_CONTENT_BY_LOCALE[locale].results
+  const [confirming, setConfirming] = useState(false)
+  const confirmRef = useRef<HTMLButtonElement>(null)
+  const deleteRef = useRef<HTMLButtonElement>(null)
+  const firstRender = useRef(true)
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    if (confirming) confirmRef.current?.focus()
+    else deleteRef.current?.focus()
+  }, [confirming])
+
+  return (
+    <section
+      aria-labelledby='saved-answers-heading'
+      className='mt-8 rounded-xl border border-default bg-bg-secondary p-5'
+    >
+      <h3 id='saved-answers-heading' className='text-body font-medium text-text-primary'>
+        {t.savedAnswers.heading}
+      </h3>
+      <p className='mt-1 text-label leading-relaxed text-text-secondary'>
+        {t.localStorageNote} {t.savedAnswers.sharedDeviceNote}
+      </p>
+      {confirming ? (
+        <div
+          role='group'
+          aria-labelledby='delete-answers-prompt'
+          className='mt-4 rounded-lg border border-risk-critical p-4'
+        >
+          <p id='delete-answers-prompt' className='text-body text-text-primary'>
+            {t.savedAnswers.confirmPrompt}
+          </p>
+          <div className='mt-3 flex flex-wrap gap-3'>
+            <button
+              ref={confirmRef}
+              onClick={onDelete}
+              className='rounded-lg bg-risk-critical px-4 py-2 text-body font-medium text-black transition-opacity hover:opacity-90'
+            >
+              {t.savedAnswers.confirmButton}
+            </button>
+            <button
+              onClick={() => setConfirming(false)}
+              className='rounded-lg border border-default px-4 py-2 text-body text-text-secondary transition-colors hover:border-accent hover:text-text-primary'
+            >
+              {t.savedAnswers.cancelButton}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button
+          ref={deleteRef}
+          onClick={() => setConfirming(true)}
+          className='mt-4 inline-flex items-center gap-2 rounded-lg border border-risk-critical px-4 py-2 text-body text-risk-critical transition-colors hover:bg-bg-tertiary'
+        >
+          <Trash2 size={15} aria-hidden='true' />
+          {t.savedAnswers.deleteButton}
+        </button>
+      )}
+    </section>
+  )
+}
+
 interface ResultsProps {
   level: ProfileLevel
   answers: Answers
   onReset: () => void
+  onDelete: () => void
 }
 
-const Results = ({ level, answers, onReset }: ResultsProps) => {
+const Results = ({ level, answers, onReset, onDelete }: ResultsProps) => {
   const locale = useLocale()
   const questions = QUESTIONS_BY_LOCALE[locale]
   const profiles = PROFILES_BY_LOCALE[locale]
@@ -249,7 +317,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
       {/* threat model summary */}
       {dimensionSummary.length > 0 && (
         <div className='mb-6 rounded-xl border border-default bg-bg-secondary p-5'>
-          <p className='mb-3 text-caption font-medium uppercase tracking-widest text-text-tertiary'>
+          <p className='mb-3 text-label font-heavy uppercase tracking-widest text-text-elevated'>
             {t.yourThreatModel}
           </p>
           <div className='flex flex-col gap-2'>
@@ -316,7 +384,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
       <div className='flex flex-col gap-3 sm:flex-row'>
         <Link
           to={lp('/guides')}
-          className='flex-1 rounded-lg bg-accent px-5 py-2.5 text-center text-body font-medium text-white transition-opacity hover:opacity-90'
+          className='flex-1 rounded-lg bg-accent px-5 py-2.5 text-center text-body font-medium text-black transition-opacity hover:opacity-90'
         >
           {t.browseAllGuides}
         </Link>
@@ -337,7 +405,7 @@ const Results = ({ level, answers, onReset }: ResultsProps) => {
         </button>
       </div>
 
-      <p className='mt-6 text-caption text-text-tertiary text-center'>{t.localStorageNote}</p>
+      <SavedAnswers onDelete={onDelete} />
     </div>
   )
 }
@@ -352,6 +420,8 @@ export const RiskProfilePage = () => {
   const [step, setStep] = useState<Step>('intro')
   const [answers, setAnswers] = useState<Answers>({})
   const [level, setLevel] = useState<ProfileLevel | null>(null)
+  const [deleted, setDeleted] = useState(false)
+  const deletedRef = useRef<HTMLParagraphElement>(null)
 
   // load existing profile from localStorage on mount
   useEffect(() => {
@@ -363,12 +433,18 @@ export const RiskProfilePage = () => {
     }
   }, [])
 
+  // after deleting, move focus to the confirmation so it's read out
+  useEffect(() => {
+    if (deleted) deletedRef.current?.focus()
+  }, [deleted])
+
   const handleAnswer = (questionId: string, optionId: string) => {
     setAnswers((prev) => ({ ...prev, [questionId]: optionId }))
   }
 
   const handleNext = () => {
     if (step === 'intro') {
+      setDeleted(false)
       setStep(0)
       return
     }
@@ -398,6 +474,12 @@ export const RiskProfilePage = () => {
     setStep('intro')
   }
 
+  const handleDelete = () => {
+    handleReset()
+    setDeleted(true)
+    window.scrollTo({ top: 0 })
+  }
+
   return (
     <PageLayout>
       <div className='border-b border-default px-6 pb-10 pt-10'>
@@ -415,6 +497,16 @@ export const RiskProfilePage = () => {
       <div className='mx-auto max-w-5xl px-6 py-12'>
         {step === 'intro' && (
           <div className='mx-auto max-w-5xl'>
+            {deleted && (
+              <p
+                ref={deletedRef}
+                role='status'
+                tabIndex={-1}
+                className='mb-6 rounded-lg border border-risk-low bg-bg-secondary px-4 py-3 text-body text-text-primary focus:outline-none'
+              >
+                {t.intro.answersDeleted}
+              </p>
+            )}
             <ThreatModelingBlurb />
             <div className='mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3'>
               {t.intro.statCards.map(({ label, detail }) => (
@@ -451,7 +543,7 @@ export const RiskProfilePage = () => {
         )}
 
         {step === 'results' && level && (
-          <Results level={level} answers={answers} onReset={handleReset} />
+          <Results level={level} answers={answers} onReset={handleReset} onDelete={handleDelete} />
         )}
       </div>
     </PageLayout>
