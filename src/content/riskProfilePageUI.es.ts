@@ -48,7 +48,8 @@ export const riskProfilePageContentEs: RiskProfilePageContent = {
     ],
     disclaimer:
       'No hay respuestas correctas ni incorrectas. Esta evaluación usa tus respuestas para sugerir qué guías priorizar. No recopila ningún dato ni requiere que te identifiques. Si tu situación es compleja o de alto riesgo, considera realizar una evaluación más detallada.',
-    startButton: 'Comenzar evaluación →'
+    startButton: 'Comenzar evaluación →',
+    answersDeleted: 'Tus respuestas se eliminaron de este navegador.'
   },
   stepDots: {
     ariaLabel: (current, total) => `Paso ${current} de ${total}`
@@ -70,6 +71,15 @@ export const riskProfilePageContentEs: RiskProfilePageContent = {
     backToStart: '← Volver al inicio',
     localStorageNote:
       'Tus respuestas se guardan localmente en tu navegador y nunca se envían a ningún lugar.',
-    riskLevelLabels: { critical: 'Crítico', high: 'Alto', medium: 'Medio', low: 'Bajo' }
+    riskLevelLabels: { critical: 'Crítico', high: 'Alto', medium: 'Medio', low: 'Bajo' },
+    savedAnswers: {
+      heading: 'Tus respuestas guardadas',
+      sharedDeviceNote:
+        'Cualquier persona que use este navegador puede verlas si abre esta página.',
+      deleteButton: 'Eliminar mis respuestas',
+      confirmPrompt: '¿Eliminar tus respuestas de este navegador? No se puede deshacer.',
+      confirmButton: 'Sí, eliminarlas',
+      cancelButton: 'Cancelar'
+    }
   }
 }

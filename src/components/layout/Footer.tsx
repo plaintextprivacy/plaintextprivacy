@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { APPS_URL } from '@/lib/apps'
 import { FEATURED_SLUGS } from '@/lib/featuredSlugs.tsx'
 import type { GuidesIndex } from '@/types/guide.ts'
 import indexDataEn from '@/data/index.json'
@@ -36,6 +37,7 @@ export const Footer = () => {
         { label: t.footer.allGuides, href: lp('/guides') },
         { label: t.footer.riskAssessment, href: lp('/risk-profile') },
         { label: t.footer.about, href: lp('/about') },
+        { label: t.footer.tools, href: APPS_URL },
         { label: 'Github', href: 'https://github.com/plaintextprivacy/plaintextprivacy' }
       ]
     },

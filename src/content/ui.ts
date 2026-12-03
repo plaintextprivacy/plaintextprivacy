@@ -10,6 +10,7 @@ export interface UiStrings {
     getHelp: string
     resources: string
     about: string
+    tools: string
     main: string
     homeAria: string
     openMenu: string
@@ -30,6 +31,7 @@ export interface UiStrings {
     allGuides: string
     riskAssessment: string
     about: string
+    tools: string
     topGuides: string
     externalResources: string
     tagline: string
@@ -86,6 +88,7 @@ export const uiEn: UiStrings = {
     getHelp: 'Get Help',
     resources: 'Resources',
     about: 'About',
+    tools: 'Tools',
     main: 'Main navigation',
     homeAria: 'Plaintext Privacy — home',
     openMenu: 'Open menu',
@@ -106,6 +109,7 @@ export const uiEn: UiStrings = {
     allGuides: 'All guides',
     riskAssessment: 'Risk assessment',
     about: 'About',
+    tools: 'Privacy tools',
     topGuides: 'Top guides',
     externalResources: 'External resources',
     tagline: '/ take back control of your privacy',

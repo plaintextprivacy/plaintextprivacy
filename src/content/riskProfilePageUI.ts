@@ -12,6 +12,7 @@ export interface RiskProfilePageContent {
     statCards: Array<{ label: string; detail: string }>
     disclaimer: string
     startButton: string
+    answersDeleted: string
   }
   stepDots: { ariaLabel: (current: number, total: number) => string }
   questionStep: {
@@ -31,6 +32,14 @@ export interface RiskProfilePageContent {
     backToStart: string
     localStorageNote: string
     riskLevelLabels: Record<'critical' | 'high' | 'medium' | 'low', string>
+    savedAnswers: {
+      heading: string
+      sharedDeviceNote: string
+      deleteButton: string
+      confirmPrompt: string
+      confirmButton: string
+      cancelButton: string
+    }
   }
 }
 
@@ -82,7 +91,8 @@ export const riskProfilePageContentEn: RiskProfilePageContent = {
     ],
     disclaimer:
       'There are no right or wrong answers. This assessment uses your responses to suggest which guides to prioritize. It does not collect any data or require you to identify yourself. If your situation is complex or high-stakes, consider working through a more detailed assessment.',
-    startButton: 'Start assessment →'
+    startButton: 'Start assessment →',
+    answersDeleted: 'Your answers were deleted from the browser'
   },
   stepDots: {
     ariaLabel: (current, total) => `Step ${current} of ${total}`
@@ -103,6 +113,14 @@ export const riskProfilePageContentEn: RiskProfilePageContent = {
     retakeAssessment: 'Retake assessment',
     backToStart: '← Back to start',
     localStorageNote: 'Your answers are saved locally in your browser and never sent anywhere.',
-    riskLevelLabels: { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' }
+    riskLevelLabels: { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low' },
+    savedAnswers: {
+      heading: 'Your saved answers',
+      sharedDeviceNote: 'Anyone who uses this browser can see them by opening this page.',
+      deleteButton: 'Delete my answers',
+      confirmPrompt: 'Delete your answers from this browser? This can’t be undone.',
+      confirmButton: 'Yes, delete them',
+      cancelButton: 'Cancel'
+    }
   }
 }
