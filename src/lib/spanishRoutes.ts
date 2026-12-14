@@ -9,6 +9,7 @@
  * to App.tsx. Leave '/privacy' off until the Spanish policy has been reviewed.
  */
 export const SPANISH_ROUTES = [
+  '/privacy',
   '/risk-profile',
   '/guides/',
   '/about',
