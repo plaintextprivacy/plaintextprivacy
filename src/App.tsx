@@ -39,7 +39,7 @@ export const App = () => {
         <Route path='/es' element={<HomePage />} />
         <Route path='/es/guides' element={<GuidesIndexPage />} />
         <Route path='/es/resources' element={<ResourcesPage />} />
-        {/* <Route path='/es/privacy' element={<PrivacyPolicyPage />} /> */}
+        <Route path='/es/privacy' element={<PrivacyPolicyPage />} />
 
         {/* other */}
         <Route path='*' element={<Navigate to='/' replace />} />

@@ -20,7 +20,9 @@ describe('staged routing', () => {
     expect(hasSpanishRoute('/guides')).toBe(true)
     expect(hasSpanishRoute('/about')).toBe(true)
     expect(hasSpanishRoute('/help')).toBe(true)
-    expect(hasSpanishRoute('/privacy')).toBe(false)
+    expect(hasSpanishRoute('/privacy')).toBe(true)
+    expect(hasSpanishRoute('/es/privacy')).toBe(true)
+    expect(hasSpanishRoute('/not-translated-yet')).toBe(false)
     expect(hasSpanishRoute('/')).toBe(true)
     expect(hasSpanishRoute('/es')).toBe(true)
   })
@@ -47,7 +49,7 @@ describe('Topbar', () => {
     cleanup()
   })
   it('EN on a page without a Spanish twin hides the toggle', () => {
-    at('/privacy', <Topbar />)
+    at('/not-translated-yet', <Topbar />)
     expect(screen.queryByText('Español')).toBeNull()
     cleanup()
   })
@@ -84,10 +86,10 @@ describe('Topbar', () => {
 })
 
 describe('Footer', () => {
-  it('ES: privacy stays english, translated copy, ready routes localized', () => {
+  it('ES: translated copy, ready routes localized (privacy policy included)', () => {
     at('/es/risk-profile', <Footer />)
     expect(screen.getByText('Política de privacidad').closest('a')?.getAttribute('href')).toBe(
-      '/privacy'
+      '/es/privacy'
     )
     expect(screen.getByText('Evaluación de riesgo').closest('a')?.getAttribute('href')).toBe(
       '/es/risk-profile'
