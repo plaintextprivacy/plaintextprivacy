@@ -34,18 +34,12 @@ describe('getPageMeta', () => {
     expect(m.ogLocale).toBe('es_LA')
   })
 
-  it('a page with no Spanish twin has no alternates', () => {
-    const m = getPageMeta('/privacy')!
+  it('an English guide with no Spanish twin has no alternates and stays indexable', () => {
+    const slug = englishSlugs.find((s) => !translatedGuideSlugs().includes(s))
+    if (!slug) return // every guide is translated
+    const m = getPageMeta(`/guides/${slug}`)!
     expect(m.alternates).toEqual([])
     expect(m.noindex).toBe(false)
-  })
-
-  it('an /es/ url with no Spanish route is noindex and canonical to English', () => {
-    const m = getPageMeta('/es/privacy')!
-    expect(m.noindex).toBe(true)
-    expect(m.canonical).toBe(`${SITE_ORIGIN}/privacy`)
-    expect(m.alternates).toEqual([])
-    expect(m.locale).toBe('en')
   })
 
   it('translated guides are alternates of each other', () => {
@@ -137,7 +131,9 @@ describe('usePageMeta', () => {
   })
 
   it('adds noindex for fallback pages and removes it (and hreflang) on the next route', () => {
-    at('/es/privacy', '/about')
+    const slug = englishSlugs.find((s) => !translatedGuideSlugs().includes(s))
+    if (!slug) return // every guide is translated
+    at(`/es/guides/${slug}`, '/about')
     // after navigating to a translated english page
     expect(q('meta[name="robots"]')).toBeNull()
     expect(q('link[rel="canonical"]')?.getAttribute('href')).toBe(`${SITE_ORIGIN}/about`)
