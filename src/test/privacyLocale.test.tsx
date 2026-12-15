@@ -18,7 +18,7 @@ afterEach(cleanup)
 const at = (path: string, el: React.ReactElement) =>
   render(<MemoryRouter initialEntries={[path]}>{el}</MemoryRouter>)
 
-/** every key path in an object, with array lengths, so two content files can be compared by shape */
+// every key path in an object, with array lengths, so two content files can be compared by shape
 const shape = (value: unknown, path = ''): string[] => {
   if (Array.isArray(value)) {
     return [`${path}[${value.length}]`, ...value.flatMap((v, i) => shape(v, `${path}[${i}]`))]
@@ -39,14 +39,13 @@ describe('Spanish privacy policy content', () => {
     const text = JSON.stringify(privacyContentEs)
     expect(empties.length).toBeGreaterThan(0)
     expect(text).not.toContain('""')
-    // hostingAfterLink is the one field that is legitimately just punctuation
+    // hostingAfterLink is the one field that is just punctuation
     expect(privacyContentEs.thirdParty.hostingAfterLink.trim()).not.toBe('')
   })
 
   it('keeps what must be identical in every language', () => {
     expect(privacyContentEs.lastUpdated).toMatch(/2026/)
-    // the keys the policy tells people to look for are real identifiers, never translated, and
-    // must be the ones the app really writes (the policy is wrong if this drifts)
+    // the keys the policy tells people to look for are English identifiers
     const used = /STORAGE_PREFIX = '([^']+)'/.exec(
       readFileSync(join(process.cwd(), 'src/components/guide/useProgress.ts'), 'utf-8')
     )?.[1]
@@ -105,7 +104,6 @@ describe('PrivacyPolicyPage', () => {
       expect(screen.getByText(browser)).toBeInTheDocument()
       expect(screen.getByText(steps)).toBeInTheDocument()
     }
-    // the Spanish menu paths are Spanish, so none of them may be marked as English
     const paths = privacyContentEs.clear.browsers.map((b) => screen.getByText(b.steps))
     paths.forEach((p) => expect(p).not.toHaveAttribute('lang'))
   })

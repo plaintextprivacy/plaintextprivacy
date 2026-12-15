@@ -22,7 +22,6 @@ describe('staged routing', () => {
     expect(hasSpanishRoute('/help')).toBe(true)
     expect(hasSpanishRoute('/privacy')).toBe(true)
     expect(hasSpanishRoute('/es/privacy')).toBe(true)
-    // a page nobody has translated (or built) yet
     expect(hasSpanishRoute('/not-translated-yet')).toBe(false)
     expect(hasSpanishRoute('/')).toBe(true)
     expect(hasSpanishRoute('/es')).toBe(true)
