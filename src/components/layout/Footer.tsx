@@ -36,6 +36,7 @@ export const Footer = () => {
         { label: t.footer.home, href: lp('/') },
         { label: t.footer.allGuides, href: lp('/guides') },
         { label: t.footer.riskAssessment, href: lp('/risk-profile') },
+        { label: t.nav.blog, href: lp('/blog') },
         { label: t.footer.about, href: lp('/about') },
         { label: t.footer.tools, href: APPS_URL },
         { label: 'Github', href: 'https://github.com/plaintextprivacy/plaintextprivacy' }

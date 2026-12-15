@@ -1,4 +1,5 @@
 import type { PageMeta } from '@/lib/seo'
+import { articleJsonLd, serializeJsonLd } from '@/lib/jsonLd'
 
 /**
  * Pure helpers for the edge Worker: turn a page's meta into the <head> tags
@@ -21,6 +22,7 @@ export const REPLACED_SELECTORS = [
   'meta[property="og:description"]',
   'meta[property="og:url"]',
   'meta[property="og:locale"]',
+  'meta[property="og:type"]',
   'meta[name="twitter:title"]',
   'meta[name="twitter:description"]'
 ] as const
@@ -38,7 +40,8 @@ export const renderHeadTags = (meta: PageMeta): string => {
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${esc(meta.canonical)}" />`,
-    `<meta property="og:locale" content="${esc(meta.ogLocale)}" />`
+    `<meta property="og:locale" content="${esc(meta.ogLocale)}" />`,
+    `<meta property="og:type" content="${meta.article ? 'article' : 'website'}" />`
   )
   if (meta.ogAlternateLocale) {
     tags.push(
@@ -49,5 +52,23 @@ export const renderHeadTags = (meta: PageMeta): string => {
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`
   )
+  const { article } = meta
+  if (article) {
+    tags.push(
+      `<meta property="article:published_time" content="${esc(article.published)}" data-seo />`
+    )
+    if (article.modified) {
+      tags.push(
+        `<meta property="article:modified_time" content="${esc(article.modified)}" data-seo />`
+      )
+    }
+    for (const tag of article.tags) {
+      tags.push(`<meta property="article:tag" content="${esc(tag)}" data-seo />`)
+    }
+    const jsonLd = articleJsonLd(meta)
+    if (jsonLd) {
+      tags.push(`<script type="application/ld+json" data-seo>${serializeJsonLd(jsonLd)}</script>`)
+    }
+  }
   return tags.join('\n  ')
 }

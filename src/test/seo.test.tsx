@@ -9,7 +9,7 @@ import { usePageMeta } from '@/lib/usePageMeta'
 import { SPANISH_ROUTES, spanishStaticPaths } from '@/lib/spanishRoutes'
 
 const englishSlugs = Object.keys(import.meta.glob('../data/guides/*.json')).map((p) =>
-  p.slice(p.lastIndexOf('/') + 1).replace('.json', '')
+    p.slice(p.lastIndexOf('/') + 1).replace('.json', '')
 )
 
 describe('getPageMeta', () => {
@@ -47,7 +47,7 @@ describe('getPageMeta', () => {
     expect(slug).toBeTruthy()
     const en = getPageMeta(`/guides/${slug}`)!
     expect(en.alternates.find((a) => a.hreflang === 'es')?.href).toBe(
-      `${SITE_ORIGIN}/es/guides/${slug}`
+        `${SITE_ORIGIN}/es/guides/${slug}`
     )
     const es = getPageMeta(`/es/guides/${slug}`)!
     expect(es.noindex).toBe(false)
@@ -62,6 +62,14 @@ describe('getPageMeta', () => {
     const m = getPageMeta(`/es/guides/${slug}`)!
     expect(m.noindex).toBe(true)
     expect(m.canonical).toBe(`${SITE_ORIGIN}/guides/${slug}`)
+    expect(m.alternates).toEqual([])
+    expect(m.locale).toBe('en')
+  })
+
+  it('the English-only blog has no Spanish twin: /es/blog is noindex and canonical to English', () => {
+    const m = getPageMeta('/es/blog')!
+    expect(m.noindex).toBe(true)
+    expect(m.canonical).toBe(`${SITE_ORIGIN}/blog`)
     expect(m.alternates).toEqual([])
     expect(m.locale).toBe('en')
   })
@@ -87,7 +95,6 @@ describe('truncateDescription', () => {
 describe('Spanish routes stay in sync with App.tsx', () => {
   it('every Spanish static route has a live /es/ <Route>', () => {
     const app = readFileSync(join(__dirname, '../App.tsx'), 'utf-8')
-    // ignore routes that are commented out
     const live = app.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
     for (const path of spanishStaticPaths()) {
       expect(live, `missing <Route path='${path}'>`).toContain(`path='${path}'`)
@@ -113,11 +120,11 @@ describe('usePageMeta', () => {
     return null
   }
   const at = (path: string, then?: string) =>
-    render(
-      <MemoryRouter initialEntries={[path]}>
-        <Probe then={then} />
-      </MemoryRouter>
-    )
+      render(
+          <MemoryRouter initialEntries={[path]}>
+            <Probe then={then} />
+          </MemoryRouter>
+      )
   const q = (sel: string) => document.head.querySelector(sel)
 
   it('writes title, description, canonical, hreflang and og tags', () => {
@@ -132,9 +139,8 @@ describe('usePageMeta', () => {
 
   it('adds noindex for fallback pages and removes it (and hreflang) on the next route', () => {
     const slug = englishSlugs.find((s) => !translatedGuideSlugs().includes(s))
-    if (!slug) return // every guide is translated
+    if (!slug) return
     at(`/es/guides/${slug}`, '/about')
-    // after navigating to a translated english page
     expect(q('meta[name="robots"]')).toBeNull()
     expect(q('link[rel="canonical"]')?.getAttribute('href')).toBe(`${SITE_ORIGIN}/about`)
     expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(3)
@@ -142,7 +148,7 @@ describe('usePageMeta', () => {
 
   it('updates tags that already exist in index.html instead of duplicating them', () => {
     document.head.innerHTML =
-      '<meta name="description" content="old"><link rel="canonical" href="x">'
+        '<meta name="description" content="old"><link rel="canonical" href="x">'
     at('/guides')
     expect(document.head.querySelectorAll('meta[name="description"]')).toHaveLength(1)
     expect(document.head.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)

@@ -1,6 +1,7 @@
 import { localeFromPath, localizePath } from '@/lib/localePath'
 import type { Locale } from '@/lib/localePath'
 import { matchesSpanishRoute } from '@/lib/spanishRoutes'
+import { getPost } from '@/lib/blog'
 import { seoContentEn } from '@/content/seoContent'
 import { seoContentEs } from '@/content/seoContent.es'
 import type { SeoContent } from '@/content/seoContent'
@@ -58,6 +59,17 @@ export interface PageMeta {
   locale: Locale
   ogLocale: string
   ogAlternateLocale?: string
+  /** set for blog posts: what the page is, for Open Graph and structured data */
+  article?: ArticleMeta
+}
+
+export interface ArticleMeta {
+  headline: string
+  /** YYYY-MM-DD */
+  published: string
+  /** YYYY-MM-DD */
+  modified?: string
+  tags: string[]
 }
 
 /** shorten to a search-result-sized description without cutting a word in half */
@@ -93,9 +105,25 @@ export const getPageMeta = (rawPathname: string): PageMeta | null => {
   let translated: boolean
   let text: { title: string; description: string }
   let textLocale: Locale = locale
+  let article: ArticleMeta | undefined
 
   const guideMatch = basePath.match(/^\/guides\/([^/]+)$/)
-  if (guideMatch) {
+  const postMatch = basePath.match(/^\/blog\/([^/]+)$/)
+  if (postMatch) {
+    // blog posts are English only, so an /es/ url for one gets the same noindex fallback as any
+    // other page without a Spanish twin
+    const post = getPost(postMatch[1])
+    if (!post) return null
+    translated = false
+    textLocale = 'en'
+    text = { title: post.title, description: truncateDescription(post.description) }
+    article = {
+      headline: post.title,
+      published: post.date,
+      modified: post.updated,
+      tags: post.tags
+    }
+  } else if (guideMatch) {
     const slug = guideMatch[1]
     const en = guideTextEn[slug]
     if (!en) return null
@@ -140,6 +168,7 @@ export const getPageMeta = (rawPathname: string): PageMeta | null => {
     locale: textLocale,
     ogLocale: OG_LOCALE[textLocale],
     ogAlternateLocale:
-      alternates.length > 0 ? OG_LOCALE[textLocale === 'en' ? 'es' : 'en'] : undefined
+      alternates.length > 0 ? OG_LOCALE[textLocale === 'en' ? 'es' : 'en'] : undefined,
+    ...(article ? { article } : {})
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getPageMeta } from '@/lib/seo'
+import { articleJsonLd, serializeJsonLd } from '@/lib/jsonLd'
 import type { PageMeta } from '@/lib/seo'
 
 const MANAGED = 'data-seo'
@@ -42,6 +43,11 @@ export const applyPageMeta = (meta: PageMeta, doc: Document = document): void =>
   doc.head
     .querySelectorAll(`meta[property="og:locale:alternate"][${MANAGED}]`)
     .forEach((el) => el.remove())
+  doc.head
+    .querySelectorAll(
+      `meta[property^="article:"][${MANAGED}], script[type="application/ld+json"][${MANAGED}]`
+    )
+    .forEach((el) => el.remove())
 
   setMeta(doc, 'name', 'description', meta.description)
 
@@ -73,8 +79,30 @@ export const applyPageMeta = (meta: PageMeta, doc: Document = document): void =>
   setMeta(doc, 'property', 'og:description', meta.description)
   setMeta(doc, 'property', 'og:url', meta.canonical)
   setMeta(doc, 'property', 'og:locale', meta.ogLocale)
+  setMeta(doc, 'property', 'og:type', meta.article ? 'article' : 'website')
   setMeta(doc, 'name', 'twitter:title', meta.title)
   setMeta(doc, 'name', 'twitter:description', meta.description)
+  if (meta.article) {
+    const addMeta = (property: string, content: string) => {
+      const el = doc.createElement('meta')
+      el.setAttribute('property', property)
+      el.setAttribute('content', content)
+      el.setAttribute(MANAGED, '')
+      doc.head.appendChild(el)
+    }
+    addMeta('article:published_time', meta.article.published)
+    if (meta.article.modified) addMeta('article:modified_time', meta.article.modified)
+    meta.article.tags.forEach((tag) => addMeta('article:tag', tag))
+
+    const jsonLd = articleJsonLd(meta)
+    if (jsonLd) {
+      const script = doc.createElement('script')
+      script.setAttribute('type', 'application/ld+json')
+      script.setAttribute(MANAGED, '')
+      script.textContent = serializeJsonLd(jsonLd)
+      doc.head.appendChild(script)
+    }
+  }
   if (meta.ogAlternateLocale) {
     const alt = doc.createElement('meta')
     alt.setAttribute('property', 'og:locale:alternate')
