@@ -42,6 +42,10 @@
   --color-risk-medium-bg: #2a1e08;
   --color-risk-low-bg: #0f2e1a;
 
+  /* pending: the "coming soon" badge, a lemon yellow that nothing else uses */
+  --color-pending: #f5df4d;
+  --color-pending-bg: #332d05;
+
   /* info & warning */
   --color-info: #7eb8d4;
   --color-info-bg: #0d1a24;

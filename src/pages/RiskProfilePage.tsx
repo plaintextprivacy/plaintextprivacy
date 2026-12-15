@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Trash2 } from 'lucide-react'
+import { Trash2 } from 'lucide-react'
 import { PageLayout } from '@/components/layout/PageLayout'
 import {
   scoreAnswers,
@@ -29,56 +29,38 @@ const INDEX_BY_LOCALE = { en: indexDataEn, es: indexDataEs }
 const ThreatModelingBlurb = () => {
   const locale = useLocale()
   const t = PAGE_CONTENT_BY_LOCALE[locale].threatModelingBlurb
-  const [open, setOpen] = useState(false)
 
   return (
-    <div className='mb-8 rounded-xl border border-default bg-bg-secondary'>
-      <button
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        className='flex w-full items-center justify-between px-5 py-4 text-left'
-      >
-        <div>
-          <p className='text-body font-medium text-text-primary'>{t.toggleTitle}</p>
-          <p className='mt-0.5 text-label text-text-secondary'>{t.toggleSubtitle}</p>
-        </div>
-        <ChevronDown
-          size={16}
-          className={`shrink-0 text-text-tertiary transition-transform ${open ? 'rotate-180' : ''}`}
-        />
-      </button>
+    <section className='mb-10'>
+      <h2 className='text-heading-sm font-medium text-text-primary'>{t.title}</h2>
+      <div className='mt-3 flex flex-col gap-4 text-body leading-relaxed text-text-secondary'>
+        <p>{t.subtitle}</p>
+        <p>{t.intro}</p>
+        <p>{t.fourQuestionsIntro}</p>
 
-      {open && (
-        <div className='border-t border-default px-5 pb-5 pt-4'>
-          <div className='flex flex-col gap-4 text-body leading-relaxed text-text-secondary'>
-            <p>{t.intro}</p>
-            <p>{t.fourQuestionsIntro}</p>
+        <ol className='flex list-decimal flex-col gap-4 pl-6 marker:font-medium marker:text-accent'>
+          {t.questions.map(({ q, a }) => (
+            <li key={q} className='pl-1'>
+              <p className='mb-1 font-medium text-text-primary'>{q}</p>
+              <p>{a}</p>
+            </li>
+          ))}
+        </ol>
 
-            <div className='flex flex-col gap-3 rounded-lg bg-bg-tertiary p-4'>
-              {t.questions.map(({ q, a }) => (
-                <div key={q}>
-                  <p className='mb-1 font-medium text-text-primary'>{q}</p>
-                  <p>{a}</p>
-                </div>
-              ))}
-            </div>
-
-            <p>
-              {t.closing.before}{' '}
-              <a
-                href='https://ssd.eff.org/module/your-security-plan'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='text-accent underline decoration-dotted underline-offset-2 hover:opacity-80 transition-opacity'
-              >
-                {t.closing.linkText}
-              </a>{' '}
-              {t.closing.after}
-            </p>
-          </div>
-        </div>
-      )}
-    </div>
+        <p>
+          {t.closing.before}{' '}
+          <a
+            href='https://ssd.eff.org/module/your-security-plan'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='text-accent underline decoration-dotted underline-offset-2 hover:opacity-80 transition-opacity'
+          >
+            {t.closing.linkText}
+          </a>{' '}
+          {t.closing.after}
+        </p>
+      </div>
+    </section>
   )
 }
 

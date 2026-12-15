@@ -1,8 +1,8 @@
 export interface RiskProfilePageContent {
   pageHeader: { eyebrow: string; title: string; description: string }
   threatModelingBlurb: {
-    toggleTitle: string
-    toggleSubtitle: string
+    title: string
+    subtitle: string
     intro: string
     fourQuestionsIntro: string
     questions: Array<{ q: string; a: string }>
@@ -51,8 +51,8 @@ export const riskProfilePageContentEn: RiskProfilePageContent = {
       'Use this short five question quiz to help you understand which privacy and security settings to prioritize first based on your specific situation. The quiz is designed with threat modeling principles in mind, which is a process widely used by cybersecurity professionals.'
   },
   threatModelingBlurb: {
-    toggleTitle: 'What is threat modeling?',
-    toggleSubtitle:
+    title: 'What is threat modeling?',
+    subtitle:
       'Threat modeling is a process to identify, communicate, and understand threats and mitigations related to protecting something of value. For individuals, "something of value" can be your banking information, nationality, sexual orientation, marital status, or anything else you wish to protect.',
     intro:
       'A lot of privacy advice is given without considering a person\'s individual situation. You hear "use a VPN," "use Signal," "delete your social media". Threat modeling is the practice of answering those questions before reaching for tools.',

@@ -22,7 +22,7 @@ export const StepList = ({ steps }: StepListProps) => (
   <ol className='flex flex-col gap-1.5'>
     {steps.map(({ text }, i) => (
       <li key={i} className='flex items-start gap-2.5 text-body leading-relaxed text-text-primary'>
-        <span className='mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-accent text-tiny font-medium text-black'>
+        <span className='mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-accent text-micro font-medium text-black'>
           {i + 1}
         </span>
         <span className='min-w-0 break-words'>{parseStepText(text)}</span>

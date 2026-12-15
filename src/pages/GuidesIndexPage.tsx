@@ -26,8 +26,6 @@ export const GuidesIndexPage = () => {
     activeCategory,
     setCategory,
     grouped,
-    publishedCount,
-    totalCount,
     criticalCount,
     totalMinutes,
     hasResults
@@ -52,8 +50,6 @@ export const GuidesIndexPage = () => {
 
       <main className='mx-auto max-w-5xl px-6 py-8'>
         <StatsStrip
-          published={publishedCount}
-          total={totalCount}
           totalMinutes={totalMinutes}
           criticalCount={criticalCount}
           labels={t.index.stats}

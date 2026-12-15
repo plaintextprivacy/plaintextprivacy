@@ -18,10 +18,7 @@ const APPROACH_STYLE: Record<ApproachKey, { icon: React.ElementType; accentColor
 }
 
 const SectionHeader = ({ title }: { title: string }) => (
-  <div className='mb-5 flex items-center gap-3'>
-    <h2 className='text-ui font-medium text-text-primary'>{title}</h2>
-    <div className='h-px flex-1 bg-border-default' />
-  </div>
+  <h2 className='mb-5 text-ui font-medium text-text-primary'>{title}</h2>
 )
 
 const InfoCard = ({
@@ -35,12 +32,14 @@ const InfoCard = ({
   children: React.ReactNode
   accentColor?: string
 }) => (
-  <div className='rounded-xl border border-default bg-bg-secondary p-5'>
-    <div className='mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-bg-tertiary'>
+  <div className='flex gap-3.5'>
+    <div className='mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-bg-tertiary'>
       <Icon size={15} style={{ color: accentColor }} />
     </div>
-    <h3 className='mb-2 text-body-md font-medium text-text-primary'>{title}</h3>
-    <div className='text-body leading-relaxed text-text-secondary'>{children}</div>
+    <div>
+      <h3 className='mb-2 text-body-md font-medium text-text-primary'>{title}</h3>
+      <div className='text-body leading-relaxed text-text-secondary'>{children}</div>
+    </div>
   </div>
 )
 
@@ -69,7 +68,7 @@ export const AboutPage = () => {
       <main className='mx-auto max-w-5xl px-6 py-10'>
         <section className='mb-12'>
           <SectionHeader title={c.why.title} />
-          <div className='flex flex-col gap-4 rounded-xl border border-default bg-bg-secondary p-6'>
+          <div className='flex flex-col gap-4'>
             {c.why.paragraphs.map((text) => (
               <p key={text} className='text-body leading-relaxed text-text-secondary'>
                 {text}
@@ -80,7 +79,7 @@ export const AboutPage = () => {
 
         <section className='mb-12'>
           <SectionHeader title={c.approach.title} />
-          <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
+          <div className='grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2'>
             {c.approach.cards.map(({ key, title, body }) => (
               <InfoCard
                 key={key}
@@ -96,7 +95,7 @@ export const AboutPage = () => {
 
         <section className='mb-12'>
           <SectionHeader title={c.whoBehind.title} />
-          <div className='flex flex-col gap-4 rounded-xl border border-default bg-bg-secondary p-6'>
+          <div className='flex flex-col gap-4'>
             {c.whoBehind.paragraphs.map((text) => (
               <p key={text} className='text-body leading-relaxed text-text-secondary'>
                 {text}
@@ -127,13 +126,13 @@ export const AboutPage = () => {
             </a>
             {c.contribute.intro.after}
           </p>
-          <div className='rounded-xl border border-default bg-bg-secondary px-6'>
+          <div>
             {c.contribute.items.map(({ title, description }) => (
               <ContributeItem key={title} title={title} description={description} />
             ))}
           </div>
 
-          <div className='mt-4 flex items-start gap-3 rounded-xl border border-default bg-bg-secondary p-5'>
+          <div className='mt-6 flex items-start gap-3'>
             <GitPullRequest size={16} className='mt-0.5 shrink-0 text-accent' />
             <div>
               <p className='mb-1 text-body font-medium text-text-primary'>
@@ -148,7 +147,7 @@ export const AboutPage = () => {
 
         <section>
           <SectionHeader title={c.disclaimer.title} />
-          <div className='flex flex-col gap-3 rounded-xl border border-default bg-bg-secondary p-6'>
+          <div className='flex flex-col gap-3'>
             {c.disclaimer.paragraphs.map((text) => (
               <p key={text} className='text-body leading-relaxed text-text-secondary'>
                 {text}

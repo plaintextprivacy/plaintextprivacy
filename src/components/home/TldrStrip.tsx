@@ -11,12 +11,9 @@ export const TldrStrip = () => {
   return (
     <section className='px-6 py-6'>
       <div className='mx-auto max-w-5xl'>
-        <div className='mb-5 flex items-center gap-3'>
-          <h2 className='text-body-lg font-medium uppercase tracking-widest text-accent'>
-            {heading}
-          </h2>
-          <div className='h-px flex-1 bg-border-default' />
-        </div>
+        <h2 className='mb-5 text-body-lg font-medium uppercase tracking-widest text-accent'>
+          {heading}
+        </h2>
 
         <div className='grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3'>
           {actions.map(({ text, href }) => (

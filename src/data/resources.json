@@ -43,7 +43,7 @@
     {
       "id": "news",
       "label": "News & blogs",
-      "description": "Sources of privacy / security news, guides, ",
+      "description": "Sources of privacy / security news, guides, and more",
       "accentColor": "var(--color-purple)",
       "resources": [
         {

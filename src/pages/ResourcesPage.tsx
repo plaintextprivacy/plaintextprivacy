@@ -86,7 +86,7 @@ const CategorySection = ({ category }: CategorySectionProps) => {
       </div>
       <p className='mb-6 ml-[22px] text-body leading-relaxed text-text-secondary'>{description}</p>
 
-      <div className='rounded-xl border border-default bg-bg-secondary px-6'>
+      <div>
         {resources.map((resource) => (
           <SpotlightItem key={resource.id} resource={resource} accentColor={accentColor} />
         ))}
@@ -119,13 +119,15 @@ export const ResourcesPage = () => {
         }
       />
 
-      <main className='mx-auto max-w-5xl py-10'>
-        {categories.map((category) => (
-          <CategorySection key={category.id} category={category} />
-        ))}
+      <main className='px-6 py-10'>
+        <div className='mx-auto max-w-5xl'>
+          {categories.map((category) => (
+            <CategorySection key={category.id} category={category} />
+          ))}
 
-        <div className='rounded-lg border border-default bg-bg-secondary px-5 py-4'>
-          <p className='text-label leading-relaxed text-text-tertiary'>{c.disclaimer}</p>
+          <div className='rounded-lg border border-default bg-bg-secondary px-5 py-4'>
+            <p className='text-label leading-relaxed text-text-tertiary'>{c.disclaimer}</p>
+          </div>
         </div>
       </main>
     </PageLayout>

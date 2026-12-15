@@ -17,10 +17,7 @@ const SERVICE_ICONS: Record<ServiceKey, React.ElementType> = {
 }
 
 const SectionHeader = ({ title }: { title: string }) => (
-  <div className='mb-5 flex items-center gap-3'>
-    <h2 className='text-ui font-medium text-text-primary'>{title}</h2>
-    <div className='h-px flex-1 bg-border-default' />
-  </div>
+  <h2 className='mb-5 text-ui font-medium text-text-primary'>{title}</h2>
 )
 
 interface ServiceCardProps {
