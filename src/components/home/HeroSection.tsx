@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Shield } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { FeaturedGuideBlurb } from '@/components/home/FeaturedGuideBlurb'
 import { useUi } from '@/lib/useUi'
 import { homeContentEn } from '@/content/homeContent'
@@ -22,12 +22,7 @@ export const HeroSection = () => {
       />
 
       <div className='relative mx-auto max-w-2xl'>
-        <div className='mb-5 inline-flex items-center gap-2 rounded-full border border-[#3a2a10] bg-accent-muted px-3.5 py-1.5'>
-          <Shield size={12} className='text-accent' />
-          <span className='text-caption font-medium text-accent'>{hero.badge}</span>
-        </div>
-
-        <h1 className='mb-4 text-display-sm font-medium leading-tight tracking-tight text-text-primary sm:text-[48px]'>
+        <h1 className='mb-4 text-display-lg font-medium leading-tight tracking-tight text-text-primary sm:text-[58px]'>
           {hero.titleBefore}{' '}
           <span
             style={{
@@ -41,7 +36,7 @@ export const HeroSection = () => {
           </span>
         </h1>
 
-        <p className='mx-auto mb-8 max-w-[500px] leading-relaxed text-text-secondary'>
+        <p className='mx-auto mb-8 max-w-[620px] leading-relaxed text-text-secondary'>
           {hero.description}
         </p>
 

@@ -6,7 +6,7 @@ import { ContextBox } from './ContextBox'
 import { ChecklistItem } from './ChecklistItem'
 import { useActiveSection } from './useActiveSection'
 import { useProgress } from './useProgress'
-import { getCategoryIcon, formatDuration } from '@/lib/iconMap'
+import { formatDuration } from '@/lib/iconMap'
 import indexDataEn from '@/data/index.json'
 import indexDataEs from '@/data/index.es.json'
 import { useUi } from '@/lib/useUi'
@@ -121,11 +121,6 @@ export const ChecklistLayout = ({ guide, contentLang }: ChecklistLayoutProps) =>
             )}
 
             <div className='mb-8 border-b border-default pb-6'>
-              <span className='mb-3 inline-flex items-center gap-1.5 rounded-full bg-accent-muted px-2.5 py-1 text-caption font-medium text-accent'>
-                {getCategoryIcon(guide.category)}{' '}
-                {t.guide.categoryNames[guide.category] ??
-                  guide.category.charAt(0).toUpperCase() + guide.category.slice(1)}
-              </span>
               <h1 className='mb-2.5 text-heading-sm font-medium text-text-primary'>{title}</h1>
               <p className='mb-4 text-label leading-relaxed text-text-secondary'>{subtitle}</p>
               <div className='flex flex-wrap items-center gap-x-2 gap-y-1 text-micro text-text-primary'>
@@ -184,7 +179,6 @@ export const ChecklistLayout = ({ guide, contentLang }: ChecklistLayoutProps) =>
                   <h2 className='text-body font-medium uppercase tracking-wide text-text-secondary'>
                     {label}
                   </h2>
-                  <div className='h-px flex-1 bg-border-default' />
                 </div>
 
                 {items.map((item) => (

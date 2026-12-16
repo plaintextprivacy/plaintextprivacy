@@ -6,11 +6,10 @@ const config: Config = {
   darkMode: 'class',
   theme: {
     fontSize: {
-      tiny:         ['0.58rem',   { lineHeight: '1.4' }],
-      micro:        ['0.65rem',   { lineHeight: '1.4' }],
-      caption:      ['0.7rem',    { lineHeight: '1.5' }],
-      label:        ['0.8rem',    { lineHeight: '1.5' }],
-      body:         ['0.825rem',  { lineHeight: '1.5' }],
+      micro:        ['0.7rem',    { lineHeight: '1.4' }],
+      caption:      ['0.775rem',  { lineHeight: '1.5' }],
+      label:        ['0.85rem',   { lineHeight: '1.5' }],
+      body:         ['0.875rem',  { lineHeight: '1.5' }],
       'body-md':    ['0.875rem',  { lineHeight: '1.5' }],
       'body-lg':    ['0.9375rem', { lineHeight: '1.5' }],
       ui:           ['1rem',      { lineHeight: '1.5' }],
@@ -50,6 +49,10 @@ const config: Config = {
         teal: {
           DEFAULT: 'var(--color-teal)',
           muted:   'var(--color-teal-muted)'
+        },
+        pending: {
+          DEFAULT: 'var(--color-pending)',
+          bg:      'var(--color-pending-bg)'
         },
         risk: {
           critical: 'var(--color-risk-critical)',

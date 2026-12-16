@@ -11,7 +11,6 @@ export interface HomeProfile {
 
 export interface HomeContent {
   hero: {
-    badge: string
     titleBefore: string
     titleHighlight: string
     description: string
@@ -41,7 +40,6 @@ export interface HomeContent {
 
 export const homeContentEn: HomeContent = {
   hero: {
-    badge: 'Your guide to digital privacy',
     titleBefore: 'Take back control of your',
     titleHighlight: 'digital privacy',
     description:

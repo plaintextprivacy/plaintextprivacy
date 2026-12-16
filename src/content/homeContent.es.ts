@@ -2,7 +2,6 @@ import type { HomeContent } from './homeContent'
 
 export const homeContentEs: HomeContent = {
   hero: {
-    badge: 'Tu guía de privacidad digital',
     titleBefore: 'Recupera el control de tu',
     titleHighlight: 'privacidad digital',
     description:

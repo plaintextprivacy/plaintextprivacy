@@ -8,8 +8,8 @@ export const riskProfilePageContentEs: RiskProfilePageContent = {
       'Responde este breve cuestionario de cinco preguntas para entender qué ajustes de privacidad y seguridad debes priorizar según tu situación específica. El cuestionario se basa en principios de modelado de amenazas, un proceso muy utilizado por profesionales de ciberseguridad.'
   },
   threatModelingBlurb: {
-    toggleTitle: '¿Qué es el modelado de amenazas?',
-    toggleSubtitle:
+    title: '¿Qué es el modelado de amenazas?',
+    subtitle:
       'El modelado de amenazas es un proceso para identificar, comunicar y entender las amenazas y medidas de mitigación relacionadas con proteger algo de valor. Para una persona, "algo de valor" puede ser tu información bancaria, tu nacionalidad, tu orientación sexual, tu estado civil o cualquier otra cosa que quieras proteger.',
     intro:
       'Gran parte de los consejos de privacidad se dan sin tener en cuenta la situación particular de cada persona. Escuchas cosas como "usa una VPN", "usa Signal", "elimina tus redes sociales". El modelado de amenazas consiste en responder esas preguntas antes de recurrir a herramientas específicas.',

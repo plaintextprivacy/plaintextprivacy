@@ -36,9 +36,9 @@ export const aboutContentEn: AboutContent = {
       'An independent project built out of the belief that everyone should have the right to control their personal information. You deserve to control access to your data – who gets it, when it’s given, how it’s used, and for how long. These guides focus on data privacy but they often veer into cybersecurity. While security and privacy are not synonymous, good digital hygiene will go a long way in protecting your personal privacy.'
   },
   why: {
-    title: 'Why this exists',
+    title: 'Why we\'re here',
     paragraphs: [
-      "This site exists because digital privacy shouldn't require a computer science degree to navigate. The information is out there, but most of it is written for an audience who already knows what they're doing.",
+      "Plaintext Privacy exists because digital privacy shouldn't require a computer science degree to navigate. The information is out there, but most of it is written for an audience who already knows what they're doing.",
       "Plaintext Privacy is a combination of personal interest, professional experience, and an understanding of what's at stake with mass surveillance. Corporations profit from your data, governments purchase your data from those corporations, and then bad actors get their hands on it to exploit it further. The people most harmed are often those with the least resources to protect themselves.",
       "It's impossible for everyone to obtain 100% privacy in such a digitally connected world. The steps outlined in these guides are designed to mitigate your data exposure, but they aren't perfect. You don't need to do everything in these guides, and you don't need to be perfect. Fighting for your right to data privacy, even in the smallest way, is worth the effort."
     ]
