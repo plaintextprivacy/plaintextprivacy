@@ -8,9 +8,9 @@ export const aboutContentEs: AboutContent = {
       'Un proyecto independiente que nace de la convicción de que toda persona debería tener derecho a controlar su información personal. Mereces decidir quién accede a tus datos, cuándo se los entregas, cómo se usan y por cuánto tiempo. Estas guías se centran en la privacidad de los datos, pero con frecuencia se adentran en la ciberseguridad. Aunque seguridad y privacidad no son lo mismo, una buena higiene digital ayuda mucho a proteger tu privacidad personal.'
   },
   why: {
-    title: 'Por qué existe este sitio',
+    title: 'Por qué estamos aquí',
     paragraphs: [
-      'Este sitio existe porque la privacidad digital no debería requerir un título en ciencias de la computación. La información está ahí, pero la mayor parte está escrita para un público que ya sabe lo que hace.',
+      'Plaintext Privacy existe porque la privacidad digital no debería requerir un título en ciencias de la computación. La información está ahí, pero la mayor parte está escrita para un público que ya sabe lo que hace.',
       'Plaintext Privacy combina interés personal, experiencia profesional y una comprensión de lo que está en juego con la vigilancia masiva. Las empresas lucran con tus datos, los gobiernos se los compran y, después, actores malintencionados se hacen con ellos para explotarlos todavía más. Las personas más perjudicadas suelen ser las que tienen menos recursos para protegerse.',
       'Es imposible que todas las personas alcancen el 100 % de privacidad en un mundo tan conectado digitalmente. Los pasos de estas guías están pensados para reducir la exposición de tus datos, pero no son perfectos. No necesitas hacer todo lo que aparece aquí, ni hacerlo a la perfección. Luchar por tu derecho a la privacidad de los datos, aunque sea de la forma más pequeña, vale la pena.'
     ]
