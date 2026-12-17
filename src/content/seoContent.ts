@@ -44,8 +44,7 @@ export const seoContentEn: SeoContent = {
     },
     '/blog': {
       title: 'Blog: encrypted missives',
-      description:
-        'Stories and essays on digital privacy.'
+      description: 'Stories and essays on digital privacy.'
     },
     '/privacy': {
       title: 'Privacy policy',

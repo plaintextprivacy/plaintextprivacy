@@ -14,49 +14,49 @@ import { useScrollBarVisibility } from '@/lib/useScrollBarVisibility'
 
 // the blog's pages load on demand so readers of the guides never download them
 const BlogIndexPage = lazy(() =>
-    import('@/pages/BlogIndexPage').then((m) => ({ default: m.BlogIndexPage }))
+  import('@/pages/BlogIndexPage').then((m) => ({ default: m.BlogIndexPage }))
 )
 const BlogPostPage = lazy(() =>
-    import('@/pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
+  import('@/pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
 )
 
 export const App = () => {
   useScrollBarVisibility()
 
   return (
-      <BrowserRouter>
-        <ScrollToTop />
-        <Suspense fallback={null}>
-          <Routes>
-            {/* print */}
-            <Route path='/print/guides/:slug' element={<PrintGuidePage />} />
+    <BrowserRouter>
+      <ScrollToTop />
+      <Suspense fallback={null}>
+        <Routes>
+          {/* print */}
+          <Route path='/print/guides/:slug' element={<PrintGuidePage />} />
 
-            {/* English */}
-            <Route path='/' element={<HomePage />} />
-            <Route path='/guides' element={<GuidesIndexPage />} />
-            <Route path='/guides/:slug' element={<GuidePage />} />
-            <Route path='/resources' element={<ResourcesPage />} />
-            <Route path='/risk-profile' element={<RiskProfilePage />} />
-            <Route path='/help' element={<GetHelpPage />} />
-            <Route path='/about' element={<AboutPage />} />
-            <Route path='/privacy' element={<PrivacyPolicyPage />} />
-            <Route path='/blog' element={<BlogIndexPage />} />
-            <Route path='/blog/:slug' element={<BlogPostPage />} />
+          {/* English */}
+          <Route path='/' element={<HomePage />} />
+          <Route path='/guides' element={<GuidesIndexPage />} />
+          <Route path='/guides/:slug' element={<GuidePage />} />
+          <Route path='/resources' element={<ResourcesPage />} />
+          <Route path='/risk-profile' element={<RiskProfilePage />} />
+          <Route path='/help' element={<GetHelpPage />} />
+          <Route path='/about' element={<AboutPage />} />
+          <Route path='/privacy' element={<PrivacyPolicyPage />} />
+          <Route path='/blog' element={<BlogIndexPage />} />
+          <Route path='/blog/:slug' element={<BlogPostPage />} />
 
-            {/* Spanish */}
-            <Route path='/es/risk-profile' element={<RiskProfilePage />} />
-            <Route path='/es/guides/:slug' element={<GuidePage />} />
-            <Route path='/es/about' element={<AboutPage />} />
-            <Route path='/es/help' element={<GetHelpPage />} />
-            <Route path='/es' element={<HomePage />} />
-            <Route path='/es/guides' element={<GuidesIndexPage />} />
-            <Route path='/es/resources' element={<ResourcesPage />} />
-            <Route path='/es/privacy' element={<PrivacyPolicyPage />} />
+          {/* Spanish */}
+          <Route path='/es/risk-profile' element={<RiskProfilePage />} />
+          <Route path='/es/guides/:slug' element={<GuidePage />} />
+          <Route path='/es/about' element={<AboutPage />} />
+          <Route path='/es/help' element={<GetHelpPage />} />
+          <Route path='/es' element={<HomePage />} />
+          <Route path='/es/guides' element={<GuidesIndexPage />} />
+          <Route path='/es/resources' element={<ResourcesPage />} />
+          <Route path='/es/privacy' element={<PrivacyPolicyPage />} />
 
-            {/* other */}
-            <Route path='*' element={<Navigate to='/' replace />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+          {/* other */}
+          <Route path='*' element={<Navigate to='/' replace />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   )
 }

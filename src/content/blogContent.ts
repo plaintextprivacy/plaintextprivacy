@@ -30,5 +30,5 @@ export const blogContent = {
   retry: 'Try again',
   footerTitle: 'Follow along',
   footerBody:
-    'New posts are published here first. There is no newsletter and no tracking, just an RSS feed you can read with any feed reader.'
+    "New posts are published here first. There's no newsletter, just an RSS feed you can read with any feed reader."
 } as const

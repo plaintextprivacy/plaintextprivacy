@@ -9,7 +9,7 @@ import { uiEn } from '@/content/ui'
 import { uiEs } from '@/content/ui.es'
 
 const at = (path: string, el: React.ReactElement) =>
-    render(<MemoryRouter initialEntries={[path]}>{el}</MemoryRouter>)
+  render(<MemoryRouter initialEntries={[path]}>{el}</MemoryRouter>)
 const hrefs = () => screen.getAllByRole('link').map((a) => a.getAttribute('href'))
 
 describe('staged routing', () => {
@@ -31,13 +31,13 @@ describe('staged routing', () => {
   it('ui string sets have identical keys', () => {
     // categoryNames is intentionally empty in English
     const keys = (o: object): string[] =>
-        Object.entries(o).flatMap(([k, v]) =>
-            k === 'categoryNames'
-                ? []
-                : typeof v === 'object' && v !== null
-                    ? keys(v).map((s) => `${k}.${s}`)
-                    : [k]
-        )
+      Object.entries(o).flatMap(([k, v]) =>
+        k === 'categoryNames'
+          ? []
+          : typeof v === 'object' && v !== null
+            ? keys(v).map((s) => `${k}.${s}`)
+            : [k]
+      )
     expect(keys(uiEs).sort()).toEqual(keys(uiEn).sort())
   })
 })
@@ -46,7 +46,7 @@ describe('Topbar', () => {
   it('EN on a page with a Spanish twin offers Español, preserving path', () => {
     at('/risk-profile', <Topbar />)
     expect(screen.getAllByText('Español')[0].closest('a')?.getAttribute('href')).toBe(
-        '/es/risk-profile'
+      '/es/risk-profile'
     )
     cleanup()
   })
@@ -58,7 +58,7 @@ describe('Topbar', () => {
   it('ES shows English toggle back to the same page, Spanish nav, and localizes only ready links', () => {
     at('/es/guides/iphone', <Topbar />)
     expect(screen.getAllByText('English')[0].closest('a')?.getAttribute('href')).toBe(
-        '/guides/iphone'
+      '/guides/iphone'
     )
     expect(screen.getAllByText('Guías').length).toBeGreaterThan(0)
     const h = hrefs()
@@ -72,8 +72,8 @@ describe('Topbar', () => {
   it('marks the active nav link in Spanish', () => {
     at('/es/risk-profile', <Topbar />)
     const active = screen
-        .getAllByRole('link')
-        .filter((a) => a.getAttribute('aria-current') === 'page')
+      .getAllByRole('link')
+      .filter((a) => a.getAttribute('aria-current') === 'page')
     expect(active.length).toBeGreaterThan(0)
     expect(active[0].textContent).toBe('Perfil de riesgo')
     cleanup()
@@ -81,7 +81,7 @@ describe('Topbar', () => {
   it('toggle keeps query string and hash', () => {
     at('/risk-profile?x=1#top', <Topbar />)
     expect(screen.getAllByText('Español')[0].closest('a')?.getAttribute('href')).toBe(
-        '/es/risk-profile?x=1#top'
+      '/es/risk-profile?x=1#top'
     )
     cleanup()
   })
@@ -91,10 +91,10 @@ describe('Footer', () => {
   it('ES: translated copy, ready routes localized (privacy policy included)', () => {
     at('/es/risk-profile', <Footer />)
     expect(screen.getByText('Política de privacidad').closest('a')?.getAttribute('href')).toBe(
-        '/es/privacy'
+      '/es/privacy'
     )
     expect(screen.getByText('Evaluación de riesgo').closest('a')?.getAttribute('href')).toBe(
-        '/es/risk-profile'
+      '/es/risk-profile'
     )
     // the blog is English only
     expect(screen.getByText('Blog').closest('a')?.getAttribute('href')).toBe('/blog')
