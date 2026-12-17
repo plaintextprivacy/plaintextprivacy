@@ -6,7 +6,6 @@ import remarkGfm from 'remark-gfm'
 import { Link } from 'react-router-dom'
 import './blog.css'
 
-/** the plain text inside a heading's children, for building its anchor */
 const textOf = (node: ReactNode): string => {
   if (typeof node === 'string' || typeof node === 'number') return String(node)
   if (Array.isArray(node)) return node.map(textOf).join('')
@@ -16,7 +15,7 @@ const textOf = (node: ReactNode): string => {
   return ''
 }
 
-/** "Why SMS codes fail" -> "why-sms-codes-fail" */
+// "Why SMS codes fail" -> "why-sms-codes-fail"
 export const headingSlug = (text: string): string =>
   text
     .toLowerCase()
@@ -34,7 +33,7 @@ const linkClass =
 /**
  * Builds the element map for one post. Heading ids are cached by where the heading sits in the
  * source, so rendering the same heading twice (React does this in development) gives it the
- * same id both times, and two headings with the same text get "-1", "-2" and so on
+ * same id both times
  */
 const buildComponents = (): Components => {
   const idByOffset = new Map<number, string>()
@@ -70,7 +69,7 @@ const buildComponents = (): Components => {
     }
 
   return {
-    // the post's title is the page's h1, so a "# Heading" in the text is treated as a section heading
+    // the post's title is the page's h1
     h1: heading('h2', 'mt-14 text-[1.75rem] font-semibold leading-snug tracking-tight'),
     h2: heading('h2', 'mt-14 text-[1.75rem] font-semibold leading-snug tracking-tight'),
     h3: heading('h3', 'mt-10 text-[1.35rem] font-semibold leading-snug'),
@@ -174,10 +173,6 @@ interface PostBodyProps {
   markdown: string
 }
 
-/**
- * Renders a post's Markdown. Raw HTML in a post is shown as text, not run, and javascript: links are
- * dropped by react-markdown, so a post can only ever produce the elements mapped above
- */
 export const PostBody = ({ markdown }: PostBodyProps) => {
   const components = useMemo(buildComponents, [markdown])
 

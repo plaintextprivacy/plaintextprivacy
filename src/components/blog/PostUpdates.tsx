@@ -20,7 +20,7 @@ const components: Components = {
   }
 }
 
-/** the dated corrections and changes listed at the bottom of a post; nothing shows without any */
+// the dated corrections and changes listed at the bottom of a post
 export const PostUpdates = ({ updates = [] }: { updates?: PostUpdate[] }) => {
   if (updates.length === 0) return null
   return (
