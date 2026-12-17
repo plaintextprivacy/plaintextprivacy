@@ -1,7 +1,7 @@
 /**
  * Reads the frontmatter block at the top of a blog post and checks it
  *
- * This file must stay free of imports: the Vite plugin in vite/markdownPosts.ts
+ * TODO This file must stay free of imports: the Vite plugin in vite/markdownPosts.ts
  * loads it while vite.config.ts is still being evaluated, before the '@' alias exists
  *
  * A post looks like this:
@@ -16,31 +16,29 @@
  *   draft: true                (optional, drafts never ship to production)
  *   ---
  *
- *   The post itself, in Markdown.
+ *   The post itself is written in Markdown
  *
  * Only the simple "key: value" form is supported (no nested YAML), and any key
  * that isn't listed above is an error, so a typo like "discription" fails the
  * build instead of quietly producing a post with no description
  */
 
-/** one dated note shown under a post, for a correction or a change worth telling readers about */
+// one dated note shown under a post, for a correction or a change worth telling readers about
 export interface PostUpdate {
-  /** YYYY-MM-DD */
+  // YYYY-MM-DD
   date: string
-  /** what changed; may use [links](https://example.org), *emphasis* and **bold** */
+  // what changed; may use [links](https://example.org), *emphasis* and **bold**
   text: string
 }
 
 export interface PostMeta {
-  /** the file name without .md; also the url: /blog/<slug> */
   slug: string
   title: string
   description: string
-  /** YYYY-MM-DD */
+  // YYYY-MM-DD
   date: string
-  /** YYYY-MM-DD, set when a published post is revised */
+  // YYYY-MM-DD set when a published post is revised
   updated?: string
-  /** dated notes about changes, oldest first */
   updates?: PostUpdate[]
   tags: string[]
   draft: boolean
@@ -54,7 +52,6 @@ const WORDS_PER_MINUTE = 200
 
 export const isValidSlug = (slug: string): boolean => SLUG.test(slug)
 
-/** true for a real calendar date written as YYYY-MM-DD ("2026-02-30" is not one) */
 export const isIsoDate = (value: string): boolean => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
   if (!m) return false
@@ -81,7 +78,6 @@ const unquote = (raw: string): string => {
   return raw
 }
 
-/** split "a, 'b, c', d" on the commas that are outside quotes */
 const splitList = (inner: string): string[] => {
   const items: string[] = []
   let current = ''
@@ -117,7 +113,7 @@ export interface SplitPost {
   body: string
 }
 
-/** separate the frontmatter block from the Markdown body and read its key: value lines */
+// separate the frontmatter block from the Markdown body and read its key: value lines
 export const splitFrontmatter = (raw: string): SplitPost => {
   const text = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n')
   const match = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(text)
@@ -144,7 +140,6 @@ const requireString = (data: Record<string, Value>, key: string): string => {
   return value.trim()
 }
 
-/** "2027-01-03 | Fixed the price." entries, checked and put in date order */
 const parseUpdates = (value: Value | undefined, postDate: string): PostUpdate[] => {
   if (value === undefined) return []
   if (!Array.isArray(value)) {
@@ -166,7 +161,6 @@ const parseUpdates = (value: Value | undefined, postDate: string): PostUpdate[] 
   return notes.sort((a, b) => a.date.localeCompare(b.date))
 }
 
-/** parse and validate a whole post file; `slug` comes from the file name */
 export const parsePost = (raw: string, slug: string): { meta: PostMeta; body: string } => {
   if (!isValidSlug(slug)) {
     throw new Error(`"${slug}" isn't a valid file name: use lowercase letters, numbers and hyphens`)
@@ -193,7 +187,6 @@ export const parsePost = (raw: string, slug: string): { meta: PostMeta; body: st
   }
 
   const updates = parseUpdates(data.updates, date)
-  // with no explicit "updated" date, the newest note says when the post last changed
   if (!updated && updates.length > 0) updated = updates[updates.length - 1].date
 
   const tags = data.tags ?? []

@@ -11,7 +11,6 @@ import '../components/blog/fonts'
 
 type Body = { slug: string; text: string } | { slug: string; error: true }
 
-/** one post: a narrow reading column with no sidebar, progress tracking or checklists */
 export const BlogPostPage = () => {
   const { slug = '' } = useParams<{ slug: string }>()
   const post = getPost(slug)
@@ -34,7 +33,6 @@ export const BlogPostPage = () => {
 
   if (!post) return <Navigate to='/blog' replace />
 
-  // a body left over from the previous post is never shown under this post's title
   const current = body && body.slug === slug ? body : null
   const { newer, older } = adjacentPosts(POSTS, slug)
 

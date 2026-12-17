@@ -37,7 +37,6 @@ vi.mock('@/lib/blog', async () => {
   }
 })
 
-// the guides' header and footer need data these tests don't care about
 vi.mock('@/components/layout/PageLayout', () => ({
   PageLayout: ({ children }: { children: ReactNode }) => <div>{children}</div>
 }))

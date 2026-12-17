@@ -1,9 +1,5 @@
 import { BLOG_INFO } from './blogInfo'
 
-/**
- * The blog's interface text. The blog is English-only for now: its pages have no /es/ twin
- * (see spanishRoutes.ts), so there is no Spanish version of this file yet
- */
 export const blogContent = {
   eyebrow: BLOG_INFO.title,
   title: 'Encrypted missives',

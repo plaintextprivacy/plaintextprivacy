@@ -9,14 +9,8 @@ import { BLOG_INFO } from '@/content/blogInfo'
 import '@/components/blog/blog.css'
 import '../components/blog/fonts'
 
-// a search box is only worth showing once there is something to search through
 const SEARCH_FROM = 2
 
-/**
- * The blog's front page: a masthead and a plain list, newest first, with a quiet search line
- * once there are a few posts. Tags are never shown to readers, but the search matches them.
- * The query lives in the address (?q=) so the back button from a post returns to the same list
- */
 export const BlogIndexPage = () => {
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
@@ -86,7 +80,6 @@ export const BlogIndexPage = () => {
           ) : (
             <ol
               className={
-                // the search line is already the rule above the first post; without a search box the list draws its own
                 POSTS.length >= SEARCH_FROM ? 'mt-8' : 'mt-16 border-t border-default'
               }
             >

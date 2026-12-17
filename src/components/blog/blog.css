@@ -1,7 +1,4 @@
-/*
- * Headlines and taglines are set in Literata; body text is the site's own sans (Ubuntu), so no
- * class is needed for it. Both are bundled and self-hosted, see fonts.ts.
- */
+/** Headlines and taglines are set in Literata; body text is Ubuntu */
 .blog-display {
   font-family:
     'Literata Variable', Charter, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
@@ -12,7 +9,6 @@
   font-family: var(--font-mono);
 }
 
-/* a quiet three-dot break between sections instead of a full-width line */
 .blog-rule {
   border: 0;
   text-align: center;
@@ -25,7 +21,6 @@
   font-size: 1.5rem;
 }
 
-/* a heading's link marker only shows when the heading is hovered or focused */
 .blog-heading .blog-anchor {
   opacity: 0;
 }
