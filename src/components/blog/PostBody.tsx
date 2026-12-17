@@ -117,7 +117,7 @@ const buildComponents = (): Components => {
         <a
           href={href}
           className={linkClass}
-          {...(isExternal(href) ? { rel: 'noopener noreferrer' } : {})}
+          {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {children}
         </a>

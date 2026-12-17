@@ -214,6 +214,7 @@ describe('BlogPostPage', () => {
     const link = within(items[1]).getByRole('link', { name: 'the source' })
     expect(link).toHaveAttribute('href', 'https://example.org/src')
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(link).toHaveAttribute('target', '_blank')
   })
 
   it('has no updates section when a post has none', async () => {

@@ -12,7 +12,7 @@ const components: Components = {
       <a
         href={href}
         className='text-accent underline underline-offset-4 [overflow-wrap:anywhere]'
-        {...(external ? { rel: 'noopener noreferrer' } : {})}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         {children}
       </a>

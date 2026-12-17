@@ -36,6 +36,9 @@ describe('PostBody', () => {
   it('opens outside links safely and keeps site links inside the app', () => {
     show('[out](https://example.org) and [in](/guides/passwords-mfa) and [mail](mailto:a@b.co)')
     expect(screen.getByRole('link', { name: 'out' })).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(screen.getByRole('link', { name: 'out' })).toHaveAttribute('target', '_blank')
+    expect(screen.getByRole('link', { name: 'in' })).not.toHaveAttribute('target')
+    expect(screen.getByRole('link', { name: 'mail' })).not.toHaveAttribute('target')
     expect(screen.getByRole('link', { name: 'in' })).toHaveAttribute(
       'href',
       '/guides/passwords-mfa'
