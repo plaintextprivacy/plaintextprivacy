@@ -9,6 +9,7 @@ export interface UiStrings {
     riskProfile: string
     getHelp: string
     resources: string
+    blog: string
     about: string
     tools: string
     main: string
@@ -84,6 +85,7 @@ export const uiEn: UiStrings = {
     riskProfile: 'Risk Profile',
     getHelp: 'Get Help',
     resources: 'Resources',
+    blog: 'Blog',
     about: 'About',
     tools: 'Tools',
     main: 'Main navigation',

@@ -1,0 +1,30 @@
+/** Headlines and taglines are set in Literata; body text is Ubuntu */
+.blog-display {
+  font-family:
+    'Literata Variable', Charter, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
+    'Noto Serif', serif;
+}
+
+.blog-mono {
+  font-family: var(--font-mono);
+}
+
+.blog-rule {
+  border: 0;
+  text-align: center;
+  line-height: 1;
+  color: var(--color-text-tertiary);
+}
+.blog-rule::before {
+  content: '·  ·  ·';
+  letter-spacing: 0.5em;
+  font-size: 1.5rem;
+}
+
+.blog-heading .blog-anchor {
+  opacity: 0;
+}
+.blog-heading:hover .blog-anchor,
+.blog-heading .blog-anchor:focus-visible {
+  opacity: 1;
+}

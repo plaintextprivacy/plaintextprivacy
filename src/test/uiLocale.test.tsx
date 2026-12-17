@@ -23,6 +23,8 @@ describe('staged routing', () => {
     expect(hasSpanishRoute('/privacy')).toBe(true)
     expect(hasSpanishRoute('/es/privacy')).toBe(true)
     expect(hasSpanishRoute('/not-translated-yet')).toBe(false)
+    expect(hasSpanishRoute('/blog')).toBe(false)
+    expect(hasSpanishRoute('/blog/some-post')).toBe(false)
     expect(hasSpanishRoute('/')).toBe(true)
     expect(hasSpanishRoute('/es')).toBe(true)
   })
@@ -94,6 +96,8 @@ describe('Footer', () => {
     expect(screen.getByText('Evaluación de riesgo').closest('a')?.getAttribute('href')).toBe(
       '/es/risk-profile'
     )
+    // the blog is English only
+    expect(screen.getByText('Blog').closest('a')?.getAttribute('href')).toBe('/blog')
     cleanup()
   })
 })

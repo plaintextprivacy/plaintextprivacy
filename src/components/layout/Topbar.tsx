@@ -16,6 +16,7 @@ const navLinks = [
   { key: 'riskProfile', href: '/risk-profile' },
   { key: 'getHelp', href: '/help' },
   { key: 'resources', href: '/resources' },
+  { key: 'blog', href: '/blog' },
   { key: 'about', href: '/about' }
 ] as const
 

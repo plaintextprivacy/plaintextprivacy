@@ -66,6 +66,14 @@ describe('getPageMeta', () => {
     expect(m.locale).toBe('en')
   })
 
+  it('the English-only blog has no Spanish twin: /es/blog is noindex and canonical to English', () => {
+    const m = getPageMeta('/es/blog')!
+    expect(m.noindex).toBe(true)
+    expect(m.canonical).toBe(`${SITE_ORIGIN}/blog`)
+    expect(m.alternates).toEqual([])
+    expect(m.locale).toBe('en')
+  })
+
   it('ignores trailing slashes and unknown routes', () => {
     expect(getPageMeta('/guides/')!.canonical).toBe(`${SITE_ORIGIN}/guides`)
     expect(getPageMeta('/nope')).toBeNull()
@@ -87,7 +95,6 @@ describe('truncateDescription', () => {
 describe('Spanish routes stay in sync with App.tsx', () => {
   it('every Spanish static route has a live /es/ <Route>', () => {
     const app = readFileSync(join(__dirname, '../App.tsx'), 'utf-8')
-    // ignore routes that are commented out
     const live = app.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
     for (const path of spanishStaticPaths()) {
       expect(live, `missing <Route path='${path}'>`).toContain(`path='${path}'`)
@@ -132,9 +139,8 @@ describe('usePageMeta', () => {
 
   it('adds noindex for fallback pages and removes it (and hreflang) on the next route', () => {
     const slug = englishSlugs.find((s) => !translatedGuideSlugs().includes(s))
-    if (!slug) return // every guide is translated
+    if (!slug) return
     at(`/es/guides/${slug}`, '/about')
-    // after navigating to a translated english page
     expect(q('meta[name="robots"]')).toBeNull()
     expect(q('link[rel="canonical"]')?.getAttribute('href')).toBe(`${SITE_ORIGIN}/about`)
     expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(3)

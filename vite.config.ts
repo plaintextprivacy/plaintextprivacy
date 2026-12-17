@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import Sitemap from 'vite-plugin-sitemap'
 import { spanishStaticPaths } from './src/lib/spanishRoutes'
+import { markdownPosts, blogSitemapPaths } from './vite/markdownPosts'
 
 // dynamic routes from index.json
 
@@ -42,6 +43,8 @@ const allRoutes: string[] = [
   '/help',
   '/about',
   '/privacy',
+  // /blog and one url per published post (drafts are left out)
+  ...blogSitemapPaths(),
   ...guideRoutes,
   // Spanish pages come from SPANISH_ROUTES (src/lib/spanishRoutes.ts) so the
   // sitemap and the app don't drift
@@ -61,6 +64,8 @@ const viteConfig = defineViteConfig({
   plugins: [
     react(),
     cloudflare(),
+    // turns src/content/blog/*.md into modules, strips drafts, and writes dist/rss.xml
+    markdownPosts(),
     isBuild &&
     Sitemap({
       hostname: 'https://plaintextprivacy.org',

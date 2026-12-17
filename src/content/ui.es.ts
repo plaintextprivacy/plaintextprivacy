@@ -9,6 +9,7 @@ export const uiEs: UiStrings = {
     riskProfile: 'Perfil de riesgo',
     getHelp: 'Obtener ayuda',
     resources: 'Recursos',
+    blog: 'Blog',
     about: 'Acerca de',
     tools: 'Herramientas',
     main: 'Navegación principal',
