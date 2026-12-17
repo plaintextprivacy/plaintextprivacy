@@ -69,6 +69,13 @@ describe('folder helpers', () => {
     expect(readPosts(d, true).map((p) => p.meta.slug)).toEqual(['wip', 'new', 'old'])
   })
 
+  it('treats a missing posts folder as a blog with no posts', () => {
+    const root = mkdtempSync(join(tmpdir(), 'root-'))
+    dir = root
+    expect(readPosts(join(root, 'src/content/blog'))).toEqual([])
+    expect(blogSitemapPaths(root)).toEqual(['/blog'])
+  })
+
   it('names the file when a post is broken', () => {
     const d = setup({
       'bad.md': file('title: No description\ndate: 2026-01-01')

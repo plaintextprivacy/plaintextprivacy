@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { Marked } from 'marked'
 import type { Plugin } from 'vite'
@@ -47,9 +47,14 @@ export const transformPost = (
   return `export default ${stripped ? "''" : JSON.stringify(body)}\n`
 }
 
-/** every post in a folder, newest first. Drafts are left out unless includeDrafts is set */
+/**
+ * every post in a folder, newest first. Drafts are left out unless includeDrafts is set
+ * A folder that doesn't exist is a blog with no posts: git doesn't keep empty folders, so a fresh
+ * checkout (CI, a deploy) has none until the first post is committed
+ */
 export const readPosts = (dir: string, includeDrafts = false): LoadedPost[] => {
   const posts: LoadedPost[] = []
+  if (!existsSync(dir)) return posts
   for (const file of readdirSync(dir)) {
     const match = POST_FILE.exec(file)
     if (!match) continue
