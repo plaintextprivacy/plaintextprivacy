@@ -43,9 +43,9 @@ export const seoContentEn: SeoContent = {
       description: 'Learn who is behind Plaintext Privacy and how we approach privacy guidance.'
     },
     '/blog': {
-      title: 'Blog: notes on digital privacy',
+      title: 'Blog: encrypted missives',
       description:
-        'Essays and notes on digital privacy and security: what to change, what to ignore, and why.'
+        'Stories and essays on digital privacy.'
     },
     '/privacy': {
       title: 'Privacy policy',

@@ -10,7 +10,8 @@
  *   title: "Why I stopped using SMS for two-factor codes"
  *   description: One or two sentences for search results and link previews.
  *   date: 2026-12-14
- *   updated: 2027-01-03        (optional)
+ *   updated: 2027-01-03        (optional; defaults to the newest entry in "updates")
+ *   updates: ["2027-01-03 | Fixed the price in the second paragraph."]   (optional)
  *   tags: [mfa, sim-swapping]  (optional)
  *   draft: true                (optional, drafts never ship to production)
  *   ---
@@ -22,6 +23,14 @@
  * build instead of quietly producing a post with no description
  */
 
+/** one dated note shown under a post, for a correction or a change worth telling readers about */
+export interface PostUpdate {
+  /** YYYY-MM-DD */
+  date: string
+  /** what changed; may use [links](https://example.org), *emphasis* and **bold** */
+  text: string
+}
+
 export interface PostMeta {
   /** the file name without .md; also the url: /blog/<slug> */
   slug: string
@@ -31,12 +40,14 @@ export interface PostMeta {
   date: string
   /** YYYY-MM-DD, set when a published post is revised */
   updated?: string
+  /** dated notes about changes, oldest first */
+  updates?: PostUpdate[]
   tags: string[]
   draft: boolean
   readingMinutes: number
 }
 
-const KNOWN_KEYS = ['title', 'description', 'date', 'updated', 'tags', 'draft'] as const
+const KNOWN_KEYS = ['title', 'description', 'date', 'updated', 'updates', 'tags', 'draft'] as const
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const WORDS_PER_MINUTE = 200
@@ -133,6 +144,28 @@ const requireString = (data: Record<string, Value>, key: string): string => {
   return value.trim()
 }
 
+/** "2027-01-03 | Fixed the price." entries, checked and put in date order */
+const parseUpdates = (value: Value | undefined, postDate: string): PostUpdate[] => {
+  if (value === undefined) return []
+  if (!Array.isArray(value)) {
+    throw new Error('"updates" must be a list, like updates: ["2027-01-03 | What changed."]')
+  }
+  const notes = value.map((entry): PostUpdate => {
+    const bar = entry.indexOf('|')
+    const date = (bar === -1 ? '' : entry.slice(0, bar)).trim()
+    const text = (bar === -1 ? '' : entry.slice(bar + 1)).trim()
+    if (!isIsoDate(date) || text === '') {
+      throw new Error(
+        `each "updates" entry must look like "YYYY-MM-DD | What changed", got "${entry}"`
+      )
+    }
+    if (date < postDate) throw new Error(`an "updates" date can't be earlier than "date": ${date}`)
+    return { date, text }
+  })
+  // a stable sort keeps same-day notes in the order they were written
+  return notes.sort((a, b) => a.date.localeCompare(b.date))
+}
+
 /** parse and validate a whole post file; `slug` comes from the file name */
 export const parsePost = (raw: string, slug: string): { meta: PostMeta; body: string } => {
   if (!isValidSlug(slug)) {
@@ -159,6 +192,10 @@ export const parsePost = (raw: string, slug: string): { meta: PostMeta; body: st
     if (updated < date) throw new Error('"updated" can\'t be earlier than "date"')
   }
 
+  const updates = parseUpdates(data.updates, date)
+  // with no explicit "updated" date, the newest note says when the post last changed
+  if (!updated && updates.length > 0) updated = updates[updates.length - 1].date
+
   const tags = data.tags ?? []
   if (!Array.isArray(tags)) throw new Error('"tags" must be a list, like tags: [mfa, passwords]')
 
@@ -174,6 +211,7 @@ export const parsePost = (raw: string, slug: string): { meta: PostMeta; body: st
       description,
       date,
       ...(updated ? { updated } : {}),
+      ...(updates.length > 0 ? { updates } : {}),
       tags,
       draft,
       readingMinutes: readingMinutes(body)

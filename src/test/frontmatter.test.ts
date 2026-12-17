@@ -71,6 +71,31 @@ describe('parsePost', () => {
     expect(body).toBe('one two three\n')
   })
 
+  it('reads dated updates in date order, and uses the newest as the updated date', () => {
+    const front = `${OK}\nupdates: ["2027-02-01 | Second, with a | bar.", '2027-01-03 | First.']`
+    const { meta } = parsePost(post(front), 'my-post')
+    expect(meta.updates).toEqual([
+      { date: '2027-01-03', text: 'First.' },
+      { date: '2027-02-01', text: 'Second, with a | bar.' }
+    ])
+    expect(meta.updated).toBe('2027-02-01')
+  })
+
+  it('keeps an explicit updated date, and leaves updates off when there are none', () => {
+    const front = `${OK}\nupdated: 2027-03-01\nupdates: ["2027-01-03 | First."]`
+    expect(parsePost(post(front), 'my-post').meta.updated).toBe('2027-03-01')
+    expect('updates' in parsePost(post(OK), 'my-post').meta).toBe(false)
+  })
+
+  it('rejects a malformed update', () => {
+    const bad = (entry: string) => () => parsePost(post(`${OK}\nupdates: ["${entry}"]`), 'my-post')
+    expect(bad('Fixed it.')).toThrow(/YYYY-MM-DD \| What changed/)
+    expect(bad('2027-01-03 |')).toThrow(/YYYY-MM-DD \| What changed/)
+    expect(bad('2027-02-30 | Nope.')).toThrow(/YYYY-MM-DD \| What changed/)
+    expect(bad('2026-01-01 | Before the post.')).toThrow(/earlier than "date"/)
+    expect(() => parsePost(post(`${OK}\nupdates: nope`), 'my-post')).toThrow(/must be a list/)
+  })
+
   it('keeps updated, tags and draft when given', () => {
     const { meta } = parsePost(
       post(`${OK}\nupdated: 2027-01-03\ntags: [mfa]\ndraft: true`),

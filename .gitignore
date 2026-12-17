@@ -75,6 +75,11 @@ pnpm-debug.log*
 # yarn.lock
 # pnpm-lock.yaml
 
+# ─── Blog drafts ──────────────────────────────────────────────────────────────
+# Drafts live only on this machine, so an unpublished post can't be read on GitHub or
+# in a deploy. Name the file draft-<name>.md; see docs/BLOG.md
+src/content/blog/draft-*.md
+
 # ─── Cloudflare Pages ─────────────────────────────────────────────────────────
 .wrangler/
 .dev.vars

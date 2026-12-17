@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { PageLayout } from '@/components/layout/PageLayout'
 import { PostBody } from '@/components/blog/PostBody'
+import { PostUpdates } from '@/components/blog/PostUpdates'
 import { POSTS, adjacentPosts, formatPostDate, getPost, loadPostBody, postPath } from '@/lib/blog'
 import { blogContent as c } from '@/content/blogContent'
 import { BLOG_INFO } from '@/content/blogInfo'
@@ -70,13 +71,6 @@ export const BlogPostPage = () => {
                 <time dateTime={post.updated}>{c.updated(formatPostDate(post.updated))}</time>
               </p>
             )}
-            {post.tags.length > 0 && (
-              <ul className='blog-mono mt-4 flex flex-wrap gap-x-4 gap-y-1 text-caption text-text-tertiary'>
-                {post.tags.map((tag) => (
-                  <li key={tag}>#{tag}</li>
-                ))}
-              </ul>
-            )}
           </header>
 
           <hr className='mb-10 mt-10 border-default' />
@@ -100,6 +94,8 @@ export const BlogPostPage = () => {
           ) : (
             <p className='min-h-[40vh] text-lg italic text-text-tertiary'>{c.loading}</p>
           )}
+
+          <PostUpdates updates={post.updates} />
 
           <hr className='blog-rule mt-16' />
 

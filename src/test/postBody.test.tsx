@@ -104,4 +104,13 @@ describe('PostBody', () => {
     expect(Array.from(container.querySelectorAll('h2')).map((h) => h.id)).toEqual(before)
     expect(before).toEqual(['same', 'same-1'])
   })
+
+  it('uses a hollow bullet for a nested list, and a square one a level below that', () => {
+    const { container } = show('- a\n  - b\n    - c\n')
+    const top = container.querySelector('ul')!
+    expect(top.className).toContain('list-disc')
+    expect(top.className).toContain('[&_ul]:list-[circle]')
+    expect(top.className).toContain('[&_ul_ul]:list-[square]')
+    expect(container.querySelectorAll('ul ul ul')).toHaveLength(1)
+  })
 })

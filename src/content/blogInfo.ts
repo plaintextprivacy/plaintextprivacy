@@ -8,7 +8,7 @@ export const BLOG_INFO = {
   title: 'Blog',
   /** the feed's title, shown in feed readers */
   feedTitle: 'Plaintext Privacy Blog',
-  tagline: 'Essays and notes on digital privacy and security.',
+  tagline: 'Stories and essays on digital privacy.',
   /** where the built feed is served from */
   feedPath: '/rss.xml',
   /** the folder that holds the posts, relative to the project root */

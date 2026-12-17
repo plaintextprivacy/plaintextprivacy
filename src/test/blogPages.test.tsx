@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { render, screen, cleanup, waitFor } from '@testing-library/react'
+import { render, screen, cleanup, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import type { PostMeta } from '@/lib/frontmatter'
@@ -64,7 +65,7 @@ afterEach(() => {
 })
 
 describe('BlogIndexPage', () => {
-  it('lists each post newest first with its date, reading time and tags', () => {
+  it('lists each post newest first with its date and reading time, and never shows tags', () => {
     state.posts = [
       post('newer', '2026-12-14', { tags: ['mfa', 'passwords'] }),
       post('older', '2026-01-02')
@@ -77,8 +78,84 @@ describe('BlogIndexPage', () => {
     expect(links[0]).toHaveAttribute('href', '/blog/newer')
     expect(screen.getByText('December 14, 2026')).toBeInTheDocument()
     expect(screen.getAllByText('3 min read')).toHaveLength(2)
-    expect(screen.getByText('#mfa')).toBeInTheDocument()
+    expect(screen.queryByText(/mfa|passwords/)).toBeNull()
     expect(screen.getByText('About newer')).toBeInTheDocument()
+  })
+
+  describe('search', () => {
+    const several = () => {
+      state.posts = [
+        post('sms', '2026-12-14', {
+          title: 'Why text-message codes fail',
+          description: 'SIM swapping explained',
+          tags: ['mfa', 'sim-swapping']
+        }),
+        post('vpn', '2026-06-01', {
+          title: 'Do you need a VPN?',
+          description: 'What a VPN does and does not hide',
+          tags: ['networking']
+        }),
+        post('keys', '2026-01-02', {
+          title: 'Passkeys in practice',
+          description: 'Going passwordless'
+        })
+      ]
+    }
+
+    it('is hidden until there are at least two posts', () => {
+      state.posts = [post('only', '2026-01-01')]
+      at('/blog')
+      expect(screen.queryByRole('searchbox')).toBeNull()
+    })
+
+    it('does not draw a second rule between the search line and the first post', () => {
+      several()
+      at('/blog')
+      expect(screen.getAllByRole('list')[0].className).not.toMatch(/border-t/)
+    })
+
+    it('filters by title, description and the hidden tags, without showing the tags', async () => {
+      several()
+      at('/blog')
+      const box = screen.getByRole('searchbox', { name: 'Search posts' })
+      const titles = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+
+      expect(titles()).toHaveLength(3)
+
+      await userEvent.type(box, 'vpn')
+      expect(titles()).toEqual(['Do you need a VPN?'])
+
+      await userEvent.clear(box)
+      await userEvent.type(box, 'sim-swapping') // a tag, not in any title or description
+      expect(titles()).toEqual(['Why text-message codes fail'])
+      expect(screen.queryByText(/sim-swapping/)).toBeNull()
+    })
+
+    it('says so when nothing matches, and clearing brings every post back', async () => {
+      several()
+      at('/blog')
+      await userEvent.type(screen.getByRole('searchbox'), 'zzzzzz')
+      expect(screen.getByText('No posts match “zzzzzz”.')).toBeInTheDocument()
+      expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0)
+
+      await userEvent.click(screen.getByRole('button', { name: 'Clear search' }))
+      expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(3)
+    })
+
+    it('keeps the query in the address, so a shared link or the back button restores it', () => {
+      several()
+      at('/blog?q=passkeys')
+      expect(screen.getByRole('searchbox')).toHaveValue('passkeys')
+      expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+        'Passkeys in practice'
+      ])
+    })
+  })
+
+  it('draws its own rule above a lone post, which has no search line to serve as one', () => {
+    state.posts = [post('only', '2026-01-01')]
+    at('/blog')
+    expect(screen.getAllByRole('list')[0].className).toMatch(/border-t/)
   })
 
   it('links to the feed', () => {
@@ -111,7 +188,41 @@ describe('BlogPostPage', () => {
     expect(screen.getByText(/Updated January 3, 2027/)).toBeInTheDocument()
     expect(await screen.findByRole('heading', { level: 2, name: /A section/ })).toBeInTheDocument()
     expect(screen.getByText('bold').tagName).toBe('STRONG')
+    expect(screen.queryByText('#mfa')).toBeNull()
+    expect(screen.queryByText('mfa')).toBeNull()
     expect(screen.getByRole('link', { name: /back|all posts/i })).toHaveAttribute('href', '/blog')
+  })
+
+  it('lists dated updates and corrections under the post, with links', async () => {
+    state.posts = [
+      post('hello', '2026-12-14', {
+        updated: '2027-01-03',
+        updates: [
+          { date: '2026-12-20', text: 'Fixed the **price**.' },
+          { date: '2027-01-03', text: 'Added [the source](https://example.org/src).' }
+        ]
+      })
+    ]
+    state.bodies.hello = 'Body text.'
+    at('/blog/hello')
+    await screen.findByText('Body text.')
+
+    const section = screen.getByRole('region', { name: /updates and corrections/i })
+    const items = within(section).getAllByRole('listitem')
+    expect(items).toHaveLength(2)
+    expect(items[0]).toHaveTextContent('December 20, 2026')
+    expect(within(items[0]).getByText('price').tagName).toBe('STRONG')
+    const link = within(items[1]).getByRole('link', { name: 'the source' })
+    expect(link).toHaveAttribute('href', 'https://example.org/src')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('has no updates section when a post has none', async () => {
+    state.posts = [post('plain', '2026-12-14')]
+    state.bodies.plain = 'Body text.'
+    at('/blog/plain')
+    await screen.findByText('Body text.')
+    expect(screen.queryByText(/updates and corrections/i)).toBeNull()
   })
 
   it('links to the newer and older posts', async () => {

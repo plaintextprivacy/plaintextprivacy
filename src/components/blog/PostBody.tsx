@@ -126,7 +126,10 @@ const buildComponents = (): Components => {
     },
 
     ul: ({ children }) => (
-      <ul className='mt-6 list-disc space-y-2 pl-6 marker:text-accent'>{children}</ul>
+      // solid bullet, then hollow for a nested list, then square for one below that
+      <ul className='mt-6 list-disc space-y-2 pl-6 marker:text-accent [&_ul]:list-[circle] [&_ul_ul]:list-[square]'>
+        {children}
+      </ul>
     ),
     ol: ({ children }) => (
       <ol className='mt-6 list-decimal space-y-2 pl-6 marker:text-accent'>{children}</ol>
